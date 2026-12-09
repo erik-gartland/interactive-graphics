@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Federal Rental Assistance by State</title>
+<meta name="description" content="State data dashboard for CBPP's 2026 Federal Rental Assistance Fact Sheets: who receives rental assistance, the programs that provide it, rents and incomes since 2001, and unmet need, for every state.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2323272e%22/%3E%3Cg fill=%22none%22 stroke=%22%237cc0bd%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M8.5 10.5 3.5 16l5 5.5%22/%3E%3Cpath d=%22M23.5 10.5 28.5 16l-5 5.5%22/%3E%3Cpath d=%22M17.6 9 14.4 23%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;700&family=Red+Hat+Display:wght@400;500;700&family=Montserrat:wght@400;700&family=Barlow+Semi+Condensed:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --page-font: "Red Hat Display", "Helvetica", "Arial", sans-serif;
+  --head-font: "Figtree", "Helvetica", "Arial", sans-serif;
+  --chart-font: "Montserrat", "Helvetica", "Arial", sans-serif;
+  --chart-cond: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+  --ink: #1c1c1c; --ink-2: #4a4a4a; --ink-3: #6f6e6e;
+  --rule: #d9d9d9; --rule-2: #7d7d7d; --paper: #fff; --panel: #f6f7f8;
+  --blue: #0c61a4; --dark-blue: #032a4b; --green: #176362; --link: #0c61a4;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--page-font); font-weight: 500; font-size: 17px; line-height: 1.6; }
+a { color: var(--link); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* header */
+.masthead { display: flex; justify-content: center; padding: 18px 0 6px; border-bottom: 1px solid var(--rule); }
+.masthead img { height: 62px; width: auto; }
+/* "Updated <date> by <name>" at the left of the banner (same as cbpp-scrolly pages); under the logo on narrow screens */
+.masthead { position: relative; flex-wrap: wrap; }
+.masthead .stamp { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); font-family: var(--page-font); font-size: 12px; line-height: 1.4; color: #6b6b6b; max-width: 30%; }
+.masthead .stamp b { font-weight: 600; color: #4a4a4a; }
+@media (max-width: 700px) { .masthead .stamp { position: static; transform: none; flex-basis: 100%; text-align: center; max-width: none; margin-top: 6px; } }
+.hero { max-width: 760px; margin: 0 auto; padding: 34px 24px 8px; }
+.tags { display: flex; gap: 6px; margin-bottom: 12px; }
+.tags span { font-family: var(--head-font); font-weight: 700; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 4px 8px; border-radius: 3px; }
+.tags .t1 { background: var(--dark-blue); color: #fff; }
+.tags .t2 { border: 1px solid var(--dark-blue); color: var(--dark-blue); }
+h1 { font-family: var(--head-font); font-weight: 700; font-size: 40px; line-height: 1.2; margin: 0 0 14px; }
+.dek { font-size: 19px; line-height: 1.6; margin: 0 0 16px; color: var(--ink); }
+.note { font-size: 13px; line-height: 1.55; color: #757575; border: 1px solid var(--rule); border-radius: 4px; padding: 10px 14px; margin: 0; }
+
+/* state picker */
+.picker { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96); backdrop-filter: blur(4px); border-bottom: 1px solid var(--rule); margin-top: 26px; }
+.picker .wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+.picker label { font-family: var(--head-font); font-weight: 700; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.picker select { font: 600 17px var(--page-font); color: var(--ink); padding: 8px 36px 8px 12px; border: 1.5px solid var(--rule-2); border-radius: 6px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%234a4a4a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center; appearance: none; -webkit-appearance: none; min-width: 230px; cursor: pointer; }
+.picker select:focus-visible { outline: 3px solid #7cc0bd; outline-offset: 2px; }
+.picker .cmp { margin-left: auto; font-size: 14px; color: var(--ink-3); }
+.picker .cmp b { color: var(--ink); font-weight: 600; }
+.state-title { font-family: var(--head-font); font-weight: 700; font-size: 30px; line-height: 1.2; margin: 30px 0 4px; }
+.state-sub { margin: 0 0 6px; color: var(--ink-2); font-size: 16px; }
+
+/* sections */
+.section { padding: 26px 0 30px; border-top: 1px solid var(--rule); }
+.section:first-of-type { border-top: 0; }
+.section h2 { font-family: var(--head-font); font-weight: 700; font-size: 24px; line-height: 1.25; margin: 0 0 18px; }
+.row { display: grid; grid-template-columns: minmax(240px, 300px) minmax(0, 1fr); gap: 32px; align-items: start; }
+.tiles { display: grid; gap: 12px; }
+.tile { background: var(--panel); border-radius: 6px; padding: 14px 16px 13px; }
+.tile .v { font-family: var(--chart-font); font-weight: 700; font-size: 28px; line-height: 1.15; color: var(--ink); font-variant-numeric: tabular-nums; }
+.tile .l { font-size: 15px; line-height: 1.4; color: var(--ink-2); margin-top: 3px; }
+.tile .s { font-size: 14px; line-height: 1.4; color: var(--ink-3); margin-top: 6px; }
+.tile .us { font-size: 13px; color: var(--ink-3); margin-top: 6px; padding-top: 6px; border-top: 1px solid #e4e4e4; }
+.tile .us b { font-weight: 600; color: var(--ink-2); }
+
+/* chart cards (same furniture as the scrolly's rebuilt charts) */
+.card { min-width: 0; }
+.fig-label { font-family: var(--head-font); font-weight: 600; font-size: 15px; letter-spacing: .1875em; text-transform: uppercase; color: var(--ink-2); padding-bottom: 8px; border-bottom: 1.5px solid var(--rule-2); margin-bottom: 12px; }
+.card h3 { font-family: var(--chart-font); font-weight: 700; font-size: 21px; line-height: 1.25; margin: 0 0 6px; }
+.card .sub { font-family: var(--chart-cond); font-weight: 300; font-size: 17px; color: var(--ink-2); margin: 0 0 22px; line-height: 1.3; font-size-adjust: ex-height 0.549; }
+.viz { font-family: var(--chart-cond); font-size-adjust: ex-height 0.549; }
+.foot { margin-top: 16px; font-family: var(--chart-font); font-size: 12px; line-height: 1.45; color: var(--ink-3); }
+.foot p { margin: 0 0 6px; }
+.credit { font-family: var(--chart-font); text-transform: uppercase; letter-spacing: .02em; font-size: 11.5px; color: #737272; text-align: right; margin-top: 10px; padding-top: 6px; border-top: 1.5px solid var(--rule-2); }
+.card.is-na .foot { display: none; }   /* no chart, so no note or source for it */
+.na { font-size: 16px; color: var(--ink-3); background: var(--panel); border-radius: 6px; padding: 26px 20px; text-align: center; }
+
+/* bar charts */
+.bars { display: grid; grid-template-columns: minmax(120px, 34%) 1fr; row-gap: 14px; column-gap: 12px; }
+.bars .bl { text-align: right; align-self: center; font-size: 17px; line-height: 1.2; color: var(--ink); }
+.bars .tr { position: relative; height: 32px; }
+.bars .b { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 0 4px 4px 0; transition: width .6s cubic-bezier(.4,0,.2,1); }
+/* z-order inside a track: bar, then the dashed U.S. line (drawn over the bar so it shows its
+   position), then the value label on a white chip, so the line passes behind the label and never
+   reads as the label's own mark */
+.bars .b { z-index: 1; }
+.bars .us { position: absolute; z-index: 2; top: -7px; bottom: -7px; width: 8px; margin-left: -4px; border-radius: 4px; background: rgba(255,255,255,.7); pointer-events: none; transition: left .6s cubic-bezier(.4,0,.2,1), opacity .3s; }
+/* the dashes sit on a faint white band, so they stay visible where they cross the green bar */
+.bars .us::before { content: ""; position: absolute; left: 3px; top: 3px; bottom: 3px; border-left: 2px dashed #999; }
+.bars .bv { position: absolute; z-index: 3; top: 50%; transform: translateY(-50%); font-size: 17px; font-variant-numeric: tabular-nums; white-space: nowrap; background: var(--paper); padding: 0 4px; margin-left: -4px; line-height: 1.3; transition: left .6s cubic-bezier(.4,0,.2,1); }
+.key { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; font-size: 15px; color: var(--ink-2); margin: 0 0 16px; }
+.key span { display: inline-flex; align-items: center; gap: 7px; }
+.key .ust { width: 0; height: 18px; border-left: 2px dashed #a8a8a8; }
+.key .sw { width: 24px; height: 4px; border-radius: 2px; }
+.key .swd { width: 24px; height: 0; border-top: 2.5px dashed currentColor; }
+.cmp-row { margin: 0 0 14px; font-size: 15px; color: var(--ink-2); display: flex; justify-content: center; }
+.cmp-row label { display: inline-flex; gap: 7px; align-items: center; cursor: pointer; }
+.cmp-row input { width: 16px; height: 16px; margin: 0; accent-color: var(--green); }
+
+/* stacked bar: segments are exact percentages (a white right border stands in for the gap),
+   so the bracket over the first three can be sized in percent too */
+.stackwrap { position: relative; padding-top: 40px; margin: 0 0 16px; }
+.stack { display: flex; height: 48px; }
+.stack .seg { flex: 0 1 auto; min-width: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; border-right: 2px solid var(--paper); transition: flex-basis .6s cubic-bezier(.4,0,.2,1); font-size: 16px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.stack .seg:first-child { border-radius: 4px 0 0 4px; } .stack .seg:last-child { border-radius: 0 4px 4px 0; border-right: 0; }
+.legend .has-parts { text-decoration: underline dotted #9a9a9a; text-underline-offset: 3px; cursor: help; }
+.tip .tip-parts { display: block; margin-top: 5px; padding-top: 5px; border-top: 1px solid rgba(255,255,255,.25); }
+.tip .tip-parts span { display: block; }
+.tip .tip-note { display: block; margin-top: 5px; opacity: .7; font-size: 12px; }
+.bracket { position: absolute; left: 0; top: 0; height: 40px; transition: width .6s cubic-bezier(.4,0,.2,1); }
+.bracket .bt { position: absolute; left: 0; right: 0; bottom: 6px; height: 9px; border: 1.5px solid #a3a3a3; border-bottom: 0; border-radius: 3px 3px 0 0; }
+.bracket .bt::after { content: ""; position: absolute; left: 50%; top: -7px; height: 6px; border-left: 1.5px solid #a3a3a3; }
+.bracket .bl2 { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); white-space: nowrap; font-family: var(--chart-cond); font-size: 17px; font-weight: 600; color: #8a8a8a; font-variant-numeric: tabular-nums; }
+.legend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto); grid-auto-flow: column; gap: 10px 22px; }
+.legend li { display: grid; grid-template-columns: 16px 1fr auto; gap: 8px; align-items: baseline; font-size: 16px; line-height: 1.25; }
+.legend .sq { width: 14px; height: 14px; border-radius: 2px; border: 1px solid rgba(0,0,0,.12); align-self: center; }
+.legend .lv { font-variant-numeric: tabular-nums; color: var(--ink); }
+.legend .lp { color: var(--ink-3); font-size: 14px; margin-left: 4px; }
+
+/* line chart */
+.line svg { display: block; width: 100%; overflow: visible; }
+.line text { font-family: var(--chart-cond); font-size: 16px; fill: var(--ink); }
+.line text.tick { fill: var(--ink-2); }
+.line .grid { stroke: var(--rule); stroke-width: 1; }
+.line .zero { stroke: #1c1c1c; stroke-width: 1.5; }
+.line .xt { stroke: var(--rule-2); stroke-width: 1.5; }
+.line .guide { stroke: #7d7d7d; stroke-dasharray: 3 3; }
+
+/* footnote + buttons */
+.end { border-top: 1px solid var(--rule); margin-top: 10px; padding: 26px 0 70px; }
+.cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 18px; }
+.cta { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-family: var(--head-font); font-weight: 700; font-size: 15px; color: #fff; background: var(--dark-blue); padding: 11px 16px; border-radius: 3px; text-decoration: none; }
+.cta:hover, .cta:focus-visible { filter: brightness(1.2); }
+.cta svg { width: 16px; height: 16px; flex: none; }
+.fn { font-size: 13px; line-height: 1.55; color: var(--ink-3); margin: 0 0 6px; max-width: 760px; }
+
+.tip { position: fixed; z-index: 50; pointer-events: none; background: #1c1c1c; color: #fff; font: 500 13px/1.45 var(--page-font); padding: 7px 10px; border-radius: 4px; opacity: 0; transition: opacity .12s; max-width: 300px; }
+.tip.on { opacity: 1; }
+.tip b { font-weight: 700; }
+
+/* ---------- editor (✎, password-gated): same panel as cbpp-scrolly pages, trimmed to what a dashboard needs ---------- */
+.edit-bar { position: fixed; top: 12px; right: 12px; z-index: 60; width: 244px; background: #23272e; border: 1px solid #353b44; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.3); font: 600 12px/1.2 var(--head-font); color: #fff; }
+.edit-bar button { all: unset; box-sizing: border-box; cursor: pointer; }
+.edit-bar button:focus-visible { outline: 2px solid #5fb3ae; outline-offset: 2px; border-radius: 6px; }
+.edit-bar .eb-head { display: flex; align-items: center; gap: 6px; padding: 8px 8px 6px 12px; letter-spacing: .08em; text-transform: uppercase; font-size: 11px; color: rgba(255,255,255,.75); }
+.edit-bar .eb-head > span { margin-right: auto; }
+.edit-bar .eb-min { padding: 2px 8px; font-size: 18px; line-height: 1; color: #fff; border-radius: 6px; }
+.edit-bar .eb-min:hover { background: rgba(255,255,255,.14); }
+.edit-bar .eb-lockbtn { padding: 3px 8px; border-radius: 6px; font-size: 11px; letter-spacing: .04em; text-transform: none; color: rgba(255,255,255,.75); box-shadow: inset 0 0 0 1px #4a505a; }
+.edit-bar .eb-lockbtn:hover { color: #fff; background: rgba(255,255,255,.08); }
+.edit-bar .eb-body { padding: 0 12px 12px; }
+.edit-bar .eb-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 0; border-top: 1px solid rgba(255,255,255,.1); }
+.edit-bar .eb-name { color: rgba(255,255,255,.8); font-weight: 600; }
+.edit-bar .eb-sw { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 11px; }
+.edit-bar .eb-sw .opt { color: rgba(255,255,255,.5); transition: color 120ms; }
+.edit-bar .eb-sw[aria-checked="false"] .opt:first-child, .edit-bar .eb-sw[aria-checked="true"] .opt:last-child { color: #fff; }
+.edit-bar .eb-sw .track { position: relative; width: 30px; height: 16px; border-radius: 999px; background: #4a505a; transition: background 150ms; flex: 0 0 auto; }
+.edit-bar .eb-sw .knob { position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: transform 150ms; }
+.edit-bar .eb-sw[aria-checked="true"] .track { background: #2a7a77; }
+.edit-bar .eb-sw[aria-checked="true"] .knob { transform: translateX(14px); }
+.edit-bar .eb-status { display: block; margin: -2px 0 4px; font-size: 11px; font-weight: 400; color: rgba(255,255,255,.65); }
+.edit-bar .eb-status a, .edit-bar .eb-details a { color: #8fd3cf; font-weight: 600; }
+.edit-bar .eb-run { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 10px; padding: 9px 10px; border-radius: 7px; background: #0c4645; color: #fff; font-weight: 700; }
+.edit-bar .eb-run:hover { background: #083938; }
+.edit-bar .eb-run svg { width: 12px; height: 12px; }
+.edit-bar .eb-run[disabled] { opacity: .6; cursor: progress; }
+.edit-bar .eb-copysrc { margin-top: 6px; background: transparent; box-shadow: inset 0 0 0 1px #4a505a; font-weight: 600; }
+.edit-bar .eb-copysrc:hover { background: rgba(255,255,255,.08); }
+.edit-bar .eb-more { display: flex; align-items: center; gap: 6px; width: 100%; margin-top: 8px; padding: 4px 0; color: rgba(255,255,255,.6); font-size: 11px; }
+.edit-bar .eb-more:hover { color: #fff; }
+.edit-bar .eb-more .chev { display: inline-block; width: 10px; transition: transform 150ms; }
+.edit-bar .eb-more[aria-expanded="true"] .chev { transform: rotate(90deg); }
+.edit-bar .eb-details { display: none; padding: 2px 0 0 16px; font-size: 11px; font-weight: 400; line-height: 1.45; color: rgba(255,255,255,.55); }
+.edit-bar .eb-details.open { display: block; }
+.edit-bar .eb-details p { margin: 0 0 6px; }
+.edit-bar .eb-details b { color: rgba(255,255,255,.75); font-weight: 600; }
+.edit-bar .eb-lock { display: block; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.1); }
+.edit-bar .eb-lock label { display: block; margin-bottom: 6px; color: rgba(255,255,255,.8); }
+.edit-bar .eb-lock input { box-sizing: border-box; width: 100%; padding: 7px 9px; border-radius: 6px; border: 1px solid #4a505a; background: #15181d; color: #fff; font: 500 13px var(--head-font); }
+.edit-bar .eb-lock input:focus { outline: 2px solid #5fb3ae; outline-offset: 1px; }
+.edit-bar .eb-lock .eb-run { margin-top: 8px; }
+.edit-bar .eb-err { margin: 6px 0 0; font-weight: 600; font-size: 11px; color: #ffaaa6; }
+.edit-bar .eb-err:empty { display: none; }
+.edit-bar .eb-lock-note { margin: 8px 0 0; font-weight: 400; font-size: 11px; line-height: 1.4; color: rgba(255,255,255,.55); }
+.edit-bar.min { width: auto; border-radius: 999px; }
+.edit-bar.min .eb-head, .edit-bar.min .eb-body { display: none; }
+.edit-bar .eb-open { display: none; width: 34px; height: 34px; border-radius: 999px; background: #23272e; box-shadow: 0 0 0 1px #353b44; color: #fff; font-size: 15px; text-align: center; line-height: 34px; }
+.edit-bar.min .eb-open { display: block; }
+/* the sticky state bar leaves room for the ✎ button */
+html.editing .picker .wrap { padding-right: 60px; }
+/* Edit text: editable blocks get a dashed outline; edited ones a solid teal one */
+html.editing-text [data-edit] { outline: 1.5px dashed rgba(42,122,119,.6); outline-offset: 4px; border-radius: 2px; cursor: text; }
+html.editing-text [data-edit]:focus { outline: 2px solid #2a7a77; background: rgba(42,122,119,.06); }
+html.editing-text [data-edit].edited { outline-color: #2a7a77; outline-style: solid; }
+/* Editorial text: headings, tile labels and chart titles written for the dashboard (not from the fact sheets) */
+html.show-prov [data-ed] { background: rgba(76,141,214,.16); box-shadow: inset 3px 0 0 #4c8dd6; border-radius: 2px; }
+/* Data tables: each chart's numbers for the selected state (and the U.S.), under the chart */
+.fig-data { display: none; margin: 14px 0 0; font-family: var(--chart-font); font-size: 12.5px; color: var(--ink-2); }
+html.show-data .fig-data { display: block; }
+.fig-data summary { cursor: pointer; font-weight: 700; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.fig-data .tw { overflow-x: auto; margin-top: 8px; }
+.fig-data table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.fig-data th, .fig-data td { padding: 4px 8px; border-bottom: 1px solid #e4e4e4; text-align: right; white-space: nowrap; }
+.fig-data th:first-child, .fig-data td:first-child { text-align: left; white-space: normal; }
+.fig-data th { font-weight: 700; color: var(--ink); border-bottom-color: var(--rule-2); }
+/* Phone preview: a phone-size copy of the page in a frame */
+#phone-preview { position: fixed; inset: 0; z-index: 59; background: rgba(15,17,20,.72); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#phone-preview .pp-frame { width: 390px; height: 844px; padding: 12px; box-sizing: content-box; background: #111; border-radius: 44px; box-shadow: 0 20px 60px rgba(0,0,0,.5); transform-origin: top center; }
+#phone-preview iframe { width: 390px; height: 844px; border: 0; border-radius: 32px; background: #fff; display: block; }
+#phone-preview .pp-cap { margin-top: 12px; font: 600 12px var(--head-font); color: rgba(255,255,255,.8); }
+/* check results */
+#check-panel { position: fixed; right: 12px; bottom: 12px; z-index: 61; width: 360px; max-height: min(78vh, 640px); display: flex; flex-direction: column; background: #23272e; color: #fff; border: 1px solid #353b44; border-radius: 10px; box-shadow: 0 8px 28px rgba(0,0,0,.35); font: 600 12px/1.35 var(--head-font); }
+@media (max-width: 899px) { #check-panel { left: 8px; right: 8px; width: auto; bottom: 8px; max-height: 72vh; } }
+#check-panel button { all: unset; box-sizing: border-box; cursor: pointer; }
+#check-panel button:focus-visible { outline: 2px solid #5fb3ae; outline-offset: 1px; border-radius: 5px; }
+#check-panel .ck-head { padding: 12px 14px 10px; border-bottom: 1px solid rgba(255,255,255,.1); }
+#check-panel .ck-title { display: flex; justify-content: space-between; align-items: center; letter-spacing: .08em; text-transform: uppercase; font-size: 11px; color: rgba(255,255,255,.75); }
+#check-panel .ck-close { font-size: 18px; line-height: 1; padding: 0 6px; border-radius: 5px; color: #fff; }
+#check-panel .ck-close:hover { background: rgba(255,255,255,.14); }
+#check-panel .ck-progress { margin-top: 6px; font-size: 11px; font-weight: 400; color: rgba(255,255,255,.65); min-height: 1.35em; }
+#check-panel ul { list-style: none; margin: 0; padding: 2px 0; overflow: auto; flex: 1 1 auto; }
+#check-panel .ck-row { border-bottom: 1px solid rgba(255,255,255,.06); }
+#check-panel .ck-toggle { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 14px; }
+#check-panel .ck-toggle:hover { background: rgba(255,255,255,.05); }
+#check-panel .ck-ico { flex: 0 0 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 800; }
+#check-panel .pending .ck-ico { border: 1.5px solid rgba(255,255,255,.3); }
+#check-panel .running .ck-ico { border: 2px solid rgba(255,255,255,.25); border-top-color: #5fb3ae; animation: ck-spin .8s linear infinite; }
+@keyframes ck-spin { to { transform: rotate(360deg); } }
+#check-panel .pass .ck-ico { background: #2f9e6a; color: #fff; }
+#check-panel .fail .ck-ico { background: #d9534f; color: #fff; }
+#check-panel .skip .ck-ico { background: #555b65; color: #fff; }
+#check-panel .ck-name { font-size: 13px; color: #fff; white-space: nowrap; }
+#check-panel .ck-sum { flex: 1; min-width: 0; font-weight: 400; color: rgba(255,255,255,.65); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#check-panel .fail .ck-sum { color: #ff9b97; }
+#check-panel .ck-chev { flex: 0 0 auto; width: 10px; color: rgba(255,255,255,.55); transition: transform 150ms; }
+#check-panel .ck-toggle[aria-expanded="true"] .ck-chev { transform: rotate(90deg); }
+#check-panel .ck-more { display: none; padding: 0 14px 10px 42px; font-weight: 400; font-size: 11.5px; line-height: 1.45; color: rgba(255,255,255,.72); }
+#check-panel .ck-more.open { display: block; }
+#check-panel .ck-desc { color: rgba(255,255,255,.5); margin-bottom: 6px; }
+#check-panel .ck-det > div { margin-bottom: 4px; overflow-wrap: anywhere; }
+#check-panel .ck-det .bad { color: #ffaaa6; }
+#check-panel .ck-foot { display: flex; gap: 8px; padding: 10px 14px 12px; border-top: 1px solid rgba(255,255,255,.1); }
+#check-panel .ck-act { flex: 1; text-align: center; padding: 8px 10px; border-radius: 7px; background: #0c4645; color: #fff; font-weight: 700; }
+#check-panel .ck-act:hover { background: #083938; }
+#check-panel .ck-act[disabled] { opacity: .45; cursor: default; }
+
+/* back to top: a teal circle with a white chevron (same button as cbpp-scrolly pages) */
+.to-top { all: unset; box-sizing: border-box; cursor: pointer; position: fixed; right: 16px; bottom: 16px; z-index: 57; width: 44px; height: 44px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: #518a8a; color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.18); opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity 200ms, transform 200ms, background-color 150ms; }
+.to-top svg { width: 22px; height: 22px; }
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top.show:hover { background: #3f7373; }
+.to-top:focus-visible { outline: 3px solid #7cc0bd; outline-offset: 2px; }
+
+@media (max-width: 860px) {
+  .row { grid-template-columns: 1fr; gap: 22px; }
+  .tiles { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 16px; }
+  .hero { padding: 26px 16px 4px; }
+  h1 { font-size: 30px; }
+  .dek { font-size: 17px; }
+  .masthead img { height: 48px; }
+  .picker select { min-width: 0; flex: 1; font-size: 16px; }
+  .picker .cmp { display: none; }   /* each chart carries its own U.S. key; keep the sticky bar one line */
+  .state-title { font-size: 25px; }
+  .section h2 { font-size: 21px; }
+  .card h3 { font-size: 19px; }
+  .card .sub { font-size: 15.5px; }
+  .tile .v { font-size: 25px; }
+  .bars { grid-template-columns: minmax(96px, 38%) 1fr; row-gap: 10px; }
+  .bars .bl, .bars .bv { font-size: 15px; }
+  .bars .tr { height: 28px; }
+  .legend { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
+  .stack .seg { font-size: 14px; }
+  .cta-row { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) { .bars .b, .bars .bv, .bars .us, .stack .seg, .bracket, .to-top { transition: none; } }
+</style>
+</head>
+<body>
+<header class="masthead"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NzguNzUgMjcxLjEzIj48ZGVmcz48c3R5bGU+LmNscy0xLC5jbHMtMntmaWxsOiMwMDM3Njc7fS5jbHMtMntmaWxsLXJ1bGU6ZXZlbm9kZDt9PC9zdHlsZT48L2RlZnM+PGcgaWQ9IkxheWVyXzIiIGRhdGEtbmFtZT0iTGF5ZXIgMiI+PGcgaWQ9IkxheWVyXzEtMiIgZGF0YS1uYW1lPSJMYXllciAxIj48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0yMDEuNzUsMTgyLjUxYTQuMzcsNC4zNywwLDAsMS00LjU4LTMuNjJjLTEuNDksMi41Mi00LjE5LDMuNzktOC4xNSwzLjc5cy02LjYtMi41My02LjYtNS43M2MwLTQuODMsNC45NC03Ljc1LDE0LjIyLTcuNzVoLjN2LTUuOGMwLTIuODEtMS4yMS00LjEzLTQuNDMtNC4xM3MtNC45MywyLTQuOTMsMi44MWMwLC40NywxLjYxLjkyLDEuNjEsMi41M2EyLjQyLDIuNDIsMCwwLDEtMi40NiwyLjcsMi41MiwyLjUyLDAsMCwxLTIuNjQtMi43YzAtMy4yMSwzLjM4LTYuMTQsOC41NC02LjE0YTEwLjU2LDEwLjU2LDAsMCwxLDYuNDIsMmMyLjE5LDEuNiwyLjM2LDIuOTIsMi4zNiw1LjUxdjExLjUzYzAsMi40Ny41OCwzLjYxLDEuNzIsMy42MXMxLjg0LS43NSwyLjkyLTIuMThsLjY0LjU4QzIwNS4wOCwxODEuNTMsMjAzLjY1LDE4Mi41MSwyMDEuNzUsMTgyLjUxWm0tNC44MS0xMi40NWMtLjY0LS4wNi0xLjIxLS4wNi0xLjczLS4wNi01LjI3LDAtNy44LDItNy44LDYuMywwLDMuMjgsMS41LDUuMTEsNCw1LjExYTYuMjksNi4yOSwwLDAsMCw1LjUxLTMuNjFaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMjA2LjgsMTgxLjE5aDMuMjhWMTYwSDIwNi44di0uOGgyLjc1YTE1LjM0LDE1LjM0LDAsMCwwLDUuMzQtLjY5djUuMTFjMi4xMi0zLjQ1LDQuNy01LjExLDguMDktNS4xMSw0LjQ3LDAsNy4yOCwyLjcsNy4yOCw3LjE3djE1LjU1aDMuMzN2LjhIMjIyLjI4di0uOGgzLjIyVjE2NGMwLTMtLjU4LTQuNDEtMy4xNi00LjQxLTMsMC01LjM5LDEuODMtNy40NSw1LjYydjE2SDIxOHYuOEgyMDYuOFoiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0yNDYuNTUsMTgyLjY4Yy02LjMsMC0xMC45MS00LjgyLTEwLjkxLTEyLjE2LDAtNi43Nyw1LTEyLDEwLjM5LTEyLDMuMjcsMCw2LDEuODQsNy42Myw1LjI4di0xOWgtMy4yN1YxNDRoMi43NmExMC4zMSwxMC4zMSwwLDAsMCw1LjM0LTEuMzh2MzguNTVoMy4zMnYuOGgtOC4wOVYxNzguMkMyNTEuNzcsMTgxLjE5LDI0OS40OCwxODIuNjgsMjQ2LjU1LDE4Mi42OFptLS4yOS0uODZjMy4zMywwLDUuODUtMiw3LjQtNS42OFYxNjUuODdjLTEuNDktNC4wNy00LjE4LTYuMy03LjI4LTYuMy0zLjY2LDAtNS41MSwyLjU4LTUuNTEsNy42OHY2LjZDMjQwLjg3LDE3OS4yOSwyNDIuMzEsMTgxLjgyLDI0Ni4yNiwxODEuODJaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNMTU0LjY1LDgzLjloLTE3Vjc5LjQ1YzUuMTMtLjU2LDEwLjY5LS45MywxNi43Mi0xaC4yOUMxNTQuNTYsNzguMzQsMTU0LjY1LDgzLjksMTU0LjY1LDgzLjlaTTEuNTYsMjAxLjRoMTd2MTdoLTE3Wk0yMSwyMTguNHYtMTdoNWExNTAuMzcsMTUwLjM3LDAsMCwwLDIuMjMsMTdabTM0LjU4LTE3aDEuODh2MTAuNzVRNTYuMjYsMjA2Ljg0LDU1LjU4LDIwMS40Wm00LjMsMTd2LTE3aDE3djE3Wm0xOS40NCwwdi0xN2gxN3YxN1ptMTkuNDQsMHYtMTdoMTd2MTdabTE5LjQ0LDB2LTE3aDE3djE3Wm0xOS40NC0xN2gxN3YxN2gtMTdaTTEuNTYsMTk5LjE5di0xN2gxN3YxN1ptMTkuNDQsMHYtMTdoNC43OHEtLjIxLDMuNDctLjIxLDYuNTRjMCwzLjQyLjA5LDYuOTEuMzEsMTAuNDdabTMzLjYzLTE3aDIuODN2MTdINTUuMzJhMTIwLjExLDEyMC4xMSwwLDAsMS0uNzEtMTNabTUuMjUsMTd2LTE3aDE3djE3Wm0xOS40NCwwdi0xN2gxN3YxN1ptMTkuNDQsMHYtMTdoMTd2MTdabTE5LjQ0LDB2LTE3aDE3djE3Wm0xOS40NCwwdi0xN2gxN3YxN1pNMS41NiwxODBWMTYzaDE3djE3Wk0yMSwxODBWMTYzaDcuNDlhMTI4LjE2LDEyOC4xNiwwLDAsMC0yLjU1LDE3Wm0zNC43Ni0xN2gxLjd2MTdINTQuNjhDNTQuODEsMTc0LjE3LDU1LjE1LDE2OC40OSw1NS43NiwxNjNabTQuMTIsMTdWMTYzaDE3djE3Wm0xOS40NCwwVjE2M2gxN3YxN1ptMTkuNDQsMFYxNjNoMTd2MTdabTE5LjQ0LDBWMTYzaDE3djE3Wm0xOS40NCwwVjE2M2gxN3YxN1pNMS41NiwxNjAuNzZ2LTE3aDE3djE3Wm0xOS40NCwwdi0xN0gzNC4xN2ExMzUuNjIsMTM1LjYyLDAsMCwwLTUuMTksMTdabTM2LjQ2LTkuMDl2OS4wOUg1NkM1Ni4zOSwxNTcuNjgsNTYuODgsMTU0LjY1LDU3LjQ2LDE1MS42N1ptMi40Miw5LjA5di0xN2gxN3YxN1ptMTkuNDQsMHYtMTdoMTd2MTdabTE5LjQ0LDB2LTE3aDE3djE3Wm0xOS40NCwwdi0xN2gxN3YxN1ptMTkuNDQsMHYtMTdoMTd2MTdaTTEuNTYsMTQxLjU1di0xN2gxN3YxN1ptMTkuNDQsMHYtMTdIMzh2MTAuMTJjLTEuMDgsMi4zLTIuMDcsNC42LTMsNi44OVptMTkuNDUtMTEuOHYtNS4yMWgyLjg2UTQxLjc5LDEyNy4xMiw0MC40NSwxMjkuNzVabTI2LjE4LTUuMjFINzYuODl2MTdoLTE3QTkzLjE1LDkzLjE1LDAsMCwxLDY2LjYzLDEyNC41NFptMTIuNjksMTd2LTE3aDE3djE3Wm0xOS40NCwwdi0xN2gxN3YxN1ptMTkuNDQsMHYtMTdoMTd2MTdabTE5LjQ0LDB2LTE3aDE3djE3Wk0xLjU2LDEyMi4zM3YtMTdoMTd2MTdabTE5LjQ0LDB2LTE3SDM4djE3Wm0xOS40NS0xN0g1Ny4yN2ExMTguOSwxMTguOSwwLDAsMC0xMi42MywxN0g0MC40NVptMzYuNDQsMy44NHYxMy4xN0g2Ny44MkE4NS4xNSw4NS4xNSwwLDAsMSw3Ni44OSwxMDkuMTZabTIuNDMsMTMuMTd2LTE2bDEtMS4wNWgxNnYxN1ptMTkuNDQsMHYtMTdoMTd2MTdabTE5LjQ0LDB2LTE3aDE3djE3Wm0xOS40NCwwdi0xN2gxN3YxN1pNMS41NiwxMDMuMTJ2LTE3aDE3djE3Wm0xOS40NCwwdi0xN0gzOHYxN1ptMTkuNDUsMHYtMTdoMTd2MTdabTE5LjQzLS42MlY4Ni4xMWgxN3YxLjY1YTExNS42MiwxMTUuNjIsMCwwLDAtMTUuMTgsMTIuODhaTTk2LjMyLDkyLjE0djExSDgyLjQzbDEuMjItMS4xOUE3MC4zNyw3MC4zNywwLDAsMSw5Ni4zMiw5Mi4xNFptMi40NCwxMVY5MC43NGE3OC42MSw3OC42MSwwLDAsMSwxMC00LjYzaDd2MTdabTE5LjQ0LDB2LTE3aDE3djE3Wm0xOS40NCwwdi0xN2gxN3YxN1pNMS41Niw2Ni44OWgxN3YxN2gtMTdaTTIxLDgzLjl2LTE3SDM4djE3Wm0xOS40NSwwdi0xN2gxN3YxN1ptMTkuNDMsMHYtMTdoMTd2MTdabTE5LjQ0LDB2LTE3aDE3Vjc3YTEwNy41OCwxMDcuNTgsMCwwLDAtMTMuNTYsN1ptMzYuNDUtLjE3LS41OS4xN1pNOTguNzYsNzZWNjYuODloMTd2My43MkExMjMuNjgsMTIzLjY4LDAsMCwwLDk4Ljc2LDc2Wm0xOS40NC01LjlWNjYuODloMTdDMTI5LjEzLDY4LDEyMy40OCw2OC44OSwxMTguMiw3MC4wNVptMCwxMy44NVY4M2ExMjQuNzIsMTI0LjcyLDAsMCwxLDE3LTMuM1Y4My45WiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTI3My44LDIwMS45M2g3VjE0My43NGgtN3YtMS4yOWgyMy43OGMxNS4zMywwLDIzLjIyLDYsMjMuMjIsMTYuNzEsMCwxMC41NS04LjM1LDE3LjcxLTIwLjc0LDE3LjcxYTM0LjM4LDM0LjM4LDAsMCwxLTEwLjE5LTEuNjZ2MjYuNzJoNi42djEuMjhIMjczLjhabTE2LjA3LTI4LjM3YTI3LjM0LDI3LjM0LDAsMCwwLDguNjMsMS42NWM4LjA4LDAsMTMuNDktNS43OCwxMy40OS0xNS4yMywwLTExLTYuNTEtMTYuNDMtMTkuNTUtMTYuNDMtLjgyLDAtMS42NC4wOS0yLjU3LjA5WiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTMzMC44LDE3MS4xOGExNi43NiwxNi43NiwwLDAsMSwxMi4zMS01LjZjOS41NCwwLDE3LjgsOC45LDE3LjgsMTkuMzZhMjAsMjAsMCwwLDEtNS42LDEzLjc3LDE2LjE1LDE2LjE1LDAsMCwxLTEyLjIsNS41MSwxNi42NiwxNi42NiwwLDAsMS0xMi4zMS01LjUxLDE5LjcyLDE5LjcyLDAsMCwxLDAtMjcuNTNabTEyLjMxLDMxLjc1YzYuNiwwLDkuNTQtNCw5LjU0LTEyLjQ3VjE3OS4zNWMwLTguNDUtMi45NC0xMi40OC05LjU0LTEyLjQ4cy05LjY1LDQtOS42NSwxMi40OHYxMS4xMUMzMzMuNDYsMTk4LjksMzM2LjQ5LDIwMi45MywzNDMuMTEsMjAyLjkzWiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTM2NC4xMiwyMDEuOTNoNS4yNFYxNDMuNzRoLTUuMjR2LTEuMjloNC40MWExNS43LDE1LjcsMCwwLDAsOC41NC0yLjJ2NjEuNjhoNXYxLjI4aC0xOFoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik0zOTIuODQsMTUxLjI1YTQsNCwwLDAsMSw0LDQuMTEsNCw0LDAsMCwxLTQsNCw0LDQsMCwwLDEtNC00QTQuMDgsNC4wOCwwLDAsMSwzOTIuODQsMTUxLjI1WiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTM4NC41LDE2OHYtMS4yOGg0LjRjMy44NSwwLDYuNy0uMzcsOC41My0xLjExdjM2LjM1aDUuMDV2MS4yOGgtMTh2LTEuMjhoNS4yM1YxNjhaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNNDI0LjUsMjA0LjMxYy0xMC42MywwLTE4LTcuNDQtMTgtMTguMjcsMC0xMS42NSw4LjUzLTIwLjU1LDE5LTIwLjU1LDYuODgsMCwxMS45MywzLjg2LDExLjkzLDguMzZBNC40OSw0LjQ5LDAsMCwxLDQzMywxNzhhNC4xMiw0LjEyLDAsMCwxLTQtNC4yMWMwLTIuNjcsMi40OS00LjMzLDIuNDktNC42OSwwLS43NC0yLjMxLTIuNTctNS44OC0yLjU3YTEwLjYyLDEwLjYyLDAsMCwwLTguMDgsMy4zYy0yLjY2LDMtMi44NCw2Ljc5LTIuODQsMTJ2NS44OGMwLDQuODcuMTgsOC42MywyLjQ4LDExLjY2LDEuODMsMi4zOCw0LjIyLDMuMyw3LjYxLDMuMyw2Ljg4LDAsMTEtMy45NSwxMS44NC0xMS42Nkg0MzhDNDM3LjE4LDE5OS4zNiw0MzEuOTQsMjA0LjMxLDQyNC41LDIwNC4zMVoiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik00NTcuNjQsMjE3Ljg5Yy0xLjgzLDUuNzktMy44NSw4LjE4LTguMTcsOC4xOGE0LjQxLDQuNDEsMCwwLDEtNC41LTQuNiw0LDQsMCwwLDEsMy45NS00LjEyLDMuODgsMy44OCwwLDAsMSwzLjg2LDQuMTJjMCwuMjgtLjEuNjQtLjEsMS4xMSwwLC4wOS4xLjE4LjI4LjE4LDIuMzksMCw0LTYuMDYsNi42MS0xOC4xOEw0NDMuNzgsMTY4aC0zLjg2di0xLjI4SDQ1N1YxNjhoLTUuMjRsMTEuMywyNyw4LjA4LTIxLjg1YTguMzEsOC4zMSwwLDAsMCwuNzItM2MwLTItMi4yOC0yLTcuNTItMi4xdi0xLjI4aDE0LjQxVjE2OGgtLjQ3Yy0yLjg0LDAtNC4zOSwyLjI5LTYuMzIsNy4zNEw0NjMuODgsMTk3QzQ2MC44NSwyMDUuMTQsNDU5LjM5LDIxMi4yLDQ1Ny42NCwyMTcuODlaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTk3LjEzLDMxLjc4YTEwLjQ3LDEwLjQ3LDAsMCwxLDcuNjktMy41MWM2LDAsMTEuMTMsNS41NywxMS4xMywxMi4xMWExMi40NywxMi40NywwLDAsMS0zLjUsOC42LDEwLjA5LDEwLjA5LDAsMCwxLTcuNjMsMy40NUExMC40LDEwLjQsMCwwLDEsMTk3LjEzLDQ5YTEyLjM0LDEyLjM0LDAsMCwxLDAtMTcuMlptNy42OSwxOS44NWM0LjEzLDAsNi0yLjUzLDYtNy44MVYzNi44OGMwLTUuMjgtMS44NC03LjgxLTYtNy44MXMtNiwyLjUzLTYsNy44MXY2Ljk0QzE5OC43OSw0OS4xLDIwMC42OSw1MS42MywyMDQuODIsNTEuNjNaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMjE4LDUxaDMuMjZWMjkuNzdIMjE4VjI5aDIuNzVhMTUsMTUsMCwwLDAsNS4zMy0uNjl2NS4xMmMyLjEzLTMuNDUsNC43MS01LjEyLDguMDktNS4xMiw0LjQ4LDAsNy4yOSwyLjcsNy4yOSw3LjE4VjUxaDMuMzN2LjhIMjMzLjQ0VjUxaDMuMjJWMzMuNzljMC0zLjA1LS41Ny00LjQzLTMuMTYtNC40My0zLDAtNS4zOSwxLjg0LTcuNDYsNS42M1Y1MWgzLjE2di44SDIxOFoiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xNzkuNjIsMTI1LjI0aDYuNzlWNjcuMDVoLTYuNzlWNjUuNzZoMjRjMTQuMTMsMCwyMS43NSw1LjQxLDIxLjc1LDE0LjQyLDAsNy43LTYuMjQsMTMuMzktMTcuMTcsMTQuMTMsMTIuMzksMS4xOCwxOSw2LjY5LDE5LDE1LjYsMCw5LjM2LTcuOCwxNi42MS0yMC41NiwxNi42MUgxNzkuNjJabTE5LjczLTMxLjU4YzExLjc1LDAsMTcuMjUtMy42NywxNy4yNS0xMi40OCwwLTguMzUtNS43OC0xNC0xNi4yNC0xNEgxOTUuNVY5My41N0MxOTYuODgsOTMuNjYsMTk4LjE2LDkzLjY2LDE5OS4zNSw5My42NlptLjA5LDMxLjU4YzEyLjEyLDAsMTgtNC42OCwxOC0xNS42LDAtOS45Mi02LjYxLTE1LTE5LjU1LTE1LS43MywwLTEuNTYuMS0yLjM4LjF2MzAuNDdaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMjU2LjE2LDkxLjI4VjkwaDQuNGMzLjg2LDAsNi43MS0uMzYsOC41NS0xLjF2MzYuMzVoNS4xNHYxLjI4SDI2MS4zOXYtOC4xN2MtMy42Nyw1LjUxLTcuNzEsOC4xNy0xMy4xMyw4LjE3LTcuMTYsMC0xMS43NC00LjQtMTEuNzQtMTEuNDZWOTEuMjhoLTUuMjRWOTBoNC40MWMzLjg2LDAsNi43LS4zNiw4LjU0LTEuMVYxMTcuOGMwLDQuNzgsMS4zNyw3LDUuNDEsNyw0LjMyLDAsOC4xNy0zLDExLjg1LTlWOTEuMjhaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMjk1LjI2LDEyNy42MmMtMTAuMDksMC0xNy40NC03LjcxLTE3LjQ0LTE5LjQ1LDAtMTAuODMsOC0xOS4xOCwxNi42MS0xOS4xOCw1LjIzLDAsOS42MywyLjkzLDEyLjIxLDguNDNWNjcuMDVoLTUuMjNWNjUuNzZoNC40YTE2LjUsMTYuNSwwLDAsMCw4LjU0LTIuMnY2MS42OGg1LjMydjEuMjhIMzA2Ljczdi02QzMwMy42MSwxMjUuMjQsMzAwLDEyNy42MiwyOTUuMjYsMTI3LjYyWm0tLjQ2LTEuMzhjNS4zMiwwLDkuMzYtMy4xMiwxMS44NC05LjA4VjEwMC43M0MzMDQuMjUsOTQuMjIsMzAwLDkwLjY0LDI5NSw5MC42NGMtNS44NywwLTguODEsNC4xMy04LjgxLDEyLjN2MTAuNTVDMjg2LjE3LDEyMi4yMSwyODguNDYsMTI2LjI0LDI5NC44LDEyNi4yNFoiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0zMjMuMTUsMTE5LjczYzAtNSwzLTcuOCw4LjczLTguMDctNC40MS0yLjk0LTYuNjEtNi4wNi02LjYxLTEwLjEsMC02Ljg5LDUuODctMTIuNjcsMTQuNjgtMTIuNjdhMTMuMDcsMTMuMDcsMCwwLDEsOS42NCwzLjY3LDguNzIsOC43MiwwLDAsMSw2LjctMy40OGMyLjY2LDAsNC40LDEuNjUsNC40LDMuNjdhMi44NiwyLjg2LDAsMCwxLTMuMTIsM2MtMiwwLTMuMzgtMS4yOC0zLjM4LTIuNjZhMy43LDMuNywwLDAsMSwxLjE5LTIuNjYsOC42OCw4LjY4LDAsMCwwLTQuODcsMi45NGMyLjI5LDIuNzUsMy4zOSw1LjQxLDMuMzksOC4yNiwwLDctNi41MSwxMi41Ny0xNC4xMywxMi41Ny0yLjk0LDAtNS42LTEuMzgtOC4yNi0xLjM4LTMuODUsMC02LjUxLDIuMjItNi41MSw0LjYsMCwzLjM5LDMuMiwzLjY3LDkuOTEsMy42N2g3LjcxYzExLDAsMTUuNzksMS40NywxNS43OSwxMSwwLDkuOTItNy43MSwxNy4zNC0xOS41NSwxNy4zNC0xMSwwLTE3LjM1LTQuODUtMTcuMzUtMTEsMC0zLjc2LDIuOTMtNy41Miw4LjcxLTEwQzMyNi4wOSwxMjguMDgsMzIzLjE1LDEyNC4zMiwzMjMuMTUsMTE5LjczWm0xMy43OCw4LjQ0Yy03LjA2LDAtMTAuODQsMy42Ny0xMC44NCw5LjczczQuNzgsMTAuMSwxMi42NywxMC4xYzEwLjQ3LDAsMTcuNjItNi43LDE3LjYyLTEzLjc3LDAtNC45NS0zLjc2LTYuMDYtMTEuMzgtNi4wNlptMi45My0xNS4yM2M1Ljg4LDAsNy4yNi0zLjc2LDcuMjYtMTEuODQsMC03LjYyLTEuOTQtMTEuMTEtNy4zNS0xMS4xMS02LDAtNy42MSwzLjg2LTcuNjEsMTIuODZDMzMyLjE2LDEwOS44MiwzMzQuNDUsMTEyLjk0LDMzOS44NiwxMTIuOTRaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMzcxLjQzLDExNS4yM2MwLDcuNTMsMi42NiwxMC45Miw5LjE4LDEwLjkyLDYuMzMsMCwxMS4yOS00LjMxLDEzLjIyLTExLjg0aDEuMzdjLTIuMiw4LjU0LTcuOCwxMy40LTE0Ljk1LDEzLjQtOS4xOSwwLTE3LjE3LTguMTYtMTcuMTctMTkuMTgsMC0xMS4zOCw3LjA3LTE5LjY0LDE1LjctMTkuNjQsOC4yNiwwLDE1LjE0LDYuMzMsMTUuNzgsMTUuN0gzNzEuNDNabTE0LjE1LTExLjkzVjk5YzAtNi0yLjIyLTguODItNy4xNy04LjgyLTQuNjgsMC03LDMuMzEtNywxMC4xdjNaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNNDE0LjQ4LDEyNS43YzMsMCw1LjQxLTEuODQsNi41MS01aDEuMzhjLTEuMzgsNC41LTQuNjgsNy05LjI3LDdhMTAuOCwxMC44LDAsMCwxLTcuNTMtMi43NWMtMS44My0xLjc1LTItMy43Ni0yLTYuMTVWOTEuMjhoLTYuMzNWOTBjNy4yNiwwLDEwLjkzLTMuNzYsMTIuMjItMTIuMmgxLjA5VjkwaDEwLjE5djEuMjlINDEwLjUzVjEyMC4xQzQxMC41MywxMjQsNDExLjQ1LDEyNS43LDQxNC40OCwxMjUuN1oiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xNzcuNTQsMjY4LjY0aDdWMjEwLjQ2aC03di0xLjI5aDIzLjc3YzE1LjMzLDAsMjMuMjIsNiwyMy4yMiwxNi43LDAsMTAuNTUtOC4zNiwxNy43Mi0yMC43NCwxNy43MmEzNC42MiwzNC42MiwwLDAsMS0xMC4xOC0xLjY1djI2LjdoNi42djEuMjlIMTc3LjU0Wm0xNi4wNy0yOC4zNmEyNy4yMiwyNy4yMiwwLDAsMCw4LjYxLDEuNjZjOC4wOCwwLDEzLjUxLTUuNzksMTMuNTEtMTUuMjQsMC0xMS02LjUzLTE2LjQzLTE5LjU2LTE2LjQzLS44MiwwLTEuNjUuMDktMi41Ni4wOVoiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0yMjYuMjIsMjY4LjY0aDUuMjR2LTM0aC01LjI0VjIzMy40aDQuNDFhMjQuNzQsMjQuNzQsMCwwLDAsOC41NC0xLjF2OS41NGMyLjU3LTYuNDIsNS43Ny05LjU0LDEwLjA5LTkuNTQsMy41OCwwLDUuODcsMiw1Ljg3LDQuNzdzLTEuNDcsNC40Mi0zLjY3LDQuNDJhNC4wNyw0LjA3LDAsMCwxLTQuMTMtMy44Nyw1LjYsNS42LDAsMCwxLDEuNzUtMy41Nyw0Ljg3LDQuODcsMCwwLDAtMS4xMS0uMTljLTMuMjksMC03LDQuNjgtOC44LDEzLjMxdjIxLjQ3aDV2MS4yOWgtMThaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNMjY1LjE2LDIxOGE0LDQsMCwwLDEsNCw0LjExLDMuOTQsMy45NCwwLDAsMS00LDQsNCw0LDAsMCwxLTQtNEE0LjA3LDQuMDcsMCwwLDEsMjY1LjE2LDIxOFptLTguMzUsMTYuODR2LTEuMjhoNC4zOWMzLjg0LDAsNi42OC0uMzYsOC41LTEuMXYzNi4yMWg1djEuMjlIMjU2Ljgxdi0xLjI5SDI2MlYyMzQuODFaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMjgzLjc3LDIzNy45YTE2LjY3LDE2LjY3LDAsMCwxLDEyLjMtNS42YzkuNTMsMCwxNy44LDguOTEsMTcuOCwxOS4zNmEyMCwyMCwwLDAsMS01LjYsMTMuNzcsMTYuMTMsMTYuMTMsMCwwLDEtMTIuMiw1LjUxLDE2LjYxLDE2LjYxLDAsMCwxLTEyLjMtNS41MSwxOS43MiwxOS43MiwwLDAsMSwwLTI3LjUzWm0xMi4zLDMxLjc2YzYuNjEsMCw5LjUzLTQuMDUsOS41My0xMi40OXYtMTEuMWMwLTguNDUtMi45Mi0xMi40OC05LjUzLTEyLjQ4cy05LjY0LDQtOS42NCwxMi40OHYxMS4xQzI4Ni40MywyNjUuNjEsMjg5LjQ2LDI2OS42NiwyOTYuMDcsMjY5LjY2WiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTMxNy4wOCwyNjguNjRoNS4yM3YtMzRoLTUuMjNWMjMzLjRoNC40YzMuODYsMCw2LjctLjM3LDguNTQtMS4xdjkuNTRjMi41Ny02LjQyLDUuNzktOS41NCwxMC4wOS05LjU0LDMuNTksMCw1Ljg4LDIsNS44OCw0Ljc3cy0xLjQ4LDQuNDItMy42Niw0LjQyYTQuMDcsNC4wNywwLDAsMS00LjE0LTMuODcsNS42Myw1LjYzLDAsMCwxLDEuNzQtMy41Nyw0LjYxLDQuNjEsMCwwLDAtMS4xLS4xOWMtMy4zMSwwLTcsNC42OC04LjgxLDEzLjMxdjIxLjQ3aDUuMDZ2MS4yOWgtMThaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNMzU1LjkzLDIxOGE0LDQsMCwwLDEsNCw0LjExLDQsNCwwLDAsMS00LDQsNCw0LDAsMCwxLTQtNEE0LjA3LDQuMDcsMCwwLDEsMzU1LjkzLDIxOFptLTguMzUsMTYuODR2LTEuMjhIMzUyYzMuODUsMCw2LjY3LS4zNiw4LjUtMS4xdjM2LjIxaDV2MS4yOUgzNDcuNTh2LTEuMjloNS4yMlYyMzQuODFaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMzg0LjU0LDI2OS4xYzMsMCw1LjQxLTEuODMsNi41MS01aDEuMzljLTEuMzksNC40OS00LjY5LDctOS4yOCw3YTEwLjg1LDEwLjg1LDAsMCwxLTcuNTMtMi43NWMtMS44NC0xLjc1LTItMy43Ni0yLTYuMTZWMjM0LjY4aC02LjM1VjIzMy40YzcuMjYsMCwxMC45My0zLjc2LDEyLjIyLTEyLjJoMS4xdjEyLjJoMTAuMTh2MS4yOEgzODAuNTlWMjYzLjVDMzgwLjU5LDI2Ny4zNiwzODEuNTEsMjY5LjEsMzg0LjU0LDI2OS4xWiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTQwMywyMThhNCw0LDAsMCwxLDQsNC4xMSw0LDQsMCwwLDEtNCw0LDQsNCwwLDAsMS00LTRBNC4wOCw0LjA4LDAsMCwxLDQwMywyMThabS04LjM1LDE2Ljg0di0xLjI4SDM5OWMzLjg0LDAsNi42OC0uMzYsOC41MS0xLjF2MzYuMjFoNXYxLjI5SDM5NC42di0xLjI5aDUuMjJWMjM0LjgxWiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTQyNC4yOCwyNTguNjRjMCw3LjUzLDIuNjUsMTAuOTMsOS4xNywxMC45Myw2LjM0LDAsMTEuMjktNC4zMiwxMy4yMi0xMS44NUg0NDhjLTIuMTksOC41NC03LjgsMTMuNDEtMTUsMTMuNDEtOS4xNywwLTE3LjE1LTguMTgtMTcuMTUtMTkuMTksMC0xMS4zOCw3LjA2LTE5LjY0LDE1LjY5LTE5LjY0LDguMjYsMCwxNS4xMyw2LjMzLDE1Ljc4LDE1LjY5SDQyNC4yOFptMTQuMTMtMTEuOTN2LTQuMzJjMC02LTIuMi04LjgtNy4xNi04LjgtNC42OCwwLTcsMy4zLTcsMTAuMDh2M1oiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik00NTIuOTEsMjU3LjM2aC45MmMyLjIsOC4zNCw1LjU5LDEyLjExLDExLjU2LDEyLjExLDUuMTQsMCw4LjI2LTMuMjEsOC4yNi04LjQ0LDAtNC40MS0zLjEyLTctOC45MS03LTcuNTIsMC0xMS44My00LTExLjgzLTEwLjQ2czQuMzEtMTEuMiwxMC4xOS0xMS4yYzUuMjMsMCw4LjA3LDIuMzksOC43MiwyLjM5czEuMS0uNTYsMS4xLTEuNTZhMy40OCwzLjQ4LDAsMCwwLS4wOS0uOTJoMS40NlYyNDNoLTFjLTEuMzctNi4zMy00LjU5LTkuNDUtMTAtOS40NS00LjUsMC03LjUyLDIuOTMtNy41Miw2LjY5YTYuMTksNi4xOSwwLDAsMCwxLjY1LDQuMjJjMi4yOSwyLjMsNiwxLjg0LDEwLjQ2LDIuNDgsNi4yNC45Miw5LjczLDUuMDYsOS43MywxMS4xMSwwLDcuODktNC42OCwxMy0xMS41NiwxMy02LjQzLDAtOS4xOS0zLjQ5LTEwLjI4LTMuNDlzLTEuNTYuNzMtMS41NiwyLjU1aC0xLjI5WiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTM4LjU2LDMyLjc0djE2LjdoLTFjLS4zNy0yLjMxLTEuMi0zLjUtMi4zOS0zLjVzLTIuMzgsMS00LjMyLDIuMzFjLTIuMzEsMS41Ni00LjcsMy4yLTkuMTcsMy4yLTUuNDUsMC0xMS0yLjc2LTE1LjUxLTcuOUEyNC4yNSwyNC4yNSwwLDAsMSwwLDI2Ljc4YzAtNy41NCwyLjM5LTE0LjQsNi41Ny0xOS4yNUEyMC40MywyMC40MywwLDAsMSwyMiwwYzQuNywwLDcuMzgsMS43OSwxMC4wNywzLjM2LDEuNDEuODIsMi40NCwxLjcyLDMuNDksMS43MiwxLjI3LDAsMS45NC0xLDItM2gxVjE2Ljg1aC0xYy0xLTkuNTQtNy42OS0xNS44LTE1LjA2LTE1LjgtOS42MiwwLTE0LjI1LDguNDItMTQuMjUsMjUuNDIsMCw4LjA2LDEuMTIsMTMuNzMsMi43NywxNi43OCwyLjQ1LDQuNTUsNi43OCw3LjE2LDEwLjczLDcuMTYsNC43OCwwLDkuODQtMi45MSwxMy4yNy04LjEyLDEuNjUtMi40NywyLjI0LTUuNTIsMi41NC05LjU1WiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTUxLjQ2LDQxLjI0YzAsNi4xMiwyLjE1LDguODgsNy40NSw4Ljg4czkuMTgtMy41MSwxMC43NS05LjYzaDEuMTFDNjksNDcuNDMsNjQuNDMsNTEuMzgsNTguNjIsNTEuMzhjLTcuNDYsMC0xMy45NC02LjYzLTEzLjk0LTE1LjU5LDAtOS4yNCw1LjczLTE1Ljk1LDEyLjc1LTE1Ljk1LDYuNzEsMCwxMi4yOSw1LjE1LDEyLjgyLDEyLjc1SDUxLjQ2Wm0xMS40OC05LjdWMjguMDVjMC00Ljg1LTEuNzktNy4xNy01LjgxLTcuMTctMy44LDAtNS42NywyLjY5LTUuNjcsOC4ydjIuNDZaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNNzMsNDkuMzZoNC4yNVYyMS43OEg3M1YyMC43M0g3Ni42YTE5Ljc3LDE5Ljc3LDAsMCwwLDYuOTItLjg5djYuNjNDODYuMjgsMjIsODkuNjQsMTkuODQsOTQsMTkuODRjNS44MSwwLDkuNDcsMy41LDkuNDcsOS4zMnYyMC4yaDQuMzJ2MUg5My4xNHYtMWg0LjE4VjI3YzAtMy45NS0uNzQtNS43NC00LjExLTUuNzQtMy44NywwLTcsMi4zOC05LjY5LDcuM3YyMC44aDQuMXYxSDczWiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTEyMi42OCw0OS43NGE1LjUxLDUuNTEsMCwwLDAsNS4yOS00LjFoMS4xMWE3LjQyLDcuNDIsMCwwLDEtNy41Miw1LjY3LDguNzksOC43OSwwLDAsMS02LjEyLTIuMjRjLTEuNDktMS40Mi0xLjY0LTMuMDYtMS42NC01VjIxLjc4aC01LjE0VjIwLjczYzUuODgsMCw4Ljg3LTMuMDUsOS45MS05LjkyaC45djkuOTJoOC4yOHYxLjA1aC04LjI4VjQ1LjE5QzExOS40Nyw0OC4zMiwxMjAuMjEsNDkuNzQsMTIyLjY4LDQ5Ljc0WiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTEzOC40MSw0MS4yNGMwLDYuMTIsMi4xNiw4Ljg4LDcuNDUsOC44OHM5LjE3LTMuNTEsMTAuNzQtOS42M2gxLjEyYy0xLjgsNi45NC02LjM0LDEwLjg5LTEyLjE1LDEwLjg5LTcuNDYsMC0xMy45NS02LjYzLTEzLjk1LTE1LjU5LDAtOS4yNCw1Ljc0LTE1Ljk1LDEyLjc1LTE1Ljk1LDYuNzEsMCwxMi4zLDUuMTUsMTIuODIsMTIuNzVIMTM4LjQxWm0xMS40OC05LjdWMjguMDVjMC00Ljg1LTEuNzgtNy4xNy01LjgxLTcuMTctMy44MSwwLTUuNjcsMi42OS01LjY3LDguMnYyLjQ2WiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE2MCw0OS4zNmg0LjI1VjIxLjc4SDE2MFYyMC43M2gzLjU4YTE5Ljg4LDE5Ljg4LDAsMCwwLDYuOTMtLjg5VjI3LjZjMi4wOS01LjIzLDQuNzEtNy43Niw4LjItNy43NiwyLjkxLDAsNC43OCwxLjY0LDQuNzgsMy44N3MtMS4yLDMuNTgtMywzLjU4YTMuMywzLjMsMCwwLDEtMy4zNi0zLjEyLDQuNjEsNC42MSwwLDAsMSwxLjQzLTIuOTEsMy42MywzLjYzLDAsMCwwLS45LS4xNmMtMi42OCwwLTUuNjYsMy44MS03LjE2LDEwLjgyVjQ5LjM2aDQuMXYxSDE2MFoiLz48L2c+PC9nPjwvc3ZnPg==" alt="Center on Budget and Policy Priorities"><div class="stamp">Updated <time datetime="2026-12-09">December 9, 2026</time><br>by <b>Erik Gartland</b></div></header>
+<div class="hero">
+  <div class="tags"><span class="t1">Housing</span><span class="t2">Data Dashboard</span></div>
+  <h1>Federal Rental Assistance by State</h1>
+  <p class="dek">Federal rental assistance helps struggling seniors, people with disabilities, veterans, and working families keep a roof over their heads, often by helping them afford rental units they find in the private market. Choose a state to see who receives it, the programs that provide it, how rents have changed, and how many people still struggle to afford housing.</p>
+  <p class="note">Note: Mock-up built from the state data behind CBPP’s 2026 <a href="https://www.cbpp.org/research/housing/federal-rental-assistance-fact-sheets">Federal Rental Assistance Fact Sheets</a> (revised September 22, 2026). Numbers follow the fact sheets; section headings, tile labels and some chart titles are editorial. Companion to the <a href="federal-rental-assistance-fact-sheets.html">U.S. chart book</a>. Created by Erik Gartland using the AI tool Claude Code; for internal use only.</p>
+</div>
+
+<div class="picker">
+  <div class="wrap">
+    <label for="state">State</label>
+    <select id="state"></select>
+    <span class="cmp" id="cmpnote"></span>
+  </div>
+</div>
+
+<main class="wrap">
+  <h2 class="state-title" id="stitle" aria-live="polite"></h2>
+  <p class="state-sub" id="ssub"></p>
+
+  <section class="section" aria-labelledby="h-who">
+    <h2 id="h-who">Who receives rental assistance</h2>
+    <div class="row">
+      <div class="tiles" id="t-who"></div>
+      <figure class="card" style="margin:0">
+        <div class="fig-label">Figure 1</div>
+        <h3 id="c1-title"></h3>
+        <p class="sub">Share of people receiving federal rental assistance</p>
+        <div class="viz" id="c1"></div>
+        <figcaption class="foot">
+          <p>Note: These demographic categories are not mutually exclusive — for instance, a senior citizen with a disability would be counted in the persons with disabilities category and in the seniors category.</p>
+          <p>Source: CBPP analysis of HUD Office of Policy Development and Research data, HUD’s 2025 Housing Inventory Count, HOPWA grantee performance profiles for 2022-2023, and USDA’s fiscal year 2023 Multi-Family Fair Housing Occupancy Report</p>
+          <div class="credit">Center on Budget and Policy Priorities | cbpp.org</div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-where">
+    <h2 id="h-where">Where the help goes</h2>
+    <div class="row">
+      <div class="tiles" id="t-where"></div>
+      <figure class="card" style="margin:0">
+        <div class="fig-label">Figure 2</div>
+        <h3 id="c2-title"></h3>
+        <p class="sub">Households in each program</p>
+        <div class="viz" id="c2"></div>
+        <figcaption class="foot">
+          <p>Note: Bracket shows the share of households in Housing Choice Vouchers, Section 8 project-based rental assistance and Public Housing. Other HUD rental assistance combines supportive housing for elderly and disabled people with McKinney-Vento homeless assistance (permanent supportive housing, transitional housing, safe havens and other permanent housing) and HOPWA; hover over it to see each. McKinney-Vento and HOPWA are counted together, as the state data do, and estimated as total assisted households minus the other programs. Because totals are rounded, that estimate is approximate, and remainders under 1,000 are shown as “under 1,000.”</p>
+          <p>Source: CBPP analysis of HUD’s 2025 Picture of Subsidized Households, HUD’s 2025 Housing Inventory Count, HOPWA grantee performance profiles for 2022-2023, and USDA’s fiscal year 2023 Multi-Family Fair Housing Occupancy Report</p>
+          <div class="credit">Center on Budget and Policy Priorities | cbpp.org</div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-rent">
+    <h2 id="h-rent">Rents and renter incomes</h2>
+    <div class="row">
+      <div class="tiles" id="t-rent"></div>
+      <figure class="card" style="margin:0">
+        <div class="fig-label">Figure 3</div>
+        <h3 id="c3-title"></h3>
+        <p class="sub">Percent change since 2001, adjusted for inflation</p>
+        <div class="viz line" id="c3"></div>
+        <figcaption class="foot">
+          <p>Note: Dashed line indicates missing 2020 1-year data due to pandemic-related data collected issues.</p>
+          <p>Source: CBPP tabulations of the Census Bureau's American Community Survey.</p>
+          <div class="credit">Center on Budget and Policy Priorities | cbpp.org</div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-need">
+    <h2 id="h-need">Unmet need</h2>
+    <div class="row">
+      <div class="tiles" id="t-need"></div>
+      <figure class="card" style="margin:0">
+        <div class="fig-label">Figure 4</div>
+        <h3 id="c4-title"></h3>
+        <p class="sub">Share of low-income renters paying more than half their income for housing</p>
+        <div class="viz" id="c4"></div>
+        <figcaption class="foot">
+          <p>Note: These categories are overlapping, meaning that the same person could fall into more than one category (e.g., a veteran with a disability).</p>
+          <p>Source: CBPP tabulations of the 2020-2024 five-year American Community Survey Public Use Microdata Sample</p>
+          <div class="credit">Center on Budget and Policy Priorities | cbpp.org</div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="end">
+    <div class="cta-row" id="ctas"></div>
+    <p class="fn" id="fn"></p>
+    <p class="fn">Data: CBPP, 2026 Federal Rental Assistance Fact Sheets, state data (revised September 22, 2026). See the sources and methodology for definitions and data years.</p>
+  </div>
+</main>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+// "Copy page code": opened from disk, the editor copies the markup as parsed, before any script
+// changes it (this script is the last thing in the file, so the snapshot is the whole file)
+const PAGE_SNAP = (() => { const o = document.documentElement.outerHTML, end = '</scr' + 'ipt>';
+  return '<!DOCTYPE html>' + String.fromCharCode(10) + o.slice(0, o.lastIndexOf(end) + end.length) + ['', '</body>', '</html>', ''].join(String.fromCharCode(10)); })();
+const DATA = {"years":[2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"states":[{"code":"US","name":"United States","people":10124000.0,"hh":5253000.0,"scd":0.6925232986325144,"xin10":"4 in 10","seniorsPct":0.21864618192183277,"seniors":2214000.0,"disPct":0.25813471345389355,"dis":2613000.0,"famPct":0.5463613550665598,"fam":5531000.0,"children":3225000.0,"work":0.5957851351116945,"funding":62716000000.0,"rural":1467000.0,"rent":1487.0,"rentPct":0.26735141896324127,"lip":23982000.0,"lih":11710000.0,"burden":{"children":0.288371656470071,"workers":0.3662432251575654,"seniors":0.14928419792324973,"disability":0.19095970186775324,"veterans":0.0250450549618142},"home":745652.0,"kids":1545800.0,"thr":76950.0,"programs":{"hcv":2335300.0,"ph":772000.0,"s8":1209800.0,"sup":146600.0,"usda":283800.0,"mkv":505500.0},"trend":{"income":[0.0,-2.7,-6.5,-7.7,-9.7,-8.3,-7.0,-7.6,-11.1,-12.2,-14.2,-13.3,-12.1,-9.3,-5.6,-3.1,-1.1,0.5,3.4,3.2,3.0,4.3,5.3,7.7],"rent":[0.0,-1.7,0.7,0.3,0.2,1.7,2.3,2.9,5.5,5.4,4.1,3.5,4.4,6.0,8.7,9.8,10.7,13.0,15.0,16.3,17.6,18.8,23.4,26.7]}},{"code":"AL","name":"Alabama","people":193000.0,"hh":92000.0,"scd":0.6902411780796937,"xin10":"4 in 10","seniorsPct":0.14971515425369597,"seniors":28900.0,"disPct":0.17643927302730392,"dis":34100.0,"famPct":0.6556966377909084,"fam":126500.0,"children":81500.0,"work":0.5577287526118859,"funding":818000000.0,"rural":56600.0,"rent":1077.0,"rentPct":0.26945505989230145,"lip":300000.0,"lih":154100.0,"burden":{"children":0.31362418603706754,"workers":0.3307815732461144,"seniors":0.1122285143977266,"disability":0.20958633205358704,"veterans":0.027879557062060623},"home":4140.0,"kids":14490.0,"thr":64450.0,"programs":{"hcv":34000.0,"ph":26000.0,"s8":18300.0,"sup":2400.0,"usda":9200.0,"mkv":2100.0},"trend":{"income":[0.0,-2.0,-5.2,-4.3,-6.7,-6.7,-6.0,-2.3,-7.1,-9.1,-9.3,-10.3,-4.7,-6.8,-4.0,-1.8,-0.9,2.2,6.1,5.6,4.8,1.2,6.4,15.6],"rent":[0.0,2.4,2.4,3.1,1.8,5.6,7.7,8.9,13.8,13.7,13.5,11.5,10.7,12.6,14.3,15.0,13.4,16.4,17.0,17.4,17.6,15.4,19.2,26.9]}},{"code":"AK","name":"Alaska","people":17400.0,"hh":9000.0,"scd":0.7140439932318104,"xin10":"3 in 10","seniorsPct":0.20276312772299931,"seniors":3500.0,"disPct":0.3051479018573722,"dis":5300.0,"famPct":0.5197202476496217,"fam":9000.0,"children":5100.0,"work":0.6912959381044488,"funding":89000000.0,"rural":5600.0,"rent":1444.0,"rentPct":0.06660932873949388,"lip":35000.0,"lih":17200.0,"burden":{"children":0.3193673857137847,"workers":0.35557398558240133,"seniors":0.12723788833106034,"disability":0.18964136621784755,"veterans":0.04981982506564792},"home":2660.0,"kids":3950.0,"thr":86650.0,"programs":{"hcv":4200.0,"ph":1100.0,"s8":1000.0,"sup":400.0,"usda":700.0,"mkv":1600.0},"trend":{"income":[0.0,-4.0,-14.9,-6.8,-13.6,-10.6,-3.6,-7.9,-3.2,-14.4,-9.0,-8.4,-0.6,-8.2,-4.3,0.9,-4.2,-4.6,-11.7,-14.0,-16.6,-5.0,-12.9,-8.8],"rent":[0.0,-2.0,0.1,0.2,-0.8,2.0,3.1,2.7,9.3,4.8,8.6,13.6,11.7,16.4,14.3,17.2,13.8,8.9,9.2,8.6,7.8,5.2,4.4,6.7]}},{"code":"AZ","name":"Arizona","people":102900.0,"hh":50000.0,"scd":0.7119235543480806,"xin10":"4 in 10","seniorsPct":0.19313083739899006,"seniors":19900.0,"disPct":0.2795442578549265,"dis":28800.0,"famPct":0.5719218072694137,"fam":58800.0,"children":34800.0,"work":0.5795834755889382,"funding":526000000.0,"rural":7400.0,"rent":1672.0,"rentPct":0.4472907585923925,"lip":475200.0,"lih":228200.0,"burden":{"children":0.29769481819154514,"workers":0.37982275181827985,"seniors":0.14528036330726782,"disability":0.18463654390124978,"veterans":0.03547828097278514},"home":15260.0,"kids":21980.0,"thr":74650.0,"programs":{"hcv":23500.0,"ph":3200.0,"s8":8500.0,"sup":2200.0,"usda":3300.0,"mkv":9300.0},"trend":{"income":[0.0,3.8,-3.0,-4.2,2.4,7.1,5.5,7.8,3.3,-2.1,-4.2,-2.2,-0.1,2.8,4.2,10.0,11.6,14.3,19.1,19.4,19.5,26.3,24.3,32.2],"rent":[0.0,-0.1,-0.8,1.7,0.2,3.2,7.8,9.8,9.3,5.7,3.1,5.6,4.3,5.6,7.4,11.0,13.3,12.3,17.3,21.6,25.7,34.5,43.3,44.7]}},{"code":"AR","name":"Arkansas","people":93500.0,"hh":49000.0,"scd":0.7225182768412785,"xin10":"3 in 10","seniorsPct":0.19428645356921567,"seniors":18200.0,"disPct":0.24706274187572871,"dis":23100.0,"famPct":0.5597750806319255,"fam":52300.0,"children":33700.0,"work":0.5098378627892216,"funding":308000000.0,"rural":45900.0,"rent":982.0,"rentPct":0.08803022477758679,"lip":177500.0,"lih":88400.0,"burden":{"children":0.33063967983980386,"workers":0.2799205836379207,"seniors":0.12486612774551595,"disability":0.25049362453830454,"veterans":0.02505537687771961},"home":2720.0,"kids":18890.0,"thr":60000.0,"programs":{"hcv":21500.0,"ph":9300.0,"s8":9600.0,"sup":2200.0,"usda":5800.0,"mkv":600.0},"trend":{"income":[0.0,-2.4,-3.8,-10.3,-11.3,-12.0,-14.5,-13.3,-15.2,-13.9,-19.6,-17.6,-13.5,-9.0,-10.3,-5.6,-5.1,-5.5,-1.1,0.2,1.3,-4.2,-3.0,2.5],"rent":[0.0,-2.0,-0.5,-2.3,-1.8,-1.9,-3.4,-1.7,-1.3,2.2,-0.7,-2.6,-1.2,0.8,2.4,2.0,1.1,1.5,1.2,3.3,5.3,0.5,6.4,8.8]}},{"code":"CA","name":"California","people":1078600.0,"hh":575000.0,"scd":0.6790030952863958,"xin10":"4 in 10","seniorsPct":0.27070588220351693,"seniors":292000.0,"disPct":0.3038704747303799,"dis":327800.0,"famPct":0.4623750326067194,"fam":498700.0,"children":260900.0,"work":0.7096416184971098,"funding":9863000000.0,"rural":48600.0,"rent":2104.0,"rentPct":0.43899806177126505,"lip":3933800.0,"lih":1690800.0,"burden":{"children":0.2830517347886459,"workers":0.38347671618448875,"seniors":0.14628937830354197,"disability":0.15022909562345857,"veterans":0.019746673443784283},"home":181930.0,"kids":286850.0,"thr":86550.0,"programs":{"hcv":318300.0,"ph":20900.0,"s8":96700.0,"sup":15100.0,"usda":19500.0,"mkv":104500.0},"trend":{"income":[0.0,-0.8,-2.0,-2.0,-2.4,-1.5,2.3,1.6,-1.0,-4.0,-8.3,-7.4,-6.6,-4.2,0.9,5.4,10.0,11.4,19.1,19.5,19.7,18.5,20.4,22.6],"rent":[0.0,1.7,5.7,5.5,7.5,10.1,12.1,13.7,16.1,15.0,12.6,12.7,13.3,15.5,19.3,23.5,27.0,30.2,35.8,37.4,38.7,37.1,40.3,43.9]}},{"code":"CO","name":"Colorado","people":133700.0,"hh":72000.0,"scd":0.7134892611569809,"xin10":"4 in 10","seniorsPct":0.20677628394076406,"seniors":27700.0,"disPct":0.3109905740608172,"dis":41600.0,"famPct":0.5356355826867758,"fam":71600.0,"children":40100.0,"work":0.5889887305763789,"funding":917000000.0,"rural":14800.0,"rent":1822.0,"rentPct":0.4018944903253298,"lip":389000.0,"lih":202300.0,"burden":{"children":0.2454887169835135,"workers":0.4714198484912852,"seniors":0.13740589447550272,"disability":0.18060838567441445,"veterans":0.038356449536054424},"home":16690.0,"kids":22900.0,"thr":92050.0,"programs":{"hcv":33100.0,"ph":5800.0,"s8":15900.0,"sup":1600.0,"usda":2600.0,"mkv":13000.0},"trend":{"income":[0.0,-2.7,-3.8,-12.0,-11.6,-12.5,-11.5,-12.1,-15.1,-14.7,-11.5,-10.7,-10.4,-4.4,1.3,2.4,8.3,9.4,19.0,17.0,14.7,19.5,19.8,21.4],"rent":[0.0,-0.6,0.2,-6.1,-5.9,-6.1,-7.8,-4.4,-3.8,-4.0,-2.9,-1.3,1.1,4.5,13.7,18.4,22.4,24.2,29.6,31.4,32.9,35.8,40.3,40.2]}},{"code":"CT","name":"Connecticut","people":161300.0,"hh":84000.0,"scd":0.6622842946350634,"xin10":"4 in 10","seniorsPct":0.23466671096952654,"seniors":37900.0,"disPct":0.25629535063595577,"dis":41300.0,"famPct":0.5189509719218847,"fam":83700.0,"children":45700.0,"work":0.6764104063139433,"funding":1064000000.0,"rural":5600.0,"rent":1550.0,"rentPct":0.19261057080365598,"lip":258300.0,"lih":132100.0,"burden":{"children":0.2793779291987032,"workers":0.34425709388275694,"seniors":0.18197110999274663,"disability":0.21961217338583153,"veterans":0.021142469390209424},"home":3740.0,"kids":5460.0,"thr":93250.0,"programs":{"hcv":39900.0,"ph":11200.0,"s8":22000.0,"sup":2100.0,"usda":1900.0,"mkv":6900.0},"trend":{"income":[0.0,1.0,-9.9,-5.7,-11.0,-8.8,-9.0,-10.2,-12.5,-16.1,-18.2,-18.7,-17.6,-16.7,-10.9,-9.1,-9.6,-12.4,-9.5,-10.2,-10.9,-12.7,-9.0,-9.0],"rent":[0.0,-0.6,2.9,5.7,4.3,6.6,8.9,9.3,13.8,10.4,10.1,7.7,8.3,10.3,13.4,12.7,11.1,12.9,11.4,12.6,13.8,12.2,15.9,19.3]}},{"code":"DE","name":"Delaware","people":26700.0,"hh":13000.0,"scd":0.7061909758656874,"xin10":"4 in 10","seniorsPct":0.2136907297375598,"seniors":5700.0,"disPct":0.2197919013870995,"dis":5900.0,"famPct":0.5793492931998512,"fam":15400.0,"children":9200.0,"work":0.6496732026143791,"funding":166000000.0,"rural":1900.0,"rent":1530.0,"rentPct":0.27650588922936786,"lip":53400.0,"lih":26100.0,"burden":{"children":0.3095835517938731,"workers":0.3870496592015579,"seniors":0.15307842109205302,"disability":0.17302074750954985,"veterans":0.02885551644071605},"home":1570.0,"kids":3710.0,"thr":80200.0,"programs":{"hcv":4500.0,"ph":1600.0,"s8":4200.0,"sup":700.0,"usda":1200.0,"mkv":800.0},"trend":{"income":[0.0,1.2,-3.5,-9.1,-0.8,-4.9,-6.9,-13.2,-13.0,-18.0,-12.2,-14.0,-11.4,-6.6,-8.4,-12.1,-16.2,-12.3,-3.7,-5.2,-6.8,-3.4,-7.8,3.9],"rent":[0.0,0.4,2.9,5.0,6.8,8.3,15.5,12.1,16.4,14.9,12.3,10.0,12.8,13.8,16.4,14.9,16.3,15.8,14.6,15.7,16.8,13.9,16.6,27.7]}},{"code":"DC","name":"District of Columbia","people":69200.0,"hh":40000.0,"scd":0.5974552572706935,"xin10":"5 in 10","seniorsPct":0.16990935858206802,"seniors":11800.0,"disPct":0.2728191212978465,"dis":18900.0,"famPct":0.5104497430864269,"fam":35300.0,"children":13600.0,"work":0.4929042067916878,"funding":619000000.0,"rural":0.0,"rent":1931.0,"rentPct":0.6208312513327009,"lip":82700.0,"lih":46700.0,"burden":{"children":0.23866755335227616,"workers":0.3649960703705943,"seniors":0.15121213953207183,"disability":0.2116317030409286,"veterans":0.020301070068315098},"home":5140.0,"kids":7140.0,"thr":96150.0,"programs":{"hcv":13500.0,"ph":5100.0,"s8":8500.0,"sup":500.0,"usda":0.0,"mkv":12400.0},"trend":{"income":[0.0,2.3,-9.2,-1.4,-4.8,0.3,1.6,7.7,4.9,12.4,16.2,10.7,16.7,15.5,24.9,23.3,32.0,30.6,44.8,41.1,37.3,48.3,48.3,39.3],"rent":[0.0,2.5,5.0,13.9,12.8,20.0,19.2,24.3,30.6,45.4,43.1,42.4,48.5,52.1,58.2,51.7,61.5,59.4,65.6,63.9,62.2,65.8,64.5,62.1]}},{"code":"FL","name":"Florida","people":455000.0,"hh":214000.0,"scd":0.704174076269512,"xin10":"5 in 10","seniorsPct":0.22767686712060387,"seniors":103600.0,"disPct":0.24903276608837058,"dis":113300.0,"famPct":0.5789274605658569,"fam":263400.0,"children":158700.0,"work":0.6300623572925986,"funding":2710000000.0,"rural":21800.0,"rent":1812.0,"rentPct":0.45481764715691075,"lip":1795300.0,"lih":861100.0,"burden":{"children":0.27759431476455243,"workers":0.38861997641236723,"seniors":0.16103390141384666,"disability":0.16227175768430496,"veterans":0.025904635162259677},"home":27890.0,"kids":96220.0,"thr":71100.0,"programs":{"hcv":109300.0,"ph":19600.0,"s8":41200.0,"sup":8100.0,"usda":13100.0,"mkv":22700.0},"trend":{"income":[0.0,-2.8,-7.3,-2.6,-1.8,-1.7,1.4,-3.3,-7.8,-10.2,-13.1,-12.0,-10.8,-7.2,-3.3,-1.2,1.1,3.7,6.5,6.4,6.3,11.1,13.6,15.8],"rent":[0.0,-0.5,0.4,4.7,4.9,9.5,12.9,11.4,12.3,10.0,6.8,5.2,5.6,7.3,11.7,14.5,16.2,18.9,22.3,23.9,25.4,31.2,42.1,45.5]}},{"code":"GA","name":"Georgia","people":289300.0,"hh":133000.0,"scd":0.6810981518587583,"xin10":"4 in 10","seniorsPct":0.1701854581576587,"seniors":49200.0,"disPct":0.19181155918209936,"dis":55500.0,"famPct":0.639328091071527,"fam":185000.0,"children":114100.0,"work":0.5857994353236432,"funding":1439000000.0,"rural":59800.0,"rent":1506.0,"rentPct":0.24523022057142999,"lip":767200.0,"lih":369900.0,"burden":{"children":0.31145215780936775,"workers":0.363710790683843,"seniors":0.12208645159438183,"disability":0.17207740779559513,"veterans":0.026359671591873107},"home":12280.0,"kids":44450.0,"thr":73250.0,"programs":{"hcv":54500.0,"ph":22100.0,"s8":33100.0,"sup":3100.0,"usda":11000.0,"mkv":9200.0},"trend":{"income":[0.0,-8.7,-10.0,-17.1,-15.2,-16.6,-14.1,-14.9,-21.4,-24.1,-25.3,-25.0,-22.1,-19.9,-15.8,-10.0,-8.7,-7.8,-4.7,-4.9,-5.2,-3.2,-5.1,0.0],"rent":[0.0,-3.3,-0.9,-4.7,-5.3,-4.6,-3.4,-4.7,-2.8,-2.1,-3.4,-4.9,-4.9,-2.9,-0.0,1.3,1.7,4.4,6.7,8.6,10.5,12.5,19.2,24.5]}},{"code":"HI","name":"Hawaii","people":52600.0,"hh":23000.0,"scd":0.6749729832814189,"xin10":"4 in 10","seniorsPct":0.21346822579054228,"seniors":11200.0,"disPct":0.22036717219029003,"dis":11600.0,"famPct":0.6070312617298718,"fam":31900.0,"children":17500.0,"work":0.8724207687120701,"funding":342000000.0,"rural":12900.0,"rent":1942.0,"rentPct":0.34480314187759276,"lip":110600.0,"lih":49600.0,"burden":{"children":0.2908183298987424,"workers":0.4110386914361951,"seniors":0.1416401963044523,"disability":0.15503717846463141,"veterans":0.046105151071595345},"home":6830.0,"kids":5880.0,"thr":91100.0,"programs":{"hcv":11600.0,"ph":4100.0,"s8":2900.0,"sup":700.0,"usda":800.0,"mkv":2900.0},"trend":{"income":[0.0,3.2,5.8,1.2,11.7,14.5,18.4,23.0,13.7,11.3,6.1,13.9,18.2,16.8,23.6,24.2,21.8,22.9,28.4,25.7,23.0,21.1,18.5,20.0],"rent":[0.0,1.7,2.3,-0.2,11.3,20.9,25.7,31.6,31.6,29.3,27.0,31.2,32.5,33.6,38.2,34.9,39.8,39.9,40.7,41.5,42.3,34.6,38.3,34.5]}},{"code":"ID","name":"Idaho","people":27800.0,"hh":15000.0,"scd":0.7837070541815032,"xin10":"3 in 10","seniorsPct":0.2542661443230979,"seniors":7100.0,"disPct":0.3152341047817376,"dis":8800.0,"famPct":0.46975078763723166,"fam":13100.0,"children":8100.0,"work":0.7222415593456317,"funding":123000000.0,"rural":8400.0,"rent":1384.0,"rentPct":0.4331174648132695,"lip":79300.0,"lih":39900.0,"burden":{"children":0.2602653143986151,"workers":0.4177290402257354,"seniors":0.14267693120461972,"disability":0.2254387145645265,"veterans":0.028184779457461225},"home":2700.0,"kids":9270.0,"thr":73200.0,"programs":{"hcv":6700.0,"ph":600.0,"s8":3400.0,"sup":500.0,"usda":3400.0,"mkv":400.0},"trend":{"income":[0.0,-12.6,-6.2,-10.8,-9.8,-2.1,1.0,0.7,-6.9,-12.0,-15.7,-9.1,-9.0,-6.4,-5.1,-2.1,-1.6,4.7,8.0,14.8,21.6,20.6,20.4,24.5],"rent":[0.0,-2.9,2.5,-1.7,-0.7,0.9,3.0,4.6,5.6,2.3,0.0,-0.2,1.6,4.1,6.1,7.5,9.2,10.0,12.1,18.2,24.2,26.3,33.9,43.3]}},{"code":"IL","name":"Illinois","people":420800.0,"hh":223000.0,"scd":0.6692636482301452,"xin10":"4 in 10","seniorsPct":0.21822736407869434,"seniors":91800.0,"disPct":0.22933736271156574,"dis":96500.0,"famPct":0.549077706172089,"fam":231000.0,"children":134100.0,"work":0.5476587102368673,"funding":2837000000.0,"rural":42800.0,"rent":1322.0,"rentPct":0.10965246725107748,"lip":819700.0,"lih":426100.0,"burden":{"children":0.27602957693767194,"workers":0.3539558739566878,"seniors":0.15193777866024552,"disability":0.1900558221779384,"veterans":0.020918046764841602},"home":14580.0,"kids":67300.0,"thr":81100.0,"programs":{"hcv":100600.0,"ph":34900.0,"s8":60500.0,"sup":6600.0,"usda":6500.0,"mkv":13900.0},"trend":{"income":[0.0,0.1,-0.3,-6.1,-11.2,-10.6,-10.6,-10.2,-13.9,-13.4,-17.0,-14.9,-13.3,-10.5,-7.0,-5.4,-5.2,-4.0,-0.5,-1.5,-2.4,-2.5,2.0,0.5],"rent":[0.0,-0.5,2.1,-0.4,-0.5,-0.1,-0.0,-0.3,2.2,2.9,1.1,0.1,0.5,1.2,4.5,4.8,4.9,4.6,5.3,6.5,7.6,5.3,7.0,11.0]}},{"code":"IN","name":"Indiana","people":156000.0,"hh":89000.0,"scd":0.7197542189024302,"xin10":"4 in 10","seniorsPct":0.20326191617057268,"seniors":31700.0,"disPct":0.25469565074213407,"dis":39800.0,"famPct":0.5530792232634756,"fam":86300.0,"children":53800.0,"work":0.4782826762965192,"funding":707000000.0,"rural":33300.0,"rent":1104.0,"rentPct":0.09214551737210323,"lip":378900.0,"lih":196400.0,"burden":{"children":0.29929231627395414,"workers":0.3570325157647269,"seniors":0.13642117075744636,"disability":0.22790650218139324,"veterans":0.027477867913735975},"home":6680.0,"kids":20900.0,"thr":68650.0,"programs":{"hcv":38200.0,"ph":8800.0,"s8":26700.0,"sup":2900.0,"usda":7200.0,"mkv":5200.0},"trend":{"income":[0.0,-5.7,-7.8,-8.9,-14.9,-16.9,-13.3,-16.6,-20.0,-24.1,-22.6,-21.9,-21.6,-17.5,-15.8,-12.9,-12.7,-11.4,-10.2,-8.0,-5.9,-9.4,-8.4,-7.2],"rent":[0.0,-3.7,-0.3,-1.0,-1.7,-1.3,-4.0,-2.9,-0.1,-2.3,-1.9,-2.9,-2.2,-0.8,-0.2,-0.2,0.7,1.6,2.2,3.0,3.7,3.1,6.3,9.2]}},{"code":"IA","name":"Iowa","people":71800.0,"hh":42000.0,"scd":0.7637087410847571,"xin10":"3 in 10","seniorsPct":0.2621619786809239,"seniors":18800.0,"disPct":0.284907260460882,"dis":20500.0,"famPct":0.4626821570150622,"fam":33200.0,"children":20600.0,"work":0.558290277125411,"funding":248000000.0,"rural":29400.0,"rent":981.0,"rentPct":0.04111320035707666,"lip":155300.0,"lih":81300.0,"burden":{"children":0.28856185927050737,"workers":0.3720851600407006,"seniors":0.15298725524261322,"disability":0.22968804807413476,"veterans":0.021612033297276758},"home":2820.0,"kids":7190.0,"thr":73550.0,"programs":{"hcv":19300.0,"ph":3800.0,"s8":10300.0,"sup":1200.0,"usda":5500.0,"mkv":1900.0},"trend":{"income":[0.0,-2.0,0.4,-6.9,-4.7,-5.1,-5.3,-4.5,-7.9,-6.8,-12.4,-8.8,-1.0,-1.2,-0.3,0.3,5.6,5.9,7.1,6.2,5.2,2.9,3.0,5.7],"rent":[0.0,-6.1,-2.3,-2.8,-4.2,-3.1,-8.5,-5.7,-4.7,-3.5,-4.3,-3.7,-2.5,0.5,1.4,3.3,3.5,3.3,5.5,4.8,4.2,1.4,3.7,4.1]}},{"code":"KS","name":"Kansas","people":58000.0,"hh":34000.0,"scd":0.7554774031853828,"xin10":"3 in 10","seniorsPct":0.2650856776005963,"seniors":15400.0,"disPct":0.2752023990589898,"dis":16000.0,"famPct":0.4617154478200361,"fam":26700.0,"children":16400.0,"work":0.5353281642459321,"funding":230000000.0,"rural":22000.0,"rent":1079.0,"rentPct":0.0868216236243105,"lip":144400.0,"lih":79400.0,"burden":{"children":0.2623586633896186,"workers":0.409295984561527,"seniors":0.15128546157845604,"disability":0.22493682981151597,"veterans":0.03356539646786567},"home":2660.0,"kids":8810.0,"thr":72950.0,"programs":{"hcv":10700.0,"ph":6900.0,"s8":9800.0,"sup":1000.0,"usda":3400.0,"mkv":2200.0},"trend":{"income":[0.0,-0.3,-6.0,-6.0,-7.3,-4.8,-3.8,-1.1,-5.9,-9.1,-7.6,-4.0,-5.2,-4.8,1.2,1.2,2.9,0.3,6.0,5.6,5.3,4.6,6.2,7.8],"rent":[0.0,-3.7,-6.7,-3.2,-4.4,-4.0,-4.6,-3.5,-0.7,-0.7,0.1,-1.6,1.6,3.7,4.8,4.4,5.3,6.0,6.8,6.2,5.5,5.3,7.4,8.7]}},{"code":"KY","name":"Kentucky","people":167400.0,"hh":85000.0,"scd":0.6891509750050258,"xin10":"4 in 10","seniorsPct":0.18384730754020603,"seniors":30800.0,"disPct":0.2494315573828743,"dis":41800.0,"famPct":0.5671944739625989,"fam":94900.0,"children":57300.0,"work":0.4983657635091792,"funding":662000000.0,"rural":71500.0,"rent":998.0,"rentPct":0.15183114138907375,"lip":270200.0,"lih":133600.0,"burden":{"children":0.322978461484401,"workers":0.31432716382225884,"seniors":0.11383070372253494,"disability":0.25035746683111715,"veterans":0.022547383878451385},"home":5790.0,"kids":22320.0,"thr":62900.0,"programs":{"hcv":32400.0,"ph":18000.0,"s8":21100.0,"sup":1900.0,"usda":7500.0,"mkv":4100.0},"trend":{"income":[0.0,-2.0,-3.8,-10.5,-9.4,-8.1,-6.9,-10.5,-10.2,-15.0,-16.9,-12.4,-9.2,-12.1,-0.3,-1.7,2.6,5.7,4.9,4.0,3.0,2.7,0.2,8.8],"rent":[0.0,-2.0,-1.2,-1.4,-1.8,-1.1,-1.2,-2.3,4.0,2.3,1.3,0.8,4.4,4.2,7.8,7.2,7.2,12.6,9.8,10.4,11.0,10.2,10.4,15.2]}},{"code":"LA","name":"Louisiana","people":200500.0,"hh":96000.0,"scd":0.6872703441476967,"xin10":"4 in 10","seniorsPct":0.15435325393204619,"seniors":31000.0,"disPct":0.21329411655002078,"dis":42800.0,"famPct":0.6420215738516792,"fam":128700.0,"children":82000.0,"work":0.5509695696771357,"funding":871000000.0,"rural":40200.0,"rent":1064.0,"rentPct":0.09155936624854519,"lip":347800.0,"lih":172200.0,"burden":{"children":0.3317562311979248,"workers":0.319200486277192,"seniors":0.1192690206635727,"disability":0.19699832058908173,"veterans":0.022836061755789182},"home":3690.0,"kids":17720.0,"thr":61150.0,"programs":{"hcv":49500.0,"ph":14500.0,"s8":14400.0,"sup":2800.0,"usda":9100.0,"mkv":5700.0},"trend":{"income":[0.0,-2.0,-15.2,-10.5,-13.9,-5.1,-4.7,-0.4,-2.0,-3.5,-11.7,-6.0,-7.7,-4.4,-5.9,-7.5,-9.6,-8.6,-5.3,-6.0,-6.8,-7.3,-9.4,-2.8],"rent":[0.0,-9.2,-6.4,-5.4,-5.7,-0.8,1.6,4.9,7.8,9.2,7.4,5.3,6.0,9.5,9.2,8.9,10.1,9.8,9.3,9.6,9.8,8.2,7.7,9.2]}},{"code":"ME","name":"Maine","people":53900.0,"hh":31000.0,"scd":0.7660533779361501,"xin10":"3 in 10","seniorsPct":0.29867529506407964,"seniors":16100.0,"disPct":0.3055088258105234,"dis":16500.0,"famPct":0.40167827070559814,"fam":21600.0,"children":12200.0,"work":0.6521035598705501,"funding":506000000.0,"rural":21100.0,"rent":1210.0,"rentPct":0.25294229221391334,"lip":54700.0,"lih":32700.0,"burden":{"children":0.2154924604566133,"workers":0.360211977177289,"seniors":0.20530823257502165,"disability":0.3085609204071789,"veterans":0.04477456477803355},"home":2410.0,"kids":4890.0,"thr":75600.0,"programs":{"hcv":12000.0,"ph":2500.0,"s8":7600.0,"sup":900.0,"usda":6000.0,"mkv":2000.0},"trend":{"income":[0.0,0.7,7.4,4.7,0.5,-9.1,-6.0,-9.2,-6.6,-11.6,-16.2,-8.1,-11.0,-11.3,-10.0,-0.8,1.1,-1.1,6.8,7.0,7.2,12.1,20.0,13.5],"rent":[0.0,0.8,2.5,1.8,4.2,3.0,2.4,6.5,9.9,5.9,8.4,5.8,6.5,7.0,9.1,8.4,7.1,8.8,10.8,12.1,13.4,14.7,26.8,25.3]}},{"code":"MD","name":"Maryland","people":205100.0,"hh":103000.0,"scd":0.6848124501624236,"xin10":"4 in 10","seniorsPct":0.19767218913466938,"seniors":40500.0,"disPct":0.26606380256493173,"dis":54600.0,"famPct":0.5782501409245538,"fam":118600.0,"children":66300.0,"work":0.6263451845797575,"funding":1572000000.0,"rural":7000.0,"rent":1721.0,"rentPct":0.31143244743541376,"lip":407600.0,"lih":198000.0,"burden":{"children":0.2977820638048214,"workers":0.37311327518673126,"seniors":0.1531475856045485,"disability":0.18099634052327818,"veterans":0.02372873407066758},"home":7120.0,"kids":20040.0,"thr":96150.0,"programs":{"hcv":53100.0,"ph":8300.0,"s8":26200.0,"sup":3900.0,"usda":3500.0,"mkv":8000.0},"trend":{"income":[0.0,-4.0,-5.8,-2.4,-4.7,2.1,0.5,1.8,-2.7,-1.4,-4.7,-1.2,1.8,1.1,4.3,7.3,4.2,4.7,5.0,3.1,1.1,1.4,0.0,2.5],"rent":[0.0,-0.2,7.5,8.5,9.6,13.6,15.9,19.9,24.1,24.6,23.2,22.5,24.8,26.1,29.6,31.5,30.7,30.9,31.4,30.7,30.1,26.6,29.5,31.1]}},{"code":"MA","name":"Massachusetts","people":367300.0,"hh":198000.0,"scd":0.6920155830183277,"xin10":"4 in 10","seniorsPct":0.27421532403097176,"seniors":100700.0,"disPct":0.29639154246337523,"dis":108900.0,"famPct":0.4699931974239002,"fam":172600.0,"children":92300.0,"work":0.78095586523431,"funding":3691000000.0,"rural":5300.0,"rent":1848.0,"rentPct":0.329568519820274,"lip":536600.0,"lih":274900.0,"burden":{"children":0.24551150406414657,"workers":0.3874269932114799,"seniors":0.17380924869282316,"disability":0.21672623992502157,"veterans":0.02110720582001796},"home":28310.0,"kids":35990.0,"thr":96150.0,"programs":{"hcv":92800.0,"ph":27700.0,"s8":56500.0,"sup":4500.0,"usda":1600.0,"mkv":14900.0},"trend":{"income":[0.0,-3.5,-11.2,-2.3,-12.4,-13.6,-14.0,-10.9,-12.4,-16.0,-17.3,-16.0,-14.6,-13.1,-9.9,-7.4,-8.0,-2.6,2.8,2.0,1.2,0.9,3.0,8.4],"rent":[0.0,1.9,1.9,3.7,4.8,5.0,3.5,4.4,4.5,5.0,4.3,2.4,4.9,6.1,11.4,11.4,11.5,16.7,20.4,22.2,24.0,19.5,30.1,33.0]}},{"code":"MI","name":"Michigan","people":270300.0,"hh":146000.0,"scd":0.7371257906123445,"xin10":"4 in 10","seniorsPct":0.22913739677369338,"seniors":61900.0,"disPct":0.2692213685704377,"dis":72800.0,"famPct":0.5442276713376188,"fam":147100.0,"children":90300.0,"work":0.5160784145135635,"funding":1353000000.0,"rural":39900.0,"rent":1168.0,"rentPct":0.11561502652509435,"lip":539100.0,"lih":285100.0,"burden":{"children":0.27681087431809104,"workers":0.3473931670465719,"seniors":0.15151242033072096,"disability":0.2308477301907189,"veterans":0.023869188874114974},"home":10160.0,"kids":35500.0,"thr":70850.0,"programs":{"hcv":55800.0,"ph":14900.0,"s8":53500.0,"sup":3700.0,"usda":9400.0,"mkv":8700.0},"trend":{"income":[0.0,-5.7,-7.5,-9.7,-18.5,-18.3,-20.2,-20.3,-26.2,-26.3,-27.4,-25.8,-21.9,-20.6,-14.9,-13.9,-12.3,-12.4,-9.0,-9.4,-9.8,-9.0,-9.7,-7.9],"rent":[0.0,-1.1,1.2,2.0,1.0,0.8,-0.8,-1.2,0.5,0.8,-1.0,-1.9,-0.7,0.3,2.0,2.6,2.4,3.0,4.4,5.8,7.2,7.7,8.3,11.6]}},{"code":"MN","name":"Minnesota","people":196400.0,"hh":102000.0,"scd":0.7238500048369934,"xin10":"3 in 10","seniorsPct":0.20116927861222114,"seniors":39500.0,"disPct":0.28454516711580824,"dis":55900.0,"famPct":0.5447078763637807,"fam":106900.0,"children":61300.0,"work":0.641990415009687,"funding":879000000.0,"rural":38800.0,"rent":1291.0,"rentPct":0.1352334062238807,"lip":265400.0,"lih":149100.0,"burden":{"children":0.2474568011079841,"workers":0.3918405294363811,"seniors":0.2085895521348563,"disability":0.2570500410712072,"veterans":0.03264034320407231},"home":8390.0,"kids":18890.0,"thr":85600.0,"programs":{"hcv":33500.0,"ph":13500.0,"s8":31400.0,"sup":3000.0,"usda":5700.0,"mkv":14900.0},"trend":{"income":[0.0,-5.6,-7.3,-6.1,-11.3,-12.5,-10.6,-11.6,-14.7,-16.8,-16.3,-11.8,-10.2,-9.2,-3.2,-0.9,1.5,0.0,6.4,6.4,6.4,4.1,6.3,6.1],"rent":[0.0,1.2,0.8,1.4,-1.7,-3.6,-4.9,-5.5,-2.2,-2.8,-3.0,-1.8,-1.0,0.6,3.9,5.4,6.0,6.7,9.9,11.7,13.4,13.1,14.4,13.5]}},{"code":"MS","name":"Mississippi","people":132900.0,"hh":61000.0,"scd":0.6689570594835309,"xin10":"4 in 10","seniorsPct":0.13682696941911593,"seniors":18200.0,"disPct":0.16171075297546958,"dis":21500.0,"famPct":0.6659438913920983,"fam":88500.0,"children":57400.0,"work":0.5063481028868319,"funding":460000000.0,"rural":79200.0,"rent":990.0,"rentPct":0.1192795393205158,"lip":186900.0,"lih":89300.0,"burden":{"children":0.36374319644655145,"workers":0.28359189999788637,"seniors":0.10411743679475996,"disability":0.21404844300768675,"veterans":0.02106966937717683},"home":1250.0,"kids":6500.0,"thr":58450.0,"programs":{"hcv":23800.0,"ph":7600.0,"s8":16700.0,"sup":1300.0,"usda":10500.0,"mkv":1100.0},"trend":{"income":[0.0,0.4,-10.8,-12.9,-10.7,-12.6,-10.7,-11.9,-15.3,-15.3,-16.8,-19.9,-14.9,-8.5,-12.2,-3.2,-7.9,-7.7,-7.2,-7.3,-7.4,-3.0,-7.6,1.1],"rent":[0.0,3.0,3.1,1.6,-1.8,3.3,4.7,5.6,7.0,9.9,9.2,3.4,8.3,7.1,8.9,8.1,7.7,10.0,8.1,8.5,8.9,5.8,4.5,11.9]}},{"code":"MO","name":"Missouri","people":170400.0,"hh":92000.0,"scd":0.7250159783510342,"xin10":"3 in 10","seniorsPct":0.20659867083044345,"seniors":35200.0,"disPct":0.2549902536171931,"dis":43500.0,"famPct":0.546730414230071,"fam":93100.0,"children":57400.0,"work":0.5133130658470584,"funding":685000000.0,"rural":40700.0,"rent":1067.0,"rentPct":0.09463707122856928,"lip":321200.0,"lih":177600.0,"burden":{"children":0.27119419157606406,"workers":0.3699074470508916,"seniors":0.15483421689962437,"disability":0.2524061443099489,"veterans":0.029681431344291385},"home":8350.0,"kids":35520.0,"thr":69950.0,"programs":{"hcv":36700.0,"ph":13800.0,"s8":21800.0,"sup":3800.0,"usda":8300.0,"mkv":7600.0},"trend":{"income":[0.0,1.1,-0.7,-7.0,-10.7,-13.1,-12.9,-7.4,-12.1,-16.2,-15.9,-18.5,-11.1,-10.2,-6.2,-2.5,-2.6,-3.0,-0.2,-1.0,-1.8,-0.7,0.8,2.9],"rent":[0.0,-2.0,-2.0,-0.8,-1.8,-2.6,-3.6,-1.3,0.7,1.2,1.8,-0.5,1.9,3.0,4.1,3.9,5.3,6.7,5.3,5.1,4.8,4.9,7.6,9.5]}},{"code":"MT","name":"Montana","people":24200.0,"hh":14000.0,"scd":0.7425885395941106,"xin10":"3 in 10","seniorsPct":0.2556663726695446,"seniors":6200.0,"disPct":0.3033260087853419,"dis":7400.0,"famPct":0.46737722601985654,"fam":11300.0,"children":6600.0,"work":0.6060688901038819,"funding":91000000.0,"rural":11400.0,"rent":1177.0,"rentPct":0.35842209761016014,"lip":48700.0,"lih":26800.0,"burden":{"children":0.21397162173709514,"workers":0.47467282691911034,"seniors":0.16401751114156352,"disability":0.18922901240072343,"veterans":0.041611663394847766},"home":2260.0,"kids":5670.0,"thr":74250.0,"programs":{"hcv":5700.0,"ph":1300.0,"s8":3800.0,"sup":600.0,"usda":1600.0,"mkv":1000.0},"trend":{"income":[0.0,-0.5,4.3,5.5,4.4,4.4,8.6,8.8,4.0,7.9,4.6,4.7,1.1,10.6,13.9,16.7,15.0,19.5,23.6,26.7,29.8,31.7,31.9,45.1],"rent":[0.0,-2.0,0.2,2.9,2.9,3.1,1.6,6.7,6.4,7.2,5.2,7.9,7.8,9.3,17.2,12.3,12.4,17.3,18.0,18.1,18.1,24.3,28.7,35.8]}},{"code":"NE","name":"Nebraska","people":49800.0,"hh":27000.0,"scd":0.7382366171839856,"xin10":"3 in 10","seniorsPct":0.21776017079291962,"seniors":10900.0,"disPct":0.27227537231677984,"dis":13600.0,"famPct":0.539119266834675,"fam":26800.0,"children":16500.0,"work":0.6635872825434913,"funding":187000000.0,"rural":14600.0,"rent":1102.0,"rentPct":0.14754423496039856,"lip":96400.0,"lih":53900.0,"burden":{"children":0.2604037224647747,"workers":0.4100477023905658,"seniors":0.17677016855773023,"disability":0.24135071940730723,"veterans":0.028563732589997226},"home":2660.0,"kids":4600.0,"thr":76100.0,"programs":{"hcv":11100.0,"ph":5800.0,"s8":5500.0,"sup":900.0,"usda":1700.0,"mkv":2000.0},"trend":{"income":[0.0,0.0,-2.7,-2.3,-2.5,-7.1,-7.0,-5.5,-9.9,-8.6,-7.8,-6.9,-6.6,-3.2,-3.1,-3.0,7.4,3.2,8.8,6.2,3.6,-0.3,5.5,8.2],"rent":[0.0,-1.4,-2.3,-2.9,-4.3,-3.4,-2.8,-4.5,-1.4,0.7,-1.8,-1.0,0.6,2.9,3.9,5.2,7.0,8.3,10.1,10.1,10.0,9.7,11.7,14.8]}},{"code":"NV","name":"Nevada","people":58800.0,"hh":28000.0,"scd":0.6997158754587427,"xin10":"5 in 10","seniorsPct":0.1732335122547047,"seniors":10200.0,"disPct":0.28558146389533795,"dis":16800.0,"famPct":0.596291380024035,"fam":35100.0,"children":20700.0,"work":0.5521427063542327,"funding":301000000.0,"rural":3700.0,"rent":1709.0,"rentPct":0.2828774919754335,"lip":288900.0,"lih":138700.0,"burden":{"children":0.29990627972124473,"workers":0.3558396403460938,"seniors":0.15392733433459213,"disability":0.19491900324086117,"veterans":0.03890924667924689},"home":9910.0,"kids":17830.0,"thr":76000.0,"programs":{"hcv":15800.0,"ph":2100.0,"s8":3400.0,"sup":700.0,"usda":1700.0,"mkv":4300.0},"trend":{"income":[0.0,-9.0,-6.8,-5.5,-5.4,-1.8,5.5,3.8,-3.8,-10.8,-12.8,-13.1,-10.5,-12.0,-12.9,-10.9,-6.4,-9.2,-3.0,-6.4,-9.8,-4.5,-1.2,-0.9],"rent":[0.0,1.0,0.4,0.6,4.4,7.7,11.9,11.2,9.6,3.3,-1.5,-2.7,-3.3,-4.5,-2.1,-1.1,1.2,4.2,7.9,11.0,14.0,17.6,25.3,28.3]}},{"code":"NH","name":"New Hampshire","people":39100.0,"hh":23000.0,"scd":0.7977354453326994,"xin10":"3 in 10","seniorsPct":0.3132744560533496,"seniors":12300.0,"disPct":0.34529647821595966,"dis":13500.0,"famPct":0.42703690320999066,"fam":16700.0,"children":9300.0,"work":0.7882231404958677,"funding":261000000.0,"rural":13600.0,"rent":1558.0,"rentPct":0.23301650436680282,"lip":55000.0,"lih":31900.0,"burden":{"children":0.2441497505135239,"workers":0.36350646015006705,"seniors":0.23177103852424583,"disability":0.27981226498939615,"veterans":0.048514180650089035},"home":2410.0,"kids":3610.0,"thr":94950.0,"programs":{"hcv":10200.0,"ph":3200.0,"s8":5500.0,"sup":1100.0,"usda":2000.0,"mkv":1000.0},"trend":{"income":[0.0,-4.8,-19.7,-9.5,-12.3,-19.5,-14.4,-17.6,-18.8,-18.3,-25.1,-21.0,-16.2,-17.4,-14.0,-10.5,-15.0,-18.6,-12.2,-7.4,-2.6,-4.5,-12.3,-7.1],"rent":[0.0,2.2,7.2,8.7,9.1,6.6,7.4,5.9,6.8,8.8,4.2,5.1,6.6,4.8,7.1,6.7,8.9,8.1,11.7,13.8,15.8,18.4,23.6,23.3]}},{"code":"NJ","name":"New Jersey","people":303900.0,"hh":164000.0,"scd":0.687192846385804,"xin10":"4 in 10","seniorsPct":0.2835759763013526,"seniors":86200.0,"disPct":0.22983505511668745,"dis":69900.0,"famPct":0.5005565083943786,"fam":152100.0,"children":84700.0,"work":0.7024929833250784,"funding":2218000000.0,"rural":3400.0,"rent":1800.0,"rentPct":0.2622485312967814,"lip":731900.0,"lih":335300.0,"burden":{"children":0.2983678608335543,"workers":0.357401555042295,"seniors":0.1670996616338778,"disability":0.1643871242610036,"veterans":0.017266618895275247},"home":13710.0,"kids":17320.0,"thr":96150.0,"programs":{"hcv":80100.0,"ph":22600.0,"s8":46200.0,"sup":4600.0,"usda":2200.0,"mkv":8300.0},"trend":{"income":[0.0,0.8,-2.4,-6.1,-8.4,-6.8,-7.4,-5.0,-9.5,-11.4,-15.3,-15.8,-13.3,-9.7,-12.0,-7.3,-4.1,-3.0,1.2,-1.1,-3.5,-3.4,0.5,4.4],"rent":[0.0,-0.7,3.5,4.4,5.9,6.8,9.4,9.7,14.2,13.0,11.6,10.6,11.2,12.3,13.3,14.6,15.6,17.4,18.7,18.6,18.4,16.9,20.3,26.2]}},{"code":"NM","name":"New Mexico","people":50800.0,"hh":27000.0,"scd":0.7203391913481627,"xin10":"4 in 10","seniorsPct":0.19917970240741736,"seniors":10100.0,"disPct":0.27849731117242643,"dis":14200.0,"famPct":0.5684691052009324,"fam":28800.0,"children":17100.0,"work":0.603411513859275,"funding":201000000.0,"rural":19400.0,"rent":1117.0,"rentPct":0.1900065598451303,"lip":125000.0,"lih":64000.0,"burden":{"children":0.302224544488835,"workers":0.33913182328925695,"seniors":0.14211177904011663,"disability":0.22341348918376333,"veterans":0.02869757093279794},"home":4680.0,"kids":11740.0,"thr":64100.0,"programs":{"hcv":11100.0,"ph":4000.0,"s8":5100.0,"sup":900.0,"usda":3100.0,"mkv":2800.0},"trend":{"income":[0.0,-5.0,-6.7,-0.7,-6.7,-5.9,-1.0,-0.5,-2.7,-7.3,-11.1,-7.2,-9.0,-7.6,-4.9,-3.9,-2.7,-5.6,3.2,1.5,-0.2,-6.4,2.3,11.2],"rent":[0.0,-0.1,-3.8,-0.6,1.0,2.8,3.2,4.2,6.5,7.7,8.9,10.2,11.3,10.3,11.0,12.5,11.2,10.8,11.0,11.4,11.8,9.1,18.9,19.0]}},{"code":"NY","name":"New York","people":1087600.0,"hh":583000.0,"scd":0.6632774121417957,"xin10":"4 in 10","seniorsPct":0.2575442782719073,"seniors":280100.0,"disPct":0.2978513112271614,"dis":324000.0,"famPct":0.47920215851291686,"fam":521100.0,"children":270700.0,"work":0.7616663599657938,"funding":9170000000.0,"rural":53700.0,"rent":1634.0,"rentPct":0.293163650921281,"lip":2072600.0,"lih":1002800.0,"burden":{"children":0.2645045032468925,"workers":0.33824094577986413,"seniors":0.18674087303183234,"disability":0.19466320135164858,"veterans":0.01603799637010157},"home":145560.0,"kids":186990.0,"thr":80550.0,"programs":{"hcv":247200.0,"ph":153400.0,"s8":100600.0,"sup":14000.0,"usda":5300.0,"mkv":62500.0},"trend":{"income":[0.0,-3.3,-3.8,-6.1,-6.5,-6.2,-2.8,-2.8,-5.3,-5.9,-9.4,-7.6,-8.0,-6.9,-3.7,-0.7,-0.3,2.4,9.2,7.0,4.8,4.8,7.0,8.0],"rent":[0.0,0.8,5.9,6.6,7.5,8.3,9.2,10.5,14.5,16.7,17.4,17.3,18.8,21.0,23.5,24.1,24.5,26.3,27.5,28.3,29.2,27.2,27.2,29.3]}},{"code":"NC","name":"North Carolina","people":261100.0,"hh":130000.0,"scd":0.6988017795974806,"xin10":"4 in 10","seniorsPct":0.1876607881730129,"seniors":49000.0,"disPct":0.21311235436330095,"dis":55700.0,"famPct":0.6019848698920301,"fam":157200.0,"children":97600.0,"work":0.5611836900511022,"funding":1089000000.0,"rural":81500.0,"rent":1338.0,"rentPct":0.2563294968032138,"lip":662000.0,"lih":340600.0,"burden":{"children":0.29754911944417317,"workers":0.3707536187495959,"seniors":0.13692959655166623,"disability":0.18105539905372278,"veterans":0.026321781172669995},"home":15510.0,"kids":34950.0,"thr":70500.0,"programs":{"hcv":54900.0,"ph":20300.0,"s8":25400.0,"sup":4200.0,"usda":16800.0,"mkv":8400.0},"trend":{"income":[0.0,-12.0,-12.3,-16.5,-16.4,-16.0,-15.5,-13.3,-21.4,-21.6,-23.3,-19.1,-18.1,-17.7,-14.5,-12.1,-9.3,-7.4,-4.6,-4.1,-3.7,-0.4,2.0,2.3],"rent":[0.0,-2.0,-2.1,-2.9,-3.7,-3.7,-3.2,-4.6,-0.6,-0.7,-1.9,-2.5,-1.1,0.4,3.3,3.5,3.8,5.9,7.6,9.6,11.6,13.8,20.3,25.6]}},{"code":"ND","name":"North Dakota","people":21900.0,"hh":12000.0,"scd":0.7478049788245016,"xin10":"3 in 10","seniorsPct":0.21707456092667002,"seniors":4800.0,"disPct":0.31787867388004404,"dis":7000.0,"famPct":0.48127595444345533,"fam":10500.0,"children":6500.0,"work":0.5672575599582899,"funding":84000000.0,"rural":8900.0,"rent":980.0,"rentPct":0.23387991587565993,"lip":39800.0,"lih":23100.0,"burden":{"children":0.2493779366734938,"workers":0.42712443829088714,"seniors":0.16065549042732816,"disability":0.2440244306228935,"veterans":0.029683062530675333},"home":860.0,"kids":2640.0,"thr":78500.0,"programs":{"hcv":7000.0,"ph":1100.0,"s8":2200.0,"sup":200.0,"usda":1100.0,"mkv":400.0},"trend":{"income":[0.0,-5.1,-6.8,-5.5,5.0,-3.1,-5.8,1.9,-1.4,2.4,3.4,12.6,7.5,17.1,28.3,27.7,18.4,28.6,21.1,18.7,16.3,19.0,21.6,25.3],"rent":[0.0,-3.7,0.2,0.3,-2.6,-2.1,-1.2,-1.5,4.4,6.2,10.5,11.4,17.6,22.1,29.8,28.3,26.8,27.4,24.6,23.5,22.4,16.5,18.7,23.4]}},{"code":"OH","name":"Ohio","people":425600.0,"hh":221000.0,"scd":0.7078700781667233,"xin10":"3 in 10","seniorsPct":0.18122315609532763,"seniors":77100.0,"disPct":0.2513031897634421,"dis":107000.0,"famPct":0.5936467504851468,"fam":252600.0,"children":155500.0,"work":0.4336066884437033,"funding":1965000000.0,"rural":73700.0,"rent":1090.0,"rentPct":0.09790136214133313,"lip":712700.0,"lih":379200.0,"burden":{"children":0.3013639074973055,"workers":0.3343123690996233,"seniors":0.1530325805894138,"disability":0.24149092554886603,"veterans":0.03178626192035304},"home":12200.0,"kids":32760.0,"thr":71150.0,"programs":{"hcv":88600.0,"ph":28800.0,"s8":72700.0,"sup":7600.0,"usda":8700.0,"mkv":14600.0},"trend":{"income":[0.0,-5.9,-8.4,-9.8,-14.7,-15.4,-16.4,-14.7,-20.0,-21.4,-22.6,-21.1,-18.5,-17.1,-12.3,-9.6,-9.0,-8.7,-5.6,-5.5,-5.5,-5.3,-5.1,-3.5],"rent":[0.0,-1.2,0.6,0.8,-0.3,-1.2,-1.5,-1.6,-0.8,-0.2,-2.3,-3.2,-3.3,-1.4,-0.0,0.4,-0.2,0.6,0.8,1.2,1.5,2.5,5.1,9.8]}},{"code":"OK","name":"Oklahoma","people":102900.0,"hh":53000.0,"scd":0.7124617345549225,"xin10":"3 in 10","seniorsPct":0.17828199398475503,"seniors":18400.0,"disPct":0.2611979796390659,"dis":26900.0,"famPct":0.5897057152596296,"fam":60700.0,"children":39100.0,"work":0.45159329246669033,"funding":416000000.0,"rural":33500.0,"rent":1044.0,"rentPct":0.1340437887818377,"lip":240200.0,"lih":120400.0,"burden":{"children":0.3235680860922535,"workers":0.3346767654396774,"seniors":0.11149049225067036,"disability":0.22210166297350586,"veterans":0.028372673423961544},"home":5170.0,"kids":26010.0,"thr":62750.0,"programs":{"hcv":23700.0,"ph":9000.0,"s8":11600.0,"sup":1700.0,"usda":5200.0,"mkv":1800.0},"trend":{"income":[0.0,1.3,-2.9,-4.8,-6.8,-6.5,-3.0,-2.4,-4.1,-4.8,-5.9,-4.8,2.5,2.6,5.8,3.8,3.5,10.6,10.4,7.8,5.2,7.1,6.2,10.7],"rent":[0.0,-3.9,-1.9,-2.9,-4.0,-1.5,-2.9,-2.3,1.5,3.5,2.8,2.3,3.7,6.6,9.7,6.2,8.7,9.9,8.8,8.2,7.6,9.1,14.1,13.4]}},{"code":"OR","name":"Oregon","people":120000.0,"hh":69000.0,"scd":0.7258453333333333,"xin10":"4 in 10","seniorsPct":0.2139965900177414,"seniors":25700.0,"disPct":0.36062666026270945,"dis":43300.0,"famPct":0.4773975162032476,"fam":57300.0,"children":30200.0,"work":0.5514551651809124,"funding":662000000.0,"rural":26500.0,"rent":1597.0,"rentPct":0.3823704195407002,"lip":300700.0,"lih":164400.0,"burden":{"children":0.23334941358605166,"workers":0.40910638692667817,"seniors":0.18139235127646242,"disability":0.2522931640409041,"veterans":0.03730566320341036},"home":27200.0,"kids":22880.0,"thr":79450.0,"programs":{"hcv":37200.0,"ph":2100.0,"s8":8900.0,"sup":1900.0,"usda":4700.0,"mkv":14200.0},"trend":{"income":[0.0,-5.7,-7.5,-7.1,-9.2,-4.7,-2.2,-4.1,-5.5,-11.9,-10.2,-11.1,-6.3,-6.8,0.0,4.5,8.9,13.5,18.1,18.7,19.3,15.3,17.8,22.5],"rent":[0.0,2.6,-0.8,-0.2,-3.7,-3.3,-2.2,-1.1,4.2,2.1,1.9,2.5,3.9,6.5,8.6,15.4,19.9,22.5,26.2,27.4,28.6,27.1,32.0,38.2]}},{"code":"PA","name":"Pennsylvania","people":394100.0,"hh":212000.0,"scd":0.7203988981561091,"xin10":"4 in 10","seniorsPct":0.24990632001185423,"seniors":98500.0,"disPct":0.27812891477514606,"dis":109600.0,"famPct":0.532779167569684,"fam":210000.0,"children":121900.0,"work":0.5850624276935559,"funding":2247000000.0,"rural":47600.0,"rent":1252.0,"rentPct":0.23855632948358085,"lip":757900.0,"lih":402700.0,"burden":{"children":0.28117650500837077,"workers":0.3314489328949877,"seniors":0.1774854005920124,"disability":0.2467361604583539,"veterans":0.02850806984457839},"home":14830.0,"kids":43220.0,"thr":76350.0,"programs":{"hcv":78100.0,"ph":50700.0,"s8":57300.0,"sup":6400.0,"usda":7000.0,"mkv":12500.0},"trend":{"income":[0.0,0.1,-0.9,-6.4,-6.6,-7.3,-7.5,-3.9,-7.6,-11.3,-11.1,-9.4,-7.2,-6.5,-3.2,2.1,-3.6,0.9,5.1,6.1,7.0,6.0,7.0,8.5],"rent":[0.0,1.5,3.1,2.5,3.4,2.7,3.1,5.2,7.3,9.2,9.0,8.4,10.9,11.7,14.2,14.5,13.4,14.9,15.8,17.3,18.8,18.3,21.9,23.9]}},{"code":"PR","name":"Puerto Rico","people":204800.0,"hh":101000.0,"scd":0.543416823955517,"xin10":"5 in 10","seniorsPct":0.14664588959494182,"seniors":30000.0,"disPct":0.08021321719729982,"dis":16400.0,"famPct":0.6085894726400781,"fam":124600.0,"children":74200.0,"work":0.3825619448340346,"funding":886000000.0,"rural":5800.0,"rent":580.0,"rentPct":null,"lip":250900.0,"lih":119400.0,"burden":{"children":0.32582687892530265,"workers":0.18376157375201058,"seniors":0.11541179762980791,"disability":0.2092347740926955,"veterans":0.005018285903507396},"home":2060.0,"kids":2660.0,"thr":null,"programs":null,"trend":null},{"code":"RI","name":"Rhode Island","people":61700.0,"hh":37000.0,"scd":0.7538669727127906,"xin10":"3 in 10","seniorsPct":0.33716489987076964,"seniors":20800.0,"disPct":0.31141599541378007,"dis":19200.0,"famPct":0.42019297103491166,"fam":25900.0,"children":14400.0,"work":0.7037669284169796,"funding":465000000.0,"rural":0.0,"rent":1418.0,"rentPct":0.3092556506573474,"lip":70100.0,"lih":38500.0,"burden":{"children":0.24427303911995848,"workers":0.3387432440447148,"seniors":0.1982045019957399,"disability":0.23148335235967274,"veterans":0.027380432331822746},"home":2370.0,"kids":1970.0,"thr":82100.0,"programs":{"hcv":9200.0,"ph":8700.0,"s8":15700.0,"sup":1700.0,"usda":400.0,"mkv":1300.0},"trend":{"income":[0.0,9.8,3.9,-2.3,-0.6,5.1,-5.5,-1.5,-3.1,-10.1,-5.2,-7.6,-8.7,-9.3,-6.2,-2.8,-2.2,0.2,1.8,4.8,7.9,14.5,15.9,8.7],"rent":[0.0,1.3,10.7,15.9,15.6,21.3,16.5,14.9,20.8,15.9,13.3,11.3,14.7,14.9,15.2,15.0,11.5,15.4,18.5,20.3,22.2,24.1,29.7,30.9]}},{"code":"SC","name":"South Carolina","people":137400.0,"hh":66000.0,"scd":0.691448287192968,"xin10":"4 in 10","seniorsPct":0.15939899274795702,"seniors":21900.0,"disPct":0.1745254536719575,"dis":24000.0,"famPct":0.6492664103001959,"fam":89200.0,"children":57400.0,"work":0.5352440507208616,"funding":542000000.0,"rural":38500.0,"rent":1272.0,"rentPct":0.25834157436351024,"lip":310600.0,"lih":156700.0,"burden":{"children":0.3102872382405547,"workers":0.3661604923191706,"seniors":0.12950023906781402,"disability":0.1840586393430191,"veterans":0.0364714723105541},"home":4400.0,"kids":15860.0,"thr":69000.0,"programs":{"hcv":25600.0,"ph":10100.0,"s8":17400.0,"sup":2700.0,"usda":8100.0,"mkv":2100.0},"trend":{"income":[0.0,-4.0,-9.7,-4.1,-12.6,-9.0,-8.6,-10.8,-14.9,-18.1,-19.0,-18.3,-16.1,-13.4,-8.6,-6.0,-7.8,-4.2,0.7,-0.6,-1.9,-2.0,-0.1,3.9],"rent":[0.0,-0.2,1.4,0.8,-2.4,-1.0,-3.0,-2.2,2.7,4.1,2.8,2.4,2.6,4.2,7.8,9.3,7.7,10.5,12.2,12.1,11.9,14.9,19.2,25.8]}},{"code":"SD","name":"South Dakota","people":25300.0,"hh":14000.0,"scd":0.7485186301094707,"xin10":"3 in 10","seniorsPct":0.24024848286947864,"seniors":6100.0,"disPct":0.2658429125120085,"dis":6700.0,"famPct":0.4896857209110828,"fam":12400.0,"children":8000.0,"work":0.5473541383989146,"funding":88000000.0,"rural":12800.0,"rent":999.0,"rentPct":0.17252734702118253,"lip":36600.0,"lih":18600.0,"burden":{"children":0.29652980946409513,"workers":0.36825467192781797,"seniors":0.170668588601923,"disability":0.2026979859701314,"veterans":0.03713988996440084},"home":1450.0,"kids":3700.0,"thr":74450.0,"programs":{"hcv":5300.0,"ph":1300.0,"s8":4100.0,"sup":300.0,"usda":2900.0,"mkv":100.0},"trend":{"income":[0.0,4.5,4.8,-2.1,-3.8,-1.2,-1.4,2.8,-7.2,1.2,1.9,7.9,6.6,2.1,7.0,9.9,6.0,12.1,17.7,19.6,21.5,17.5,12.5,21.7],"rent":[0.0,0.3,1.9,-0.5,-5.2,-4.2,-6.1,-2.2,-3.1,0.3,0.7,4.9,1.2,1.2,5.4,8.9,8.8,7.9,11.1,12.0,12.9,9.0,11.3,17.3]}},{"code":"TN","name":"Tennessee","people":212300.0,"hh":105000.0,"scd":0.7035794067224271,"xin10":"4 in 10","seniorsPct":0.18027340320273721,"seniors":38300.0,"disPct":0.21542676391817614,"dis":45700.0,"famPct":0.6140418580696129,"fam":130300.0,"children":81500.0,"work":0.4724771724512187,"funding":1047000000.0,"rural":49900.0,"rent":1284.0,"rentPct":0.3221545859713095,"lip":439300.0,"lih":219200.0,"burden":{"children":0.31280453462234836,"workers":0.35384977306868626,"seniors":0.12400761416454296,"disability":0.19447862415035075,"veterans":0.02709675373119991},"home":8850.0,"kids":24710.0,"thr":68350.0,"programs":{"hcv":34400.0,"ph":16200.0,"s8":38300.0,"sup":3200.0,"usda":7800.0,"mkv":5100.0},"trend":{"income":[0.0,0.2,-0.8,-2.7,-8.7,-9.5,-5.9,-7.5,-12.6,-13.4,-13.9,-11.3,-9.9,-12.0,-1.5,2.3,5.9,3.2,10.8,11.2,11.5,17.8,17.7,21.1],"rent":[0.0,-2.0,-1.6,-1.5,-3.1,-1.3,-0.7,-0.5,3.2,3.8,3.2,3.2,4.3,5.6,7.5,9.0,10.1,11.1,14.5,15.8,17.0,21.0,28.7,32.2]}},{"code":"TX","name":"Texas","people":651300.0,"hh":289000.0,"scd":0.6915717164099966,"xin10":"4 in 10","seniorsPct":0.160243245500804,"seniors":104400.0,"disPct":0.22185353414267278,"dis":144500.0,"famPct":0.6582576984344628,"fam":428700.0,"children":263500.0,"work":0.610677104220472,"funding":3079000000.0,"rural":89900.0,"rent":1475.0,"rentPct":0.31795256503189584,"lip":2224300.0,"lih":1030400.0,"burden":{"children":0.3302036146463908,"workers":0.37932813497961276,"seniors":0.11404233129962014,"disability":0.16409129845752035,"veterans":0.023449606759726547},"home":28030.0,"kids":121470.0,"thr":73100.0,"programs":{"hcv":150000.0,"ph":35600.0,"s8":55400.0,"sup":6500.0,"usda":15100.0,"mkv":26400.0},"trend":{"income":[0.0,-5.0,-11.8,-13.2,-17.1,-15.2,-12.3,-12.3,-14.8,-14.0,-15.3,-13.6,-10.7,-9.4,-5.2,-2.0,-1.5,-1.1,2.8,0.9,-1.0,1.3,3.0,4.3],"rent":[0.0,-0.4,-1.4,-1.7,-3.2,-0.6,-0.3,0.5,3.5,3.5,1.8,2.0,3.7,6.6,10.8,12.2,13.2,17.1,20.0,20.4,20.8,23.6,30.0,31.8]}},{"code":"UT","name":"Utah","people":40400.0,"hh":22000.0,"scd":0.7599074694101174,"xin10":"3 in 10","seniorsPct":0.1973956934773543,"seniors":8000.0,"disPct":0.34620967352742094,"dis":14000.0,"famPct":0.5166292754939532,"fam":20800.0,"children":11800.0,"work":0.6524439102564102,"funding":259000000.0,"rural":3900.0,"rent":1593.0,"rentPct":0.44199510239251893,"lip":149700.0,"lih":69000.0,"burden":{"children":0.27192816380123974,"workers":0.4538784854770893,"seniors":0.10333110285774663,"disability":0.18385855935065532,"veterans":0.024256099222882115},"home":4580.0,"kids":16000.0,"thr":85000.0,"programs":{"hcv":11700.0,"ph":1100.0,"s8":4000.0,"sup":700.0,"usda":1700.0,"mkv":2800.0},"trend":{"income":[0.0,-0.0,-11.3,-7.8,-8.0,-7.4,0.2,2.0,-8.4,-11.8,-14.9,-9.2,-3.6,-5.0,1.3,5.0,3.7,8.8,13.9,12.5,11.2,18.8,22.7,23.4],"rent":[0.0,5.7,-0.9,1.3,-2.8,-1.3,0.9,3.9,5.5,4.2,4.3,5.8,7.9,6.8,11.4,13.4,14.5,18.3,22.3,24.5,26.7,33.1,44.5,44.2]}},{"code":"VT","name":"Vermont","people":24200.0,"hh":13000.0,"scd":0.7692855109592941,"xin10":"4 in 10","seniorsPct":0.27130806066626145,"seniors":6600.0,"disPct":0.3432121095313635,"dis":8300.0,"famPct":0.4573278709318205,"fam":11100.0,"children":6500.0,"work":0.6212795073554567,"funding":134000000.0,"rural":13700.0,"rent":1319.0,"rentPct":0.25984265409811597,"lip":31000.0,"lih":18200.0,"burden":{"children":0.18885853408209227,"workers":0.4115251474871134,"seniors":0.20568476308430106,"disability":0.30555108687400373,"veterans":0.029286149791612356},"home":3390.0,"kids":1910.0,"thr":80300.0,"programs":{"hcv":7300.0,"ph":400.0,"s8":3200.0,"sup":300.0,"usda":1400.0,"mkv":400.0},"trend":{"income":[0.0,-2.7,0.8,4.8,-8.8,-7.8,1.0,-2.6,-2.2,-12.7,-3.4,-5.5,-10.2,-5.5,-1.1,-6.1,-1.3,2.8,-4.4,0.0,4.4,8.0,8.5,17.9],"rent":[0.0,3.1,3.4,8.5,5.4,7.0,9.8,11.5,16.4,13.7,13.7,12.8,11.8,16.7,17.3,16.1,16.4,15.9,15.2,19.3,23.4,16.8,18.2,26.0]}},{"code":"VA","name":"Virginia","people":214900.0,"hh":106000.0,"scd":0.6808687096591407,"xin10":"4 in 10","seniorsPct":0.18216118573163617,"seniors":39100.0,"disPct":0.22193057075930722,"dis":47700.0,"famPct":0.6000677666226212,"fam":128900.0,"children":77500.0,"work":0.6137496405635963,"funding":1130000000.0,"rural":31100.0,"rent":1646.0,"rentPct":0.3082674125412876,"lip":540800.0,"lih":264800.0,"burden":{"children":0.2927889298655907,"workers":0.3751200145190371,"seniors":0.1412310978067122,"disability":0.1872541518622117,"veterans":0.037926917106537},"home":7240.0,"kids":20780.0,"thr":86800.0,"programs":{"hcv":50700.0,"ph":11200.0,"s8":27900.0,"sup":2800.0,"usda":7700.0,"mkv":5700.0},"trend":{"income":[0.0,1.2,-0.7,-7.0,-3.6,-0.5,0.5,1.0,-0.5,-1.2,-1.4,-1.6,-0.3,-1.1,1.3,3.2,6.2,5.6,9.8,7.5,5.2,4.8,11.1,9.4],"rent":[0.0,-1.5,3.6,2.3,4.2,5.2,7.8,8.7,15.5,17.1,18.3,16.6,16.8,18.2,21.0,21.0,20.3,21.0,22.6,22.6,22.6,22.8,28.2,30.8]}},{"code":"WA","name":"Washington","people":205800.0,"hh":111000.0,"scd":0.7205537154589685,"xin10":"4 in 10","seniorsPct":0.2239453854763581,"seniors":46100.0,"disPct":0.332374992077232,"dis":68400.0,"famPct":0.5012046250023373,"fam":103100.0,"children":54400.0,"work":0.615656993303056,"funding":1515000000.0,"rural":15800.0,"rent":1824.0,"rentPct":0.4644522011115923,"lip":503700.0,"lih":261200.0,"burden":{"children":0.26668557119273506,"workers":0.39134776242906594,"seniors":0.1588682507293879,"disability":0.22949535704565294,"veterans":0.0388325003574026},"home":31720.0,"kids":45820.0,"thr":91350.0,"programs":{"hcv":60600.0,"ph":9300.0,"s8":14000.0,"sup":2700.0,"usda":6300.0,"mkv":18100.0},"trend":{"income":[0.0,-4.3,-6.7,-12.7,-10.4,-5.4,-4.4,-1.3,-4.1,-7.0,-5.5,-5.0,-5.2,0.3,5.2,11.2,12.9,19.9,20.9,21.4,21.8,24.7,26.2,29.3],"rent":[0.0,0.9,2.8,-0.6,-3.9,-2.2,-0.4,2.8,7.5,5.4,4.7,5.2,7.5,10.4,15.4,19.7,25.3,32.4,34.3,36.2,38.1,40.3,43.1,46.4]}},{"code":"WV","name":"West Virginia","people":61100.0,"hh":36000.0,"scd":0.6932620077395857,"xin10":"4 in 10","seniorsPct":0.22302952417532731,"seniors":13600.0,"disPct":0.27172828414818556,"dis":16600.0,"famPct":0.4689607157883441,"fam":28600.0,"children":17000.0,"work":0.5308998599439776,"funding":235000000.0,"rural":21200.0,"rent":883.0,"rentPct":0.16469134686196288,"lip":90300.0,"lih":46700.0,"burden":{"children":0.29327619235379404,"workers":0.3073513643268699,"seniors":0.11440862373871234,"disability":0.2485165457918215,"veterans":0.026016969047122005},"home":1930.0,"kids":15350.0,"thr":59400.0,"programs":{"hcv":13900.0,"ph":6000.0,"s8":10100.0,"sup":600.0,"usda":4400.0,"mkv":1000.0},"trend":{"income":[0.0,6.1,-11.1,-0.5,-5.1,-3.6,-0.0,-3.3,-4.8,-1.9,-2.1,-1.7,-1.6,4.8,7.2,11.4,0.5,7.6,8.1,7.6,7.1,3.9,13.4,8.8],"rent":[0.0,5.0,0.8,2.9,2.9,3.0,5.3,2.0,7.0,8.9,10.8,10.0,10.7,15.3,18.4,18.2,16.8,21.4,18.0,17.6,17.2,12.4,15.4,16.5]}},{"code":"WI","name":"Wisconsin","people":132400.0,"hh":77000.0,"scd":0.7693207934394531,"xin10":"3 in 10","seniorsPct":0.26715052852791127,"seniors":35400.0,"disPct":0.31147801820930987,"dis":41200.0,"famPct":0.48740604667737525,"fam":64500.0,"children":39100.0,"work":0.5824039036048596,"funding":561000000.0,"rural":28500.0,"rent":1142.0,"rentPct":0.09078113038669329,"lip":294700.0,"lih":167800.0,"burden":{"children":0.2405660915350244,"workers":0.3797081757975025,"seniors":0.19280655475485267,"disability":0.23319784823542467,"veterans":0.02854064684323118},"home":5240.0,"kids":20200.0,"thr":76200.0,"programs":{"hcv":27600.0,"ph":9300.0,"s8":28900.0,"sup":2000.0,"usda":4900.0,"mkv":4300.0},"trend":{"income":[0.0,-6.3,-8.0,-9.2,-10.2,-13.7,-11.4,-11.1,-17.1,-20.2,-18.6,-18.8,-17.9,-14.8,-12.0,-9.5,-6.9,-6.0,-1.8,-2.1,-2.5,-5.1,-1.8,0.7],"rent":[0.0,-2.0,-0.4,-1.2,-0.8,-1.7,-2.2,-1.5,-0.6,-1.2,-1.0,-2.5,-2.0,-0.5,0.6,0.6,0.4,1.3,1.9,1.9,1.9,1.6,5.3,9.1]}},{"code":"WY","name":"Wyoming","people":10800.0,"hh":6000.0,"scd":0.7727115318019162,"xin10":"3 in 10","seniorsPct":0.2685376885443004,"seniors":2900.0,"disPct":0.3007659049480008,"dis":3300.0,"famPct":0.4338342712452281,"fam":4600.0,"children":3000.0,"work":0.6195579370395178,"funding":46000000.0,"rural":5200.0,"rent":998.0,"rentPct":0.20191060584652049,"lip":23300.0,"lih":13100.0,"burden":{"children":0.24465710710369726,"workers":0.47597142703243944,"seniors":0.13345934761227224,"disability":0.2224751871447566,"veterans":0.0550068935212326},"home":540.0,"kids":2440.0,"thr":72100.0,"programs":{"hcv":2500.0,"ph":600.0,"s8":1900.0,"sup":200.0,"usda":1100.0,"mkv":-300.0},"trend":{"income":[0.0,2.2,7.2,9.9,11.2,12.3,18.4,11.2,12.8,8.2,17.0,10.5,11.6,16.3,18.4,18.7,12.2,3.1,9.4,3.2,-3.0,8.0,14.7,7.2],"rent":[0.0,0.2,4.6,8.2,4.4,13.2,16.5,12.2,23.9,20.7,28.1,22.7,27.2,27.1,30.6,32.9,28.6,23.4,21.8,22.9,24.1,15.5,24.0,20.2]}}]};
+const S = DATA.states, US = S[0], YEARS = DATA.years;
+const BY = Object.fromEntries(S.map(s => [s.code, s]));
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- number formats, as on CBPP's fact sheets ---- */
+const trimDec = x => x.toFixed(1).replace(/\.0$/, '');
+const count = n => n == null ? '—' : n >= 1e6 ? `${trimDec(n / 1e6)} million` : Math.round(n).toLocaleString('en-US');
+const money = n => n == null ? '—' : n >= 1e9 ? `$${trimDec(n / 1e9)} billion` : `$${Math.round(n / 1e6).toLocaleString('en-US')} million`;
+const rent = n => n == null ? '—' : '$' + (Math.round(n / 10) * 10).toLocaleString('en-US');
+const pct = f => f == null ? '—' : `${Math.round(f * 100)}%`;
+const noun = s => (s.code === 'US' || s.code === 'DC') ? `the ${s.name}` : s.name;
+const adj = s => s.code === 'US' ? 'American' : s.name;
+
+/* ---- tooltip ---- */
+const tip = $('tip');
+const showTip = (html, e) => { tip.innerHTML = html; tip.classList.add('on'); moveTip(e); };
+const moveTip = e => { const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8), y = e.clientY - tip.offsetHeight - 12; tip.style.left = x + 'px'; tip.style.top = (y < 8 ? e.clientY + 18 : y) + 'px'; };
+const hideTip = () => tip.classList.remove('on');
+addEventListener('scroll', hideTip, { passive: true });
+const tipOn = (el, html) => {
+  el.addEventListener('pointerenter', e => showTip(html(), e));
+  el.addEventListener('pointermove', moveTip);
+  el.addEventListener('pointerleave', hideTip);
+  el.tabIndex = 0;
+  el.addEventListener('focus', () => { const r = el.getBoundingClientRect(); showTip(html(), { clientX: r.left + r.width / 2, clientY: r.top }); });
+  el.addEventListener('blur', hideTip);
+};
+
+/* ---- tiles ---- */
+function tile(v, label, sub, usLine) {
+  return `<div class="tile"><div class="v">${v}</div><div class="l" data-ed>${label}</div>${sub ? `<div class="s">${sub}</div>` : ''}${usLine ? `<div class="us">U.S.: <b>${usLine}</b></div>` : ''}</div>`;
+}
+function tiles(s) {
+  const st = s.code !== 'US', u = (x) => st ? x : '';
+  $('t-who').innerHTML =
+    tile(count(s.people), 'people use federal rental assistance to afford modest housing', `in ${count(s.hh)} households`) +
+    tile(pct(s.scd), 'of them are seniors, children, or people with disabilities', '', u(pct(US.scd))) +
+    tile(pct(s.work), `of non-disabled, working-age ${adj(s)} households receiving HUD rental assistance include at least one worker`, '', u(pct(US.work)));
+  const urban = s.people != null && s.rural != null ? s.people - s.rural : null;
+  $('t-where').innerHTML =
+    tile(money(s.funding), `in federal rental assistance went to ${noun(s)} in 2024`) +
+    tile(count(urban), 'assisted people live in cities and suburbs', `and ${count(s.rural)} in rural areas and small towns`) +
+    (s.programs ? tile(pct(bigShare(s)), 'of assisted households use Housing Choice Vouchers, Section 8 project-based rental assistance, or Public Housing', '', u(pct(bigShare(US)))) : '');
+  $('t-rent').innerHTML =
+    tile(rent(s.rent), 'median monthly rent, including utilities, in 2024',
+      s.rentPct == null ? '' : `${s.rentPct >= 0 ? 'up' : 'down'} ${Math.abs(Math.round(s.rentPct * 100))} percent since 2001, adjusted for inflation`, u(rent(US.rent))) +
+    (s.trend ? tile(pct(s.trend.income[s.trend.income.length - 1] / 100), 'change in median renter household income since 2001, adjusted for inflation', '', u(pct(US.trend.income[US.trend.income.length - 1] / 100))) : '');
+  $('t-need').innerHTML =
+    tile(esc(s.xin10 || '—'), `low-income people in ${noun(s)} are experiencing homelessness or pay over half their income for rent`, '', u(US.xin10)) +
+    tile(count(s.lip), 'low-income people pay more than half their income for rent', `in ${count(s.lih)} households`) +
+    tile(count(s.home), 'people experienced homelessness on a single night in 2025') +
+    tile(count(s.kids), 'school children lived in shelters, on the street, doubled up with other families, or in hotels or motels during the 2023-2024 school year');
+}
+
+/* ---- horizontal bars with an opt-in U.S. comparison line ---- */
+function bars(el, items, s, color, max = 100) {
+  if (!el._rows) {
+    el.innerHTML = '';
+    el._showUS = false;
+    const cmp = document.createElement('div'); cmp.className = 'cmp-row';
+    cmp.innerHTML = '<label><input type="checkbox"> Compare with U.S. shares</label>'; el.appendChild(cmp); el._cmp = cmp;
+    const box = cmp.querySelector('input');
+    box.addEventListener('change', () => { el._showUS = box.checked; bars(el, items, cur, color, max); });
+    const key = document.createElement('div'); key.className = 'key'; key.innerHTML = '<span><i class="ust"></i>U.S. share</span>'; el.appendChild(key); el._key = key;
+    const g = document.createElement('div'); g.className = 'bars'; el.appendChild(g);
+    el._rows = items.map(it => {
+      const l = document.createElement('div'); l.className = 'bl'; l.textContent = it.label;
+      const tr = document.createElement('div'); tr.className = 'tr';
+      const b = document.createElement('div'); b.className = 'b'; b.style.background = color;
+      const v = document.createElement('div'); v.className = 'bv';
+      const u = document.createElement('div'); u.className = 'us';
+      tr.append(b, u, v); g.append(l, tr);
+      const row = { it, b, v, u, tr };
+      tipOn(tr, () => row.tip);
+      return row;
+    });
+  }
+  const st = s.code !== 'US', on = st && el._showUS;
+  el._cmp.style.display = st ? '' : 'none';
+  el._key.style.display = on ? '' : 'none';
+  el._rows.forEach(r => {
+    const val = r.it.get(s), usv = r.it.get(US);
+    // shares are fractions (0.66); `max` is in percent, so a full track = max%
+    const w = val == null ? 0 : val * 100 / max * 100;
+    r.b.style.width = w + '%';
+    r.v.textContent = val == null ? '—' : pct(val);
+    const uw = usv * 100 / max * 100;
+    // the label stays with its own bar; the dashed U.S. line runs behind it
+    r.v.style.left = `calc(${w}% + 10px)`;
+    r.u.style.left = uw + '%';
+    r.u.style.opacity = on ? 1 : 0;
+    const n = r.it.n ? r.it.n(s) : null;
+    r.tip = `<b>${esc(r.it.label)}</b><br>${noun(s)}: ${pct(val)}${n != null ? ` (${count(n)} people)` : ''}${st ? `<br>U.S.: ${pct(usv)}` : ''}`;
+  });
+  el.setAttribute('role', 'img');
+  el.setAttribute('aria-label', items.map(it => `${it.label}: ${pct(it.get(s))}`).join('; ') + (on ? `. U.S.: ` + items.map(it => `${it.label} ${pct(it.get(US))}`).join(', ') : ''));
+}
+
+/* ---- stacked bar: households by program (fixed order and colors, so states compare) ----
+   blues = the three largest HUD programs (bracketed), oranges = USDA and the smaller HUD programs,
+   which are combined into one segment whose hover lists each program */
+const PROGS = [
+  { k: 'hcv', label: 'Housing Choice Vouchers', c: '#6a9fcb', big: true },
+  { k: 's8', label: 'Section 8 project-based', c: '#a2c4e0', big: true },
+  { k: 'ph', label: 'Public Housing', c: '#d2e3f1', big: true },
+  { k: 'usda', label: 'USDA Rural Rental Assistance', c: '#f1b265' },
+  { k: 'other', label: 'Other HUD rental assistance', c: '#f9dec1', parts: [
+    { k: 'sup', label: 'Supportive housing for elderly and disabled people' },
+    { k: 'mkv', label: 'McKinney-Vento + HOPWA' },
+  ] },
+];
+// McKinney-Vento + HOPWA = total households minus the five named programs. Totals are rounded
+// down to the thousand, so a small remainder is shown as "under 1,000" rather than a false count.
+const SMALL = 1000;
+const rawVal = (s, k) => k === 'mkv' ? Math.max(0, s.programs.mkv || 0) : (s.programs[k] || 0);
+const valOf = (s, p) => p.parts ? p.parts.reduce((a, q) => a + rawVal(s, q.k), 0) : rawVal(s, p.k);
+const progTot = s => PROGS.reduce((a, p) => a + valOf(s, p), 0);
+const bigShare = s => PROGS.filter(p => p.big).reduce((a, p) => a + valOf(s, p), 0) / progTot(s);
+function progText(s, p, tot) {
+  const v = valOf(s, p), small = p.k === 'mkv' && v < SMALL;
+  return small ? { n: 'under 1,000', sh: `under ${Math.ceil(SMALL / tot * 100)}%`, bar: '' }
+               : { n: v.toLocaleString('en-US'), sh: `${Math.round(v / tot * 100)}%`, bar: v.toLocaleString('en-US') };
+}
+// hover text for a segment (and its legend entry): the combined segment lists its programs
+function progTip(s, p, tot) {
+  const tx = progText(s, p, tot);
+  let html = `<b>${esc(p.label)}</b><br>${tx.n} households (${tx.sh})`;
+  if (p.parts) html += '<span class="tip-parts">' + p.parts.map(q => { const qt = progText(s, q, tot); return `<span>${esc(q.label)}: <b>${qt.n}</b> (${qt.sh})</span>`; }).join('') + '</span>' +
+    '<span class="tip-note">McKinney-Vento + HOPWA is estimated: total households minus the other programs</span>';
+  return html;
+}
+const _ctx = document.createElement('canvas').getContext('2d');
+const textW = (txt, el) => { const cs = getComputedStyle(el); _ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; return _ctx.measureText(txt).width; };
+function stacked(el, s) {
+  el.closest('.card').classList.toggle('is-na', !s.programs);
+  if (!s.programs) { el._built = false; el.innerHTML = `<div class="na">Program data aren’t available for ${esc(noun(s))} in CBPP’s state data.</div>`; el.removeAttribute('aria-label'); return; }
+  if (!el._built) {
+    el.innerHTML = '<div class="stackwrap"><div class="bracket" aria-hidden="true"><span class="bl2"></span><span class="bt"></span></div><div class="stack"></div></div><ul class="legend"></ul>';
+    const bar = el.querySelector('.stack'), leg = el.querySelector('.legend');
+    el._bar = bar;
+    el._br = el.querySelector('.bracket'); el._brl = el.querySelector('.bl2');
+    el._segs = PROGS.map(p => {
+      const seg = document.createElement('div'); seg.className = 'seg'; seg.style.background = p.c; bar.appendChild(seg);
+      const li = document.createElement('li'); li.innerHTML = `<span class="sq" style="background:${p.c}"></span><span${p.parts ? ' class="has-parts"' : ''}>${p.label}</span><span><span class="lv"></span><span class="lp"></span></span>`; leg.appendChild(li);
+      const o = { p, seg, lv: li.querySelector('.lv'), lp: li.querySelector('.lp') };
+      tipOn(seg, () => o.tip);
+      if (p.parts) tipOn(li, () => o.tip);   // the breakdown is also on its legend entry
+      return o;
+    });
+    el._built = true;
+  }
+  const tot = progTot(s);
+  el._segs.forEach(o => {
+    const v = valOf(s, o.p), sh = tot ? v / tot : 0, tx = progText(s, o.p, tot);
+    o.seg.style.flexBasis = (sh * 100) + '%';
+    o.seg.style.borderRightWidth = v ? '' : '0';   // an empty program takes no room
+    // a number goes inside its segment only if it fits there at the segment's final width
+    o.seg.textContent = tx.bar && textW(tx.bar, o.seg) + 12 <= el._bar.clientWidth * sh - 2 ? tx.bar : '';
+    o.lv.textContent = tx.n;
+    o.lp.textContent = `(${tx.sh})`;
+    o.tip = progTip(s, o.p, tot);
+  });
+  const big = bigShare(s);
+  el._br.style.width = (big * 100) + '%';
+  el._brl.textContent = pct(big);
+  el.setAttribute('role', 'img');
+  el.setAttribute('aria-label', `Households by program in ${noun(s)}: ` + PROGS.map(p => { const tx = progText(s, p, tot); return `${p.label} ${tx.n} (${tx.sh})` + (p.parts ? ' [' + p.parts.map(q => { const qt = progText(s, q, tot); return `${q.label} ${qt.n}`; }).join(', ') + ']' : ''); }).join('; ') +
+    `. Housing Choice Vouchers, Section 8 project-based and Public Housing together: ${pct(big)}.`);
+}
+
+/* ---- line chart: rent vs renter income, 2001-2024 ---- */
+const SERIES = [
+  { k: 'rent', label: 'Median rent (including utilities)', c: '#f1b265', us: '#f9d7ae', usLabel: 'U.S. rent' },
+  { k: 'income', label: 'Median renter household income', c: '#5590bf', us: '#b5cfe6', usLabel: 'U.S. income' },
+];
+let showUS = false, cur = US;
+function line(el, s) {
+  el.closest('.card').classList.toggle('is-na', !s.trend);
+  if (!s.trend) { el.innerHTML = `<div class="na">Rent and income trends aren’t available for ${esc(noun(s))} in CBPP’s state data.</div>`; el.removeAttribute('aria-label'); return; }
+  const st = s.code !== 'US', W = Math.max(260, el.clientWidth || 600), narrow = W < 480;
+  const F = narrow ? 15 : 16, L = 44, R = W - 46, T = 10, H = narrow ? 250 : 290, B = H - 32;
+  const vals = [...s.trend.rent, ...s.trend.income, ...(st && showUS ? [...US.trend.rent, ...US.trend.income] : [])];
+  const step = (Math.max(...vals) - Math.min(...vals)) > 70 ? 20 : 10;
+  const lo = Math.min(0, Math.floor(Math.min(...vals) / step) * step), hi = Math.max(step, Math.ceil(Math.max(...vals) / step) * step);
+  const n = YEARS.length, X = i => L + i / (n - 1) * (R - L), Y = v => B - (v - lo) / (hi - lo) * (B - T);
+  const seg = (vs, color, w, dash) => {
+    let out = '';
+    const solid = (a, b) => `<path d="${vs.slice(a, b + 1).map((v, j) => `${j ? 'L' : 'M'}${X(a + j).toFixed(1)},${Y(v).toFixed(1)}`).join('')}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
+    const i19 = YEARS.indexOf(2019), i20 = YEARS.indexOf(2020);
+    out += solid(0, i19);
+    out += `<path d="M${X(i19).toFixed(1)},${Y(vs[i19]).toFixed(1)}L${X(i20).toFixed(1)},${Y(vs[i20]).toFixed(1)}" fill="none" stroke="${color}" stroke-width="${w * 0.8}" stroke-linecap="round" stroke-dasharray="0.01 ${(2.4 * w * 0.8).toFixed(1)}"/>`;
+    out += solid(i20, n - 1);
+    return out;
+  };
+  let svg = '';
+  for (let v = lo; v <= hi + 1e-9; v += step) {
+    svg += `<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" class="${v === 0 ? 'zero' : 'grid'}"/>`;
+    svg += `<text x="${L - 8}" y="${Y(v) + 5}" text-anchor="end" class="tick">${v === hi ? v + '%' : String(v).replace('-', '−')}</text>`;
+  }
+  YEARS.forEach((y, i) => { const lab = [2001, 2005, 2010, 2015, 2020, 2024].includes(y);
+    svg += `<line x1="${X(i)}" x2="${X(i)}" y1="${B}" y2="${B + (lab ? 7 : 4)}" class="xt"/>`;
+    if (lab) svg += `<text x="${X(i)}" y="${B + 25}" text-anchor="middle" class="tick">’${String(y).slice(2)}</text>`; });
+  if (st && showUS) SERIES.forEach(se => { svg += `<path d="${US.trend[se.k].map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('')}" fill="none" stroke="${se.us}" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round"/>`; });
+  SERIES.forEach(se => { svg += seg(s.trend[se.k], se.c, 3); });
+  // end labels, nudged apart
+  const ends = SERIES.map(se => ({ se, v: s.trend[se.k][n - 1], y: Y(s.trend[se.k][n - 1]) + 5 })).sort((a, b) => a.y - b.y);
+  const gap = Math.ceil(F * 1.3);   // a full line of text between the two end labels
+  if (ends[1].y - ends[0].y < gap) { const mid = (ends[0].y + ends[1].y) / 2; ends[0].y = mid - gap / 2; ends[1].y = mid + gap / 2; }
+  ends.forEach(e => { svg += `<text x="${R + 7}" y="${e.y}" style="font-weight:600">${Math.round(e.v)}%</text>`; });
+  svg += `<line class="guide" y1="${T}" y2="${B}" x1="0" x2="0" opacity="0"/>`;
+  SERIES.forEach(se => { svg += `<circle class="dot-${se.k}" r="5" fill="${se.c}" stroke="#fff" stroke-width="2" opacity="0"/>`; });
+  svg += `<rect class="hit" x="${L}" y="${T}" width="${R - L}" height="${B - T}" fill="transparent"/>`;
+  el.innerHTML =
+    `<div class="key">${SERIES.map(se => `<span><i class="sw" style="background:${se.c}"></i>${se.label}</span>`).join('')}${st && showUS ? SERIES.map(se => `<span><i class="swd" style="color:${se.us}"></i>${se.usLabel}</span>`).join('') : ''}</div>` +
+    (st ? `<div class="cmp-row"><label><input type="checkbox" id="usl"${showUS ? ' checked' : ''}> Compare with U.S. lines</label></div>` : '') +
+    `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Line chart of percent change since 2001, adjusted for inflation, in ${esc(noun(s))}: median rent ${Math.round(s.trend.rent[n - 1])}%, median renter household income ${Math.round(s.trend.income[n - 1])}% by 2024.">${svg}</svg>`;
+  const box = el.querySelector('#usl'); if (box) box.addEventListener('change', () => { showUS = box.checked; line(el, cur); });
+  const svgEl = el.querySelector('svg'), hit = svgEl.querySelector('.hit'), guide = svgEl.querySelector('.guide');
+  const at = e => { const r = svgEl.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width; return Math.max(0, Math.min(n - 1, Math.round((x - L) / (R - L) * (n - 1)))); };
+  const show = (i, e) => {
+    guide.setAttribute('x1', X(i)); guide.setAttribute('x2', X(i)); guide.setAttribute('opacity', 1);
+    SERIES.forEach(se => { const d = svgEl.querySelector('.dot-' + se.k); d.setAttribute('cx', X(i)); d.setAttribute('cy', Y(s.trend[se.k][i])); d.setAttribute('opacity', 1); });
+    showTip(`<b>${YEARS[i]}${YEARS[i] === 2020 ? ' (estimated; no 1-year data)' : ''}</b><br>` + SERIES.map(se => `${se.label}: ${Math.round(s.trend[se.k][i])}%` + (st && showUS ? ` <span style="opacity:.75">(U.S. ${Math.round(US.trend[se.k][i])}%)</span>` : '')).join('<br>'), e);
+  };
+  const off = () => { guide.setAttribute('opacity', 0); SERIES.forEach(se => svgEl.querySelector('.dot-' + se.k).setAttribute('opacity', 0)); hideTip(); };
+  hit.addEventListener('pointermove', e => show(at(e), e));
+  hit.addEventListener('pointerleave', off);
+}
+
+/* ---- footer ---- */
+const ICON = {
+  ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+  dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>',
+};
+const btn = (label, url, icon) => `<a class="cta" href="${url}" target="_blank" rel="noopener"${icon === 'dl' ? ' download' : ''}><span>${esc(label)}</span>${ICON[icon]}<span class="sr-only">${icon === 'dl' ? ' (downloads a file)' : ' (opens in a new tab)'}</span></a>`;
+function footer(s) {
+  $('ctas').innerHTML =
+    btn(`${s.code === 'US' ? 'U.S.' : s.name} Fact Sheet`, `https://www.cbpp.org/research/housing/federal-rental-assistance-fact-sheets#${s.code}`, 'ext') +
+    btn('Sources and Methodology', 'https://www.cbpp.org/research/2026-federal-rental-assistance-factsheets-sources-and-methodology', 'ext') +
+    btn('State Data', 'https://www.cbpp.org/sites/default/files/4-3-19hous-factsheets-data_rev9-22-26.xlsx', 'dl') +
+    btn('PDF', `https://www.cbpp.org/sites/default/files/atoms/files/12-10-19hous-factsheet-${s.code.toLowerCase()}.pdf`, 'dl');
+  $('fn').textContent = 'Low-income = household income not exceeding 80 percent of local median income.' +
+    (s.thr ? ` For a family of three in ${noun(s)}, 80 percent of the local median is equivalent to $${s.thr.toLocaleString('en-US')}.` : '');
+}
+
+/* ---------- editor password gate (the same code in cbpp-scrolly pages and CBPP data dashboards) ----------
+   The ✎ editor asks for a password before it shows any tools. Unlocking is remembered in this
+   browser (localStorage "cbpp-editor-unlock"), so one unlock opens the editor on every scrolly and
+   dashboard on the same site; "Lock" in the editor's header forgets it. Locked, the page applies none
+   of the editor's saved settings or text edits, so readers always see the published page.
+   This is a courtesy lock, not security: the page and its code are public. Only a SHA-256 hash of
+   "cbpp-editor:" + the password is stored here. To change the password, replace EDITOR_PW_HASH with
+   the hash of the new one (cbpp-scrolly SKILL.md, "Editor password"). */
+const EDITOR_PW_HASH = '74c818c305a4536437f4978603dc9a74dca8b673e85699e0c946f15c093378e9';
+const EDITOR_UNLOCK_KEY = 'cbpp-editor-unlock';
+// SHA-256 in plain JS (crypto.subtle isn't available to pages opened from disk in every browser)
+function sha256hex(str) {
+  const rr = (v, n) => (v >>> n) | (v << (32 - n)), K = [], H = [];
+  for (let p = 2, c = 0; c < 64; p++) {
+    let prime = true; for (let f = 2; f * f <= p; f++) if (p % f === 0) { prime = false; break; }
+    if (!prime) continue;
+    if (c < 8) H[c] = (Math.pow(p, 1 / 2) * 4294967296) | 0;
+    K[c++] = (Math.pow(p, 1 / 3) * 4294967296) | 0;
+  }
+  const b = new TextEncoder().encode(str), n = ((b.length + 9 + 63) >> 6) << 4, w = new Array(n).fill(0);
+  for (let i = 0; i < b.length; i++) w[i >> 2] |= b[i] << (24 - (i % 4) * 8);
+  w[b.length >> 2] |= 0x80 << (24 - (b.length % 4) * 8);
+  w[n - 1] = b.length * 8;
+  let hs = H.slice();
+  for (let j = 0; j < n; j += 16) {
+    const W = [], old = hs.slice(0, 8);
+    for (let i = 0; i < 64; i++) {
+      if (i < 16) W[i] = w[j + i] | 0;
+      else { const x = W[i - 15], y = W[i - 2]; W[i] = (W[i - 16] + (rr(x, 7) ^ rr(x, 18) ^ (x >>> 3)) + W[i - 7] + (rr(y, 17) ^ rr(y, 19) ^ (y >>> 10))) | 0; }
+      const [a, bb, c, , e, f, g, hh] = hs;
+      const t1 = (hh + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + W[i]) | 0;
+      const t2 = ((rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & bb) ^ (a & c) ^ (bb & c))) | 0;
+      hs = [(t1 + t2) | 0].concat(hs); hs[4] = (hs[4] + t1) | 0; hs.length = 8;
+    }
+    hs = hs.map((v, i) => (v + old[i]) | 0);
+  }
+  return hs.map(v => (v >>> 0).toString(16).padStart(8, '0')).join('');
+}
+const editorUnlocked = () => { try { return localStorage.getItem(EDITOR_UNLOCK_KEY) === EDITOR_PW_HASH; } catch (e) { return false; } };
+// fills `body` with a password form; calls onOk() once the right password is entered
+function editorLockForm(body, onOk) {
+  const f = document.createElement('form'); f.className = 'eb-lock';
+  f.innerHTML = '<label for="eb-pw">Password</label><input id="eb-pw" type="password" autocomplete="current-password" spellcheck="false">' +
+    '<button type="submit" class="eb-run">Unlock editor</button><p class="eb-err" role="alert"></p>' +
+    '<p class="eb-lock-note">For CBPP editors. Unlocking is remembered in this browser.</p>';
+  body.appendChild(f);
+  const inp = f.querySelector('input'), err = f.querySelector('.eb-err');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    if (sha256hex('cbpp-editor:' + inp.value) !== EDITOR_PW_HASH) { err.textContent = 'That password isn’t right.'; inp.select(); return; }
+    try { localStorage.setItem(EDITOR_UNLOCK_KEY, EDITOR_PW_HASH); } catch (x) {}
+    f.remove(); onOk();
+  });
+  return inp;
+}
+// a "Lock" button for the editor header: forgets the unlock and reloads as a reader
+function editorLockButton() {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'eb-lockbtn'; b.title = 'Lock the editor in this browser'; b.textContent = 'Lock';
+  b.addEventListener('click', () => { try { localStorage.removeItem(EDITOR_UNLOCK_KEY); } catch (e) {} location.reload(); });
+  return b;
+}
+
+/* =================== editor (✎) ===================
+   The same panel as cbpp-scrolly pages, behind the same password gate, keeping only what fits a
+   dashboard: Phone preview, Edit text, Editorial text, Data tables, Run checks (every place, at
+   this window's width and at two phone widths), Copy page code, Details. Left out from the scrolly
+   panel: dark theme, source highlighting (no sourced phrases here) and the scroll/dead-scroll checks. */
+const Q = new URLSearchParams(location.search);
+const EDKEY = 'cbpp-dash-edits:' + location.pathname;   // per page, so two dashboards on one site don't share edits
+const store = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const read = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const mk = (tag, attrs = {}, html) => { const el = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v); if (html != null) el.innerHTML = html; return el; };
+
+// editable blocks: the static text (dek, note, section headings, chart subtitles, notes and sources).
+// Tiles and chart titles are written per state by the script, so they're edited in the template instead.
+function markEditable() {
+  const add = (el, id, label) => { if (el) { el.dataset.edit = id; el.dataset.editLabel = label; } };
+  add(document.querySelector('.hero .dek'), 'dek', 'Dek (under the title)');
+  add(document.querySelector('.hero .note'), 'note', 'Mock-up note');
+  document.querySelectorAll('.section').forEach((sec, i) => {
+    const n = i + 1;
+    add(sec.querySelector('h2'), `s${n}-head`, `Section ${n} heading`);
+    add(sec.querySelector('.card .sub'), `fig${n}-sub`, `Figure ${n} subtitle`);
+    sec.querySelectorAll('.foot p').forEach(p => {
+      const kind = /^Source/.test(p.textContent.trim()) ? 'source' : 'note';
+      add(p, `fig${n}-${kind}`, `Figure ${n} ${kind}`);
+    });
+  });
+  add(document.querySelector('.end .fn:not(#fn)'), 'data-line', 'Data line at the end');
+  // editorial (written for the dashboard, not from the fact sheets): section headings and chart titles
+  document.querySelectorAll('.section h2, .card h3').forEach(el => { el.dataset.ed = ''; });
+}
+const loadEdits = () => { try { return JSON.parse(read(EDKEY) || '{}'); } catch (e) { return {}; } };
+function applySavedEdits(mark) {
+  const ed = loadEdits();
+  document.querySelectorAll('[data-edit]').forEach(el => {
+    if (el._orig == null) el._orig = el.innerHTML;
+    if (ed[el.dataset.edit] != null) { el.innerHTML = ed[el.dataset.edit]; if (mark) el.classList.add('edited'); }
+  });
+}
+function editsText() {
+  const ed = loadEdits(), plain = html => { const d = document.createElement('div'); d.innerHTML = String(html); return d.textContent.replace(/\s+/g, ' ').trim(); };
+  const out = ['CBPP dashboard text edits', `Page: ${document.title} — ${location.href.split('#')[0].split('?')[0]}`, `Made: ${new Date().toLocaleString()}`,
+    'Claude: apply these to dashboard_template.html; keep fact sheet wording verbatim and label new or reworded text as editorial, then rebuild and re-run the checks.', ''];
+  document.querySelectorAll('[data-edit]').forEach(el => { const id = el.dataset.edit; if (ed[id] == null) return; out.push(`## ${el.dataset.editLabel || id}  [${id}]`, `Was: ${plain(el._orig)}`, `Now: ${plain(ed[id])}`, ''); });
+  return out.join('\n');
+}
+
+/* ---- Data tables: the selected state's chart numbers, with the U.S. alongside ---- */
+const p1 = f => f == null ? '—' : (f * 100).toFixed(1) + '%';
+function dataTables(s) {
+  const st = s.code !== 'US', who = st ? esc(s.name) : 'U.S.';
+  const tbl = (head, rows) => `<div class="tw"><table><thead><tr>${head.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const barRows = items => items.map(it => [esc(it.label), p1(it.get(s)), ...(st ? [p1(it.get(US))] : [])]);
+  const html = {
+    c1: tbl(['Share of people', who, ...(st ? ['U.S.'] : [])], C1.map(it => [esc(it.label), p1(it.get(s)) + (it.n && it.n(s) != null ? ` (${count(it.n(s))} people)` : ''), ...(st ? [p1(it.get(US))] : [])])),
+    c2: !s.programs ? '<p>No program data for this place.</p>' : tbl(['Program', 'Households', 'Share', ...(st ? ['U.S. share'] : [])],
+      PROGS.flatMap(p => [p, ...(p.parts || []).map(q => ({ ...q, sub: true }))]).map(p => { const t = progTot(s), v = valOf(s, p);
+        return [(p.sub ? '<span style="padding-left:16px">' : '') + esc(p.label) + (p.sub ? '</span>' : ''), v.toLocaleString('en-US') + (p.k === 'mkv' ? ' (estimated)' : ''), p1(v / t), ...(st ? [p1(valOf(US, p) / progTot(US))] : [])]; })),
+    c3: !s.trend ? '<p>No trend data for this place.</p>' : tbl(['Year', 'Rent', 'Income', ...(st ? ['U.S. rent', 'U.S. income'] : [])],
+      YEARS.map((y, i) => [y + (y === 2020 ? '*' : ''), s.trend.rent[i].toFixed(1) + '%', s.trend.income[i].toFixed(1) + '%', ...(st ? [US.trend.rent[i].toFixed(1) + '%', US.trend.income[i].toFixed(1) + '%'] : [])])),
+    c4: tbl(['Share paying over half their income', who, ...(st ? ['U.S.'] : [])], barRows(C4)),
+  };
+  Object.entries(html).forEach(([id, inner]) => {
+    const viz = $(id); let d = viz.parentElement.querySelector('.fig-data');
+    if (!d) { d = mk('details', { class: 'fig-data' }); viz.closest('figure').appendChild(d); }
+    const open = d.open;
+    d.innerHTML = `<summary>Figure ${id.slice(1)} data · ${who}</summary>` + inner + (id === 'c3' && s.trend ? '<p style="margin:6px 0 0">* 2020 has no 1-year data; the chart joins 2019 and 2021 with a dotted segment.</p>' : '');
+    d.open = open;
+  });
+}
+
+/* ---- the check: every place, with every U.S. comparison on, in the window it runs in ---- */
+window.dashSweep = async () => {
+  const noAnim = document.createElement('style'); noAnim.textContent = '*{transition:none!important;animation:none!important}'; document.head.appendChild(noAnim);
+  const sel = $('state'), start = sel.value, found = { values: [], fit: [], labels: [] };
+  const go = async c => { sel.value = c; sel.dispatchEvent(new Event('change')); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); };
+  const boxes = () => [...document.querySelectorAll('.cmp-row input')];
+  await go('AL'); const was = boxes().map(b => b.checked); boxes().forEach(b => { if (!b.checked) b.click(); });
+  for (const o of [...sel.options]) {
+    const c = o.value; await go(c);
+    const main = document.querySelector('main').innerText;
+    if (/NaN|undefined|Infinity|\bnull\b/.test(main)) found.values.push(`${c}: a value reads NaN, undefined or null`);
+    const s = BY[c];
+    if (s.programs && !document.querySelector('#c2 .stack')) found.values.push(`${c}: Figure 2 didn’t draw`);
+    if (s.trend && !document.querySelector('#c3 svg')) found.values.push(`${c}: Figure 3 didn’t draw`);
+    if (document.documentElement.scrollWidth > innerWidth + 1) found.fit.push(`${c}: the page scrolls sideways (${document.documentElement.scrollWidth}px wide)`);
+    for (const card of document.querySelectorAll('.card')) {
+      const cr = card.getBoundingClientRect();
+      for (const e of card.querySelectorAll('.bv, .bl2, .legend li, .seg, .cmp-row label, .key span')) {
+        const r = e.getBoundingClientRect(); if (r.width && (r.right > cr.right + 1 || r.left < cr.left - 1)) found.fit.push(`${c}: “${e.textContent.trim().slice(0, 30)}” runs outside its chart`);
+      }
+      for (const sg of card.querySelectorAll('.seg')) if (sg.textContent && sg.scrollWidth > sg.clientWidth + 1) found.labels.push(`${c}: the number ${sg.textContent} is cut off in Figure 2`);
+    }
+    const bl = document.querySelector('.bl2'), stk = document.querySelector('.stack');
+    if (bl && bl.offsetParent && stk && bl.getBoundingClientRect().bottom > stk.getBoundingClientRect().top) found.labels.push(`${c}: the bracket label touches the Figure 2 bar`);
+    const ends = [...document.querySelectorAll('#c3 svg text')].filter(t => /%$/.test(t.textContent) && t.getAttribute('style'));
+    if (ends.length === 2) { const a = ends[0].getBBox(), b = ends[1].getBBox(); if (!(a.y + a.height <= b.y || b.y + b.height <= a.y)) found.labels.push(`${c}: the two end labels overlap in Figure 3`); }
+    document.querySelectorAll('.bars').forEach((g, gi) => {
+      const vs = [...g.querySelectorAll('.bv')].map(v => v.getBoundingClientRect());
+      for (let i = 1; i < vs.length; i++) if (vs[i].top < vs[i - 1].bottom - 1) found.labels.push(`${c}: bar labels overlap in Figure ${gi ? 4 : 1}`);
+    });
+  }
+  boxes().forEach((b, i) => { if (b.checked !== was[i]) b.click(); });
+  await go(start); noAnim.remove();
+  return { w: innerWidth, n: sel.options.length, found };
+};
+
+const CHECKS = [
+  { id: 'values', name: 'Values', desc: 'Every place shows its numbers and charts: nothing reads NaN, undefined or null, and Figures 2 and 3 draw wherever there are data.' },
+  { id: 'fit', name: 'Fits the screen', desc: 'No sideways scrolling, and every label, legend entry and checkbox stays inside its chart.' },
+  { id: 'labels', name: 'Labels', desc: 'Figure 2 numbers fit their segments, the bracket label clears the bar, Figure 3’s end labels don’t overlap, and bar labels don’t collide.' },
+];
+const PHONES = [320, 390];
+async function runChecks(progress) {
+  const runs = [];
+  progress(`Checking every place at ${innerWidth}px…`);
+  runs.push(await window.dashSweep());
+  for (const w of PHONES) {
+    progress(`Checking every place at ${w}px…`);
+    const u = new URL(location.href); u.search = '?checkframe'; u.hash = 'US';
+    const f = mk('iframe', { title: 'check', src: u.toString(), style: `position:fixed;left:-10000px;top:0;width:${w}px;height:800px;border:0` });
+    document.body.appendChild(f);
+    try {
+      await new Promise((res, rej) => { f.onload = res; setTimeout(() => rej(new Error('timeout')), 15000); });
+      const cw = f.contentWindow; await cw.document.fonts.ready;
+      runs.push(await cw.dashSweep());
+    } catch (e) { runs.push({ w, skipped: true }); }
+    f.remove();
+  }
+  const results = {};
+  CHECKS.forEach(c => {
+    const det = [], skipped = runs.filter(r => r.skipped).map(r => r.w + 'px');
+    runs.filter(r => !r.skipped).forEach(r => { const f = r.found[c.id]; det.push(f.length ? `<span class="bad">✕ ${r.w}px:</span> ${f.slice(0, 12).map(esc).join('; ')}${f.length > 12 ? `; and ${f.length - 12} more` : ''}` : `✓ ${r.w}px: all ${r.n} places`); });
+    if (skipped.length) det.push(`– ${skipped.join(', ')} skipped: phone widths need the page served from a web server (they run in a hidden frame), not opened from a file.`);
+    const bad = runs.some(r => !r.skipped && r.found[c.id].length);
+    results[c.id] = { status: bad ? 'fail' : 'pass', summary: bad ? 'see the widths marked ✕' : `all places · ${runs.filter(r => !r.skipped).map(r => r.w + 'px').join(', ')}`, details: det };
+  });
+  return { t: Date.now(), runs: runs.map(r => r.w), results };
+}
+
+/* ---- the panel ---- */
+function editorMode() {
+  if (Q.has('checkframe')) return;
+  if (Q.has('preview')) { markEditable(); applySavedEdits(false); return; }   // the phone preview frame: saved edits, no editor
+  const root = document.documentElement;
+  root.classList.add('editing');
+  markEditable();
+  const MKEY = 'cbpp-dash-editbar-min';
+  const bar = mk('div', { class: 'edit-bar', role: 'region', 'aria-label': 'Editor tools' });
+  const head = mk('div', { class: 'eb-head' }, '<span>Editor</span>');
+  const minBtn = mk('button', { type: 'button', class: 'eb-min', title: 'Minimize', 'aria-label': 'Minimize editor tools' }, '–');
+  const openBtn = mk('button', { type: 'button', class: 'eb-open', title: 'Show editor tools', 'aria-label': 'Show editor tools' }, '✎');
+  const body = mk('div', { class: 'eb-body', role: 'toolbar', 'aria-label': 'Editor tools' });
+  const setMin = v => { bar.classList.toggle('min', v); store(MKEY, v ? '1' : '0'); };
+  minBtn.addEventListener('click', () => { setMin(true); openBtn.focus(); });
+  openBtn.addEventListener('click', () => { setMin(false); minBtn.focus(); });
+  head.appendChild(minBtn);
+  const stored = read(MKEY);
+  if (stored === '1' || (stored === null && !Q.has('edit'))) bar.classList.add('min');
+  addEventListener('keydown', e => { if (e.shiftKey && (e.key === 'E' || e.key === 'e') && !e.metaKey && !e.ctrlKey && !e.altKey && e.target === document.body) setMin(!bar.classList.contains('min')); });
+  document.addEventListener('click', e => { if (bar.classList.contains('min') || bar.contains(e.target) || e.target.closest('#check-panel, textarea')) return; setMin(true); });
+  bar.append(openBtn, head, body);
+  document.body.appendChild(bar);
+
+  const controls = () => {
+    head.insertBefore(editorLockButton(), minBtn);
+    const row = (name, left, right, on, persist, title) => {
+      const sw = mk('button', { type: 'button', role: 'switch', class: 'eb-sw', 'aria-checked': 'false', 'aria-label': name, title: title || '' },
+        `<span class="opt">${left}</span><span class="track"><span class="knob"></span></span><span class="opt">${right}</span>`);
+      const r = mk('div', { class: 'eb-row' }, `<span class="eb-name">${name}</span>`); r.appendChild(sw); body.appendChild(r);
+      const set = (v, save = true) => { sw.setAttribute('aria-checked', String(v)); on(v); if (save && persist) persist(v); };
+      sw.addEventListener('click', () => set(sw.getAttribute('aria-checked') !== 'true'));
+      return { sw, set, row: r };
+    };
+    // Phone preview (wide windows only)
+    const preview = row('Phone preview', 'Off', 'On', v => {
+      document.getElementById('phone-preview')?.remove(); if (!v) return;
+      const u = new URL(location.href); u.search = '?preview=phone';
+      const ov = mk('div', { id: 'phone-preview', role: 'dialog', 'aria-label': 'Phone preview' },
+        `<div class="pp-frame"><iframe title="Phone preview" src="${esc(u.toString())}"></iframe></div><div class="pp-cap">Phone preview · 390 × 844 · scroll inside the frame</div>`);
+      document.body.appendChild(ov);
+      const fit = () => { const fr = ov.querySelector('.pp-frame'); const sc = Math.min(1, (innerHeight - 70) / (844 + 24)); fr.style.transform = `scale(${sc.toFixed(3)})`; fr.style.marginBottom = `${-(1 - sc) * (844 + 24)}px`; };
+      fit(); ov._fit = fit; ov.addEventListener('click', e => { if (e.target === ov) preview.set(false); });
+    }, null, 'See the dashboard as it looks on a phone (390 × 844), with the same state picked');
+    const showPreviewRow = () => { const wide = innerWidth >= 900; preview.row.style.display = wide ? '' : 'none'; if (!wide && preview.sw.getAttribute('aria-checked') === 'true') preview.set(false); document.getElementById('phone-preview')?._fit?.(); };
+    showPreviewRow(); addEventListener('resize', showPreviewRow);
+    // Edit text
+    const editInfo = mk('span', { class: 'eb-status' });
+    row('Edit text', 'Off', 'On', v => {
+      root.classList.toggle('editing-text', v);
+      document.querySelectorAll('[data-edit]').forEach(el => { if (v) el.setAttribute('contenteditable', 'true'); else el.removeAttribute('contenteditable'); });
+    }, null, 'Edit headings, subtitles, notes and sources in place; then Copy edits and paste them to Claude');
+    body.appendChild(editInfo);
+    const showEdits = () => { const n = Object.keys(loadEdits()).length; editInfo.innerHTML = n ? `${n} edited block${n === 1 ? '' : 's'} · <a href="#" class="ed-copy">Copy edits</a> · <a href="#" class="ed-discard">Discard</a>` : ''; editInfo.style.display = n ? 'block' : 'none'; };
+    editInfo.addEventListener('click', async e => {
+      const a = e.target.closest('a'); if (!a) return; e.preventDefault();
+      if (a.classList.contains('ed-discard')) {
+        if (!confirm('Discard all text edits in this browser?')) return;
+        store(EDKEY, '{}'); document.querySelectorAll('[data-edit]').forEach(el => { if (el._orig != null) { el.innerHTML = el._orig; el.classList.remove('edited'); } }); showEdits(); return;
+      }
+      const txt = editsText();
+      try { await navigator.clipboard.writeText(txt); a.textContent = 'Copied ✓'; setTimeout(showEdits, 1600); }
+      catch (err) { const ta = mk('textarea', { style: 'position:fixed;left:8px;right:8px;top:8px;height:40vh;z-index:70;font:12px monospace' }); ta.value = txt; document.body.appendChild(ta); ta.select(); ta.addEventListener('blur', () => ta.remove()); }
+    });
+    document.addEventListener('input', e => {
+      const el = e.target.closest && e.target.closest('[data-edit]'); if (!el || !root.classList.contains('editing-text')) return;
+      const ed = loadEdits(); if (el.innerHTML === el._orig) delete ed[el.dataset.edit]; else ed[el.dataset.edit] = el.innerHTML;
+      el.classList.toggle('edited', !!ed[el.dataset.edit]); store(EDKEY, JSON.stringify(ed)); showEdits();
+    });
+    document.addEventListener('paste', e => {
+      if (!(e.target.closest && e.target.closest('[contenteditable="true"]'))) return;
+      e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain'));
+    });
+    applySavedEdits(true); showEdits();
+    // Editorial text
+    const PKEY = 'cbpp-dash-prov';
+    row('Editorial text', 'Off', 'Marked', v => root.classList.toggle('show-prov', v), v => store(PKEY, v ? '1' : '0'),
+      'Tint the headings, tile labels and chart titles written for the dashboard (not from the fact sheets)').set(read(PKEY) === '1', false);
+    // Data tables
+    const TKEY = 'cbpp-dash-datatables';
+    row('Data tables', 'Off', 'On', v => root.classList.toggle('show-data', v), v => store(TKEY, v ? '1' : '0'),
+      'Show a table of each chart’s numbers (state and U.S.) under the chart, to check against the spreadsheet').set(read(TKEY) !== '0', false);
+    // Run checks
+    const check = mk('button', { type: 'button', class: 'eb-run', title: 'Switch through every place at this width and two phone widths, with every U.S. comparison on' },
+      '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.6 6z" fill="currentColor"/></svg><span>Run checks</span>');
+    body.appendChild(check);
+    // Copy page code
+    const copySrc = mk('button', { type: 'button', class: 'eb-run eb-copysrc', title: 'Copy this page’s complete HTML file, ready to paste into GitHub or another editor' },
+      '<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8.5 2.2V2a.8.8 0 0 0-.8-.8H2a.8.8 0 0 0-.8.8v5.7a.8.8 0 0 0 .8.8h.2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>Copy page code</span>');
+    body.appendChild(copySrc);
+    copySrc.addEventListener('click', async () => {
+      const lab = copySrc.querySelector('span'), done = msg => { lab.textContent = msg; copySrc.disabled = false; setTimeout(() => { lab.textContent = 'Copy page code'; }, 2600); };
+      copySrc.disabled = true; lab.textContent = 'Copying…';
+      let src = null;
+      if (/^https?:$/.test(location.protocol)) { try { const r = await fetch(location.href.split('#')[0].split('?')[0], { cache: 'no-store' }); if (r.ok) src = await r.text(); } catch (e) {} }
+      src = src || PAGE_SNAP;
+      const size = Math.round(new Blob([src]).size / 1024) + ' KB';
+      try { await navigator.clipboard.writeText(src); done(`Copied ✓ (${size})`); }
+      catch (e) { const ta = mk('textarea', { style: 'position:fixed;left:8px;right:8px;top:8px;height:40vh;z-index:70;font:12px monospace' }); ta.value = src; document.body.appendChild(ta); ta.select(); ta.addEventListener('blur', () => ta.remove()); done('Press Ctrl+C to copy'); }
+    });
+    // Details
+    const LKEY = 'cbpp-dash-lastcheck';
+    const more = mk('button', { type: 'button', class: 'eb-more', 'aria-expanded': 'false', 'aria-controls': 'eb-details' }, '<span class="chev" aria-hidden="true">›</span>Details');
+    const details = mk('div', { class: 'eb-details', id: 'eb-details' },
+      '<p class="d-check"></p><p><b>What Run checks does:</b> switches through all ' + S.length + ' places with every U.S. comparison turned on, in this window and in hidden phone-size frames (' + PHONES.join(' and ') + 'px), and looks for missing values, sideways scrolling, labels outside their charts and labels that collide (about half a minute).</p>' +
+      '<p><b>Fonts:</b> chart titles, notes and credits in Montserrat; labels and values in Barlow Semi Condensed.</p>');
+    body.append(more, details);
+    const setOpen = (v, save = true) => { more.setAttribute('aria-expanded', String(v)); details.classList.toggle('open', v); if (save) store('cbpp-dash-details', v ? '1' : '0'); };
+    more.addEventListener('click', () => setOpen(more.getAttribute('aria-expanded') !== 'true'));
+    setOpen(read('cbpp-dash-details') === '1', false);
+    const showCheck = () => { let last = null; try { last = JSON.parse(read(LKEY) || 'null'); } catch (e) {}
+      details.querySelector('.d-check').innerHTML = !last ? '<b>Last check:</b> not run yet in this browser.' :
+        `<b>Last check:</b> ${new Date(last.t).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })} — ${last.passed} of ${last.total} passed (${last.runs.join(', ')}px).`; };
+    showCheck();
+    // results panel
+    const reportText = run => [`CBPP dashboard check report`, `Page: ${document.title} — ${location.href.split('#')[0]}`, `Run: ${new Date(run.t).toLocaleString()} · widths ${run.runs.join(', ')}px`, '',
+      ...CHECKS.map(c => { const r = run.results[c.id]; const d = document.createElement('div'); return `${r.status === 'pass' ? '✓' : '✕'} ${c.name} — ${r.summary}\n` + r.details.map(x => { d.innerHTML = x; return '   ' + d.textContent; }).join('\n'); })].join('\n');
+    check.addEventListener('click', async () => {
+      if (check.disabled) return;
+      check.disabled = true; check.querySelector('span').textContent = 'Checking…';
+      document.getElementById('check-panel')?.remove();
+      const panel = mk('div', { id: 'check-panel', role: 'region', 'aria-label': 'Check results' },
+        `<div class="ck-head"><div class="ck-title"><span>Checks</span><button type="button" class="ck-close" aria-label="Close checks" title="Close">×</button></div><div class="ck-progress" aria-live="polite">Starting…</div></div>` +
+        `<ul>${CHECKS.map(c => `<li class="ck-row running" data-id="${c.id}"><button type="button" class="ck-toggle" aria-expanded="false" aria-controls="ck-more-${c.id}"><span class="ck-ico" aria-hidden="true"></span><span class="ck-name">${c.name}</span><span class="ck-sum">checking…</span><span class="ck-chev" aria-hidden="true">›</span></button><div class="ck-more" id="ck-more-${c.id}"><div class="ck-desc">${esc(c.desc)}</div><div class="ck-det"></div></div></li>`).join('')}</ul>` +
+        `<div class="ck-foot"><button type="button" class="ck-act ck-copy" disabled>Copy report</button></div>`);
+      document.body.appendChild(panel); setMin(true);
+      panel.querySelector('.ck-close').onclick = () => panel.remove();
+      panel.querySelectorAll('.ck-toggle').forEach(t => t.addEventListener('click', () => { const o = t.getAttribute('aria-expanded') !== 'true'; t.setAttribute('aria-expanded', String(o)); panel.querySelector('#' + t.getAttribute('aria-controls')).classList.toggle('open', o); }));
+      const t0 = Date.now();
+      const run = await runChecks(msg => { panel.querySelector('.ck-progress').textContent = msg; });
+      CHECKS.forEach(c => { const r = run.results[c.id], li = panel.querySelector(`.ck-row[data-id="${c.id}"]`);
+        li.className = 'ck-row ' + r.status; li.querySelector('.ck-ico').textContent = r.status === 'pass' ? '✓' : '✕';
+        li.querySelector('.ck-sum').textContent = r.summary; li.querySelector('.ck-det').innerHTML = r.details.map(x => `<div>${x}</div>`).join(''); });
+      const passed = CHECKS.filter(c => run.results[c.id].status === 'pass').length;
+      panel.querySelector('.ck-progress').textContent = `${passed} of ${CHECKS.length} checks passed in ${Math.round((Date.now() - t0) / 1000)}s` + (passed < CHECKS.length ? ' — open a ✕ to see where.' : '.');
+      const cp = panel.querySelector('.ck-copy'); cp.disabled = false;
+      cp.onclick = async () => { const txt = reportText(run); try { await navigator.clipboard.writeText(txt); cp.textContent = 'Copied ✓'; setTimeout(() => { cp.textContent = 'Copy report'; }, 1600); } catch (e) { const ta = mk('textarea', { style: 'position:fixed;left:8px;right:8px;top:8px;height:40vh;z-index:70;font:12px monospace' }); ta.value = txt; document.body.appendChild(ta); ta.select(); ta.addEventListener('blur', () => ta.remove()); } };
+      store(LKEY, JSON.stringify({ t: run.t, passed, total: CHECKS.length, runs: run.runs })); showCheck();
+      check.disabled = false; check.querySelector('span').textContent = 'Run checks';
+    });
+  };
+  if (editorUnlocked()) controls();
+  else {
+    const pw = editorLockForm(body, controls);
+    openBtn.addEventListener('click', () => setTimeout(() => pw.isConnected && pw.focus(), 0));
+    if (!bar.classList.contains('min')) setTimeout(() => pw.focus(), 0);
+  }
+}
+
+/* ---- render ---- */
+const C1 = [
+  { label: 'In families with children', get: s => s.famPct, n: s => s.fam },
+  { label: 'Have a disability', get: s => s.disPct, n: s => s.dis },
+  { label: 'Seniors', get: s => s.seniorsPct, n: s => s.seniors },
+];
+const C4 = [
+  { label: 'Working adults', get: s => s.burden.workers },
+  { label: 'Children', get: s => s.burden.children },
+  { label: 'Have a disability', get: s => s.burden.disability },
+  { label: 'Seniors', get: s => s.burden.seniors },
+  { label: 'Veterans', get: s => s.burden.veterans },
+];
+const BAR = '#78af78';   // Center green, the chart green (not the website teal #176362)
+function render(code) {
+  const s = BY[code] || US; cur = s;
+  $('state').value = s.code;
+  $('stitle').textContent = s.code === 'US' ? 'United States' : s.name;
+  $('ssub').textContent = `${count(s.people)} people in ${count(s.hh)} households use federal rental assistance.`;
+  $('cmpnote').innerHTML = s.code === 'US' ? 'Pick a state to compare it with the U.S.' : 'Tick <b>Compare with U.S.</b> on a chart to add U.S. lines';
+  $('c1-title').textContent = `Who Receives Federal Rental Assistance in ${noun(s)}`;
+  $('c2-title').textContent = `Households Receiving Federal Rental Assistance in ${noun(s)}, by Program`;
+  $('c3-title').textContent = `Rent and Renter Income in ${noun(s)}`;
+  $('c4-title').textContent = `Low-Income Renters in ${noun(s)} Who Pay More Than Half Their Income for Housing`;
+  tiles(s);
+  bars($('c1'), C1, s, BAR);
+  stacked($('c2'), s);
+  line($('c3'), s);
+  bars($('c4'), C4, s, BAR);
+  footer(s);
+  dataTables(s);
+  document.title = `${s.code === 'US' ? 'United States' : s.name} · Federal Rental Assistance by State`;
+}
+const sel = $('state');
+sel.innerHTML = S.map(s => `<option value="${s.code}">${esc(s.name)}</option>`).join('');
+sel.addEventListener('change', () => { history.replaceState(null, '', '#' + sel.value); render(sel.value); });
+addEventListener('hashchange', () => render(location.hash.slice(1).toUpperCase()));
+render((location.hash.slice(1) || 'US').toUpperCase());
+editorMode();
+/* back to top: shows once the reader is about a screen down */
+if (!Q.has('checkframe')) {
+  const up = mk('button', { type: 'button', class: 'to-top', 'aria-label': 'Back to top', title: 'Back to top' },
+    '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 8 6 12.5 10.5"/></svg>');
+  up.addEventListener('click', () => { scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); });
+  document.body.appendChild(up);
+  const showUp = () => up.classList.toggle('show', scrollY > innerHeight * 0.9);
+  addEventListener('scroll', showUp, { passive: true }); showUp();
+}
+// segment labels are measured, so measure again once the web fonts are in
+document.fonts && document.fonts.ready.then(() => stacked($('c2'), cur));
+// redraw the line chart at its new width (width changes only)
+let lastW = 0;
+new ResizeObserver(es => { const w = Math.round(es[0].contentRect.width); if (w === lastW) return; lastW = w; requestAnimationFrame(() => { line($('c3'), cur); stacked($('c2'), cur); }); }).observe($('c3'));
+</script>
+</body>
+</html>
