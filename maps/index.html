@@ -1,115 +1,42 @@
 <!DOCTYPE html>
-<!-- Upload as: interactive-graphics/maps/index.html -->
+<!-- Upload as: interactive-graphics/maps/index.html  (written by make_indexes.py; edit PAGES there, not this file) -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>Maps · Interactive Graphics</title>
+  <link rel="icon" type="image/svg+xml" href="/interactive-graphics/favicon.svg">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.53.0/dist/tabler-icons.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;700&family=Red+Hat+Display:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
+    /* CBPP house colors and type (Figtree headings, Red Hat Display text) */
+    :root { --ink: #1c1c1c; --ink-2: #4a4a4a; --ink-3: #6b6b6b; --rule: #d9d9d9;
+      --dark-blue: #032a4b; --blue: #0c61a4; --blue-tint: #e3edf6; --green: #176362; --green-tint: #e0eeed; }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Fira Code', monospace;
-      background: #ffffff;
-      color: #1a1a1a;
-      min-height: 100vh;
-      padding: 3rem 1.5rem;
-    }
-    .portal { max-width: 680px; margin: 0 auto; }
-    .back {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 12px;
-      color: #6b6b6b;
-      text-decoration: none;
-      margin-bottom: 1.25rem;
-    }
-    .back:hover { color: #0C61A4; }
-    .back i { font-size: 14px; }
-    .title {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 0.4rem;
-    }
-    .subtitle {
-      font-size: 14px;
-      color: #6b6b6b;
-    }
-    .divider {
-      border: none;
-      border-top: 0.5px solid #e0e0e0;
-      margin: 1.5rem 0;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 12px;
-    }
-    .card {
-      background: #ffffff;
-      border: 0.5px solid #e0e0e0;
-      border-radius: 12px;
-      padding: 1.25rem;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      gap: 16px;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .card:hover {
-      border-color: #aaaaaa;
-      background: #f7f7f7;
-    }
-    .card:focus-visible, .back:focus-visible { outline: 2px solid #0C61A4; outline-offset: 2px; }
-    .card-icon {
-      flex-shrink: 0;
-      width: 52px;
-      height: 52px;
-      border-radius: 8px;
-      background: #D6E4F0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .card-icon i {
-      font-size: 28px;
-      color: #0C61A4;
-    }
-    .card-body {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      flex: 1;
-      min-width: 0;
-    }
-    .card-label {
-      font-size: 12px;
-      color: #6b6b6b;
-    }
-    .card-title {
-      font-size: 14px;
-      font-weight: 500;
-      line-height: 1.4;
-      margin-bottom: 4px;
-    }
-    .card-arrow {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 12px;
-      color: #0C61A4;
-      transition: color 0.15s;
-    }
-    .card:hover .card-arrow, .card:focus-visible .card-arrow { color: #083F6E; }
-    .card-arrow i { font-size: 14px; }
-    .card-arrow + .card-label { margin-top: 2px; }
+    body { font-family: "Red Hat Display", "Helvetica", "Arial", sans-serif; font-weight: 500; background: #fff; color: var(--ink); min-height: 100vh; padding: 3rem 1.5rem; }
+    .portal { max-width: 720px; margin: 0 auto; }
+    .back { display: inline-flex; align-items: center; gap: 5px; font-family: "Figtree", sans-serif; font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); text-decoration: none; margin-bottom: 1rem; }
+    .back:hover { color: var(--blue); }
+    .back i { font-size: 15px; }
+    .title { font-family: "Figtree", sans-serif; font-weight: 700; font-size: 34px; line-height: 1.2; color: var(--dark-blue); }
+    .divider { border: 0; border-top: 1.5px solid #7d7d7d; margin: 1.1rem 0 1.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+    .card { display: flex; align-items: center; gap: 16px; padding: 18px; border: 1px solid var(--rule); border-radius: 8px; background: #fff; color: inherit; text-decoration: none; transition: border-color .15s, box-shadow .15s, transform .15s; }
+    .card:hover { border-color: var(--blue); box-shadow: 0 4px 14px rgba(3,42,75,.10); transform: translateY(-1px); }
+    .card:focus-visible, .back:focus-visible { outline: 3px solid #7cc0bd; outline-offset: 2px; }
+    .card-icon { flex: 0 0 52px; height: 52px; border-radius: 8px; background: var(--blue-tint); color: var(--blue); display: flex; align-items: center; justify-content: center; }
+    .card-icon i { font-size: 28px; }
+    .card.dashboard .card-icon { background: var(--green-tint); color: var(--green); }
+    .card.dashboard:hover { border-color: var(--green); }
+    .card-body { min-width: 0; }
+    .card-title { font-family: "Figtree", sans-serif; font-weight: 700; font-size: 17px; line-height: 1.3; }
+    .card:hover .card-title { color: var(--blue); }
+    .card.dashboard:hover .card-title { color: var(--green); }
+    .card-count { margin-top: 3px; font-size: 13px; color: var(--ink-3); }
+    @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
   </style>
 </head>
 <body>
@@ -122,7 +49,6 @@
         <div class="card-icon"><i class="ti ti-map" aria-hidden="true"></i></div>
         <div class="card-body">
           <div class="card-title">Overall Homelessness by State</div>
-          <div class="card-arrow"><i class="ti ti-arrow-right" aria-hidden="true"></i> View graphic</div>
         </div>
       </a>
     </div>
