@@ -97,6 +97,14 @@ figure > .cmp-row { justify-content: flex-start; margin: 14px 0 0; }
 .fund-below .tile.fund { max-width: var(--half); }
 .fund-below .tile.fund:has(details[open]) { max-width: 560px; }
 html.panels .fund-below { display: none; }
+/* the funding box sits close under the figure (and its data box), so the two read as a pair */
+.row > .fund-below { margin-top: -22px; }
+html.show-data .row > .fund-below { margin-top: -28px; }
+/* hovering a number box lifts it and fades the other boxes, as the charts do */
+.tiles .tile { transition: opacity .15s, background-color .15s; }
+.tiles:has(.tile:hover) .tile:not(:hover) { opacity: .5; }
+.tiles > .tile:hover { background: #e2e6ea; }
+html.dark .tiles > .tile:hover { background: #2f353d; }
 .tile { background: var(--panel); border-radius: 6px; padding: 14px 16px 13px; }
 .tile .arr { font-size: .62em; margin-right: 5px; vertical-align: .14em; }
 .tile .us .arr { font-size: .8em; margin-right: 3px; vertical-align: .05em; }
@@ -185,7 +193,7 @@ html.panels .bars .icn { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 
 .key span { display: inline-flex; align-items: center; gap: 7px; }
 .key .ust { width: 0; height: 18px; border-left: 2px dashed #a8a8a8; }
 .key .sw { width: 24px; height: 4px; border-radius: 2px; }
-.key .swd { width: 24px; height: 0; border-top: 2.5px dashed currentColor; }
+.key .swd { width: 24px; height: 0; border-top: 2px solid currentColor; }   /* Fig. 3 U.S. lines: thin solid tint (dots mean missing data) */
 html.nocmp .cmp-row { display: none !important; }
 .cmp-row { margin: 0 0 14px; font-size: 15px; color: var(--ink-2); display: flex; justify-content: center; }
 .cmp-row label { display: inline-flex; gap: 7px; align-items: center; cursor: pointer; }
@@ -244,7 +252,7 @@ html.nocmp .cmp-row { display: none !important; }
 .demo svg { display: block; width: 100%; overflow: visible; }
 .demo text { font-family: var(--chart-cond); font-size: 16px; fill: var(--ink); }
 .demo text.gt { font-weight: 700; font-size: 18px; }
-.demo .dn { font-weight: 700; fill: var(--ink); }
+.demo .dn { font-weight: 600; fill: var(--ink-2); }   /* lighter than the group names (Sex, Age…) */
 .demo .dv { fill: var(--ink-2); font-weight: 400; }
 /* Fig. 3 tiles: the series name after the change, lighter */
 .tile .vname { font-weight: 700; color: var(--ink-2); font-size: .62em; margin-left: 7px; vertical-align: .14em; }
@@ -275,7 +283,6 @@ h2 .hl { cursor: help; }
 .demo .tk, .demo .ld { stroke: var(--ink-3); stroke-width: 1.2; fill: none; }
 .demo rect.sg { transition: opacity .15s; }
 .demo g.grp.hov rect.sg:not(.on) { opacity: .35; }
-.demo rect.hlr { fill: none; stroke: var(--ink); stroke-width: 2; pointer-events: none; }
 .demo g.grp.hov text.dl:not(.on) { opacity: .5; }
 .demo text.dl { transition: opacity .15s; }
 .tip b { font-weight: 700; }
@@ -293,6 +300,9 @@ h2 .hl { cursor: help; }
 .edit-bar .eb-body { padding: 0 12px 12px; }
 .edit-bar .eb-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 0; border-top: 1px solid rgba(255,255,255,.1); }
 .edit-bar .eb-name { color: rgba(255,255,255,.8); font-weight: 600; }
+.edit-bar .eb-hint { display: none; font-weight: 400; font-size: .85em; color: rgba(255,255,255,.6); }
+html.view-us .edit-bar .eb-hint { display: block; }
+.edit-bar .eb-sw:disabled { opacity: .35; cursor: not-allowed; }
 .edit-bar .eb-sw { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 11px; }
 .edit-bar .eb-sw .opt { color: rgba(255,255,255,.5); transition: color 120ms; }
 .edit-bar .eb-sw[aria-checked="false"] .opt:first-child, .edit-bar .eb-sw[aria-checked="true"] .opt:last-child { color: #fff; }
@@ -349,6 +359,7 @@ html.show-prov [data-ed] { background: rgba(76,141,214,.16); box-shadow: inset 3
 .fig-data { display: none; margin: 14px 0 0; max-width: var(--half); background: var(--panel); border-radius: 6px; font-family: var(--chart-font); font-size: 12.5px; color: var(--ink-2); }
 html.show-data .fig-data[open] { width: fit-content; min-width: min(100%, var(--half)); max-width: 100%; box-sizing: border-box; }
 html.show-data .fig-data { display: block; }
+.fig-data tr.na td { color: var(--ink-3); opacity: .6; }
 .fig-data summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 13px 16px; font-family: var(--head-font); font-weight: 700; font-size: 16px; color: var(--ink); border-radius: 6px; }
 .fig-data summary::-webkit-details-marker { display: none; }
 .fig-data summary::before { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s; margin-right: 2px; }
@@ -364,6 +375,8 @@ html.show-data .fig-data { display: block; }
 .fig-data td + td { overflow-wrap: normal; hyphens: manual; }
 .fig-data th { overflow-wrap: normal; }
 .fig-data tr.grp th { text-align: center; border-bottom: 1px solid var(--rule-2); padding-bottom: 2px; }
+/* place names (state / U.S.) over or atop data columns: lighter, like the Rent/Income names in the Fig. 3 tiles */
+.fig-data tr.grp th, .fig-data th .plc { color: var(--ink-2); }
 .fig-data tr.grp th:first-child { border-bottom: 0; }
 .fig-data tr.grp th + th { padding-left: 14px; }
 @media (max-width: 560px) { .fig-data { font-size: 12px; } .fig-data th, .fig-data td { padding-left: 8px; padding-right: 3px; } .fig-data th:first-child, .fig-data td:first-child { padding-left: 0; } }
@@ -507,8 +520,8 @@ html.panels .section figure { transform-origin: 0 0; }
 <div class="hero">
   <div class="tags"><span class="t1">Housing</span><span class="t2">Data Dashboard</span></div>
   <h1>Federal Rental Assistance by State</h1>
-  <p class="dek" data-ed>Federal rental assistance helps seniors, people with disabilities, veterans, and working families keep a roof over their heads, often by helping them afford rental units they find in the private market. Choose a state to see who receives assistance, the programs that provide it, and why many people still struggle to afford housing.</p>
-  <p class="note">Note: Mock-up built using state data from CBPP’s 2026 <a href="https://www.cbpp.org/research/housing/federal-rental-assistance-fact-sheets">Federal Rental Assistance Fact Sheets</a> (revised September 22, 2026). Numbers follow the fact sheets and are independently verified; section headings, tile labels and some chart titles are editorial and must be reviewed by the author. Created as a data dashboard companion to the <a href="federal-rental-assistance-fact-sheets.html">U.S. chart book</a> to provide state-level data for each of the graphics in the chart book. Created by Erik Gartland using the AI tool Claude Code; for internal use only.</p>
+  <p class="dek" data-ed>Federal rental assistance helps older adults, people with disabilities, veterans, and working families keep a roof over their heads by helping them afford stable housing. Choose a state to see who receives assistance, the programs that provide it, and why many people still struggle to afford housing.</p>
+  <p class="note">Note: Mock-up built using state data from CBPP’s 2026 <a href="https://www.cbpp.org/research/housing/federal-rental-assistance-fact-sheets">Federal Rental Assistance Fact Sheets</a> (revised September 22, 2026). Numbers follow the fact sheets and are independently verified; section headings, tile labels and some chart titles are editorial and must be reviewed by the author. Created by Erik Gartland using the AI tool Claude Code; for internal use only.</p>
 </div>
 
 <div class="picker">
@@ -541,12 +554,12 @@ html.panels .section figure { transform-origin: 0 0; }
   </section>
 
   <section class="section" aria-labelledby="h-where">
-    <h2 id="h-where" data-tpl="{Place} received {funding} in federal rental assistance funding in 2024. How many {who} receive assistance in each program?"></h2>
+    <h2 id="h-where" data-tpl="{Place} received {funding} in federal rental assistance funding in 2024. How many {who} receive assistance from each program?"></h2>
     <div class="row">
       <div class="tiles" id="t-where"></div>
       <figure class="card" style="margin:0" id="fig-2">
         <div class="fig-label"><span>Figure 2</span></div>
-        <h3 id="c2-title" data-tpl="{hh} Households Receive Federal Rental Assistance {in}. Which Programs Provide the Assistance?"></h3>
+        <h3 id="c2-title" data-tpl="{hh} Households Receive Federal Rental Assistance {in}. How Many {Who} Receive Assistance From Each Program?"></h3>
         <p class="sub">Total assisted households, by program</p>
         <div class="viz" id="c2"></div>
         <figcaption class="foot">
@@ -560,7 +573,7 @@ html.panels .section figure { transform-origin: 0 0; }
   </section>
 
   <section class="section" aria-labelledby="h-rent">
-    <h2 id="h-rent" data-tpl="{Place&#39;s} median rent reached {rent} in 2024. Why can’t {who} afford rising housing costs?"></h2>
+    <h2 id="h-rent" data-tpl="{Place&#39;s} median rent reached {rent} in 2024. Why can’t many {who} afford rising housing costs?"></h2>
     <div class="row">
       <div class="tiles" id="t-rent"></div>
       <figure class="card" style="margin:0" id="fig-3">
@@ -569,7 +582,7 @@ html.panels .section figure { transform-origin: 0 0; }
         <p class="sub">Percent change since 2001, adjusted for inflation</p>
         <div class="viz line" id="c3"></div>
         <figcaption class="foot">
-          <p>Note: Dashed line indicates missing 2020 1-year data due to pandemic-related data collected issues.</p>
+          <p>Note: Dotted lines indicate missing 2020 1-year data due to pandemic-related data collection issues.</p>
           <p>Source: CBPP tabulations of the Census Bureau's American Community Survey.</p>
           <div class="credit">Center on Budget and Policy Priorities | cbpp.org</div>
         </figcaption>
@@ -578,7 +591,7 @@ html.panels .section figure { transform-origin: 0 0; }
   </section>
 
   <section class="section" aria-labelledby="h-need">
-    <h2 id="h-need" data-tpl="{lip} {who} living in {lih} low-income households pay more than half their income for rent. Most don’t receive rental assistance due to funding limitations. Who are they?"></h2>
+    <h2 id="h-need" data-tpl="{lip} {who} living in {lih} low-income households pay more than half their income for rent. Most don’t receive rental assistance due to funding limitations."></h2>
     <div class="row">
       <div class="tiles" id="t-need"></div>
       <figure class="card" style="margin:0" id="fig-4">
@@ -723,23 +736,23 @@ function tiles(s) {
   // Figs. 1 and 2: no U.S. line in the tiles (Fig. 1's chart is national; Fig. 2's legend shows U.S. shares)
   let u = () => '';
   $('t-who').innerHTML = tileGroup('who', () =>
-    tile(inTen(s.scd), 'assisted people are seniors, children, or people with disabilities', '', u(inTen(US.scd)), SRC.scd, `${cap1(noun(s))}: ${pct(s.scd)}, shown to the nearest tenth`, 'Rental assistance helps older adults, children, and people with disabilities') +
+    tile(inTen(s.scd), 'assisted people are older adults, children, or people with disabilities', '', u(inTen(US.scd)), SRC.scd, `${cap1(noun(s))}: ${pct(s.scd)}, shown to the nearest tenth`, 'Rental assistance helps older adults, children, and people with disabilities') +
     tile(pct(s.work), 'of non-disabled, working-age {adj} households receiving HUD rental assistance include at least one worker', '', u(pct(US.work)), SRC.work, '', 'Rental assistance supports working families'));
   const urban = s.people != null && s.rural != null ? s.people - s.rural : null;
   const fundOpen = !!$('fund2').querySelector('.fund details[open]');
   $('fund2').innerHTML = fundTile(s, fundOpen);
   $('t-where').innerHTML = tileGroup('where', () =>
     tgroup('Rental assistance supports all types of American communities',
-      tile(count(urban), 'people in cities and suburbs', '', '', SRC.urban, 'All assisted people minus those in rural areas and small towns') +
-      tile(count(s.rural), 'people in rural areas and small towns', '', '', SRC.rural)) +
-    (s.programs ? tile(pct(bigShare(s)), 'of households receive assistance through one of the three largest programs: Housing Choice Vouchers, Section 8 Project-Based Rental Assistance, or Public Housing', '', '', SRC.progs, '', 'Most assisted {who} get help through the three largest programs') : ''));
+      tile(count(urban), 'assisted people in cities and suburbs', '', '', SRC.urban, 'All assisted people minus those in rural areas and small towns') +
+      tile(count(s.rural), 'assisted people in rural areas and small towns', '', '', SRC.rural)) +
+    (s.programs ? tile(pct(bigShare(s)), 'of households receive assistance through one of the three largest federal programs: Housing Choice Vouchers, Section 8 Project-Based Rental Assistance, or Public Housing', '', '', SRC.progs, '', 'Most assisted {who} get help through the three largest programs') : ''));
   u = uf('c3');
   // rounded, as the tiles show them (the same rule as the Fig. 3 title)
   const kept = s.trend && Math.round(last(s.trend.income)) >= Math.round(last(s.trend.rent));
   $('t-rent').innerHTML = tileGroup('rent', () => !s.trend ? '' :
     tgroup(kept ? 'Incomes have kept pace with rents but housing costs remain high' : 'Housing costs are rising faster than renters’ incomes {in}',
-      tile(chg(last(s.trend.rent), '#eb9123') + '<span class="vname">Rent</span>', 'change in median rent, including utilities, since 2001, adjusted for inflation', '', u(chg(last(US.trend.rent), '#eb9123')), SRC.trend) +
-      tile(chg(last(s.trend.income), '#5590bf') + '<span class="vname">Income</span>', 'change in median renter household income since 2001, adjusted for inflation', '', u(chg(last(US.trend.income), '#5590bf')), SRC.trend)));
+      tile(chg(last(s.trend.rent), '#eb9123'), 'median rent', '', u(chg(last(US.trend.rent), '#eb9123')), SRC.trend) +
+      tile(chg(last(s.trend.income), '#5590bf'), 'median renter household income', '', u(chg(last(US.trend.income), '#5590bf')), SRC.trend)));
   u = uf('c4');
   $('t-need').innerHTML = tileGroup('need', () =>
     tgroup('Federal rental assistance hasn’t kept pace with need',
@@ -808,8 +821,9 @@ function demo(el) {
     const top = y + 8, bot = top + BH;
     let x = X0;
     const segs = g.parts.map(([lab, v], i) => { const o = { lab, v, i, x, w: v * sc, cx: x + v * sc / 2 }; x += v * sc; return o; });
-    segs.forEach(o => { svg += `<rect class="sg" data-i="${o.i}" x="${o.x.toFixed(1)}" y="${top}" width="${o.w.toFixed(1)}" height="${BH}" fill="${DEMO_C[o.i]}"/>`; });
-    svg += `<rect class="hlr" x="0" y="${top + 1}" width="0" height="${BH - 2}" visibility="hidden"/>`;
+    // a 2px gap between segments in the page color, as in Fig. 2 (white in light mode, dark in dark mode)
+    segs.forEach((o, j) => { const gw = j < segs.length - 1 ? 2 : 0;
+      svg += `<rect class="sg" data-i="${o.i}" x="${o.x.toFixed(1)}" y="${top}" width="${Math.max(1, o.w - gw).toFixed(1)}" height="${BH}" fill="${DEMO_C[o.i]}"/>`; });
     svg += `<line class="ax" x1="${X0}" x2="${X0}" y1="${top - 4}" y2="${bot + 12}"/>`;
     // labels under the bigger segments, pushed apart where they would touch and kept inside the chart
     // in social panels, labels go on one line ("Female: 63%") when they all fit, to keep the chart short
@@ -846,14 +860,12 @@ function demo(el) {
   if (!el._tips) {
     el._tips = true;
     const at = e => { const t = e.target.closest('[data-i]'), g = t && t.closest('g.grp'); return g ? DEMO.find(d => d.k === g.dataset.k).parts[+t.dataset.i] : null; };
-    // highlight: fade the group's other segments and labels, outline the one pointed at
+    // highlight: fade the group's other segments and labels (as Fig. 2 does; no outline)
     const mark = t => {
-      el.querySelectorAll('g.grp.hov').forEach(g => { g.classList.remove('hov'); g.querySelector('rect.hlr').setAttribute('visibility', 'hidden'); });
+      el.querySelectorAll('g.grp.hov').forEach(g => g.classList.remove('hov'));
       const g = t && t.closest('g.grp'); if (!g) return;
       g.classList.add('hov');
       g.querySelectorAll('[data-i]').forEach(x => x.classList.toggle('on', x.dataset.i === t.dataset.i));
-      const r = g.querySelector(`rect.sg[data-i="${t.dataset.i}"]`), h = g.querySelector('rect.hlr');
-      h.setAttribute('x', (+r.getAttribute('x') + 1).toFixed(1)); h.setAttribute('width', Math.max(0, +r.getAttribute('width') - 2).toFixed(1)); h.setAttribute('visibility', 'visible');
     };
     el.addEventListener('pointermove', e => { const t = e.target.closest('[data-i]'); mark(t); const p = at(e); if (p) showTip(`<b>${esc(p[0])}</b><br>${p[1]}% of people receiving federal rental assistance (U.S.)`, e); else hideTip(); });
     el.addEventListener('pointerleave', () => { mark(null); hideTip(); });
@@ -941,6 +953,7 @@ function bars(el, items, s, color, max = 100, opts = {}) {
   }
   const st = s.code !== 'US', on = st && el._showUS && !NOCMP();
   el._cmp.style.display = st ? '' : 'none';
+  el._cmp.querySelector('input').checked = !!el._showUS;   // stays in step when the editor switch turns comparisons on
   el._key.style.display = on ? '' : 'none';
   el._rows.forEach(r => {
     const val = r.it.get(s), usv = r.it.get(US);
@@ -1032,6 +1045,7 @@ function stacked(el, s) {
   }
   const tot = progTot(s), on = s.code !== 'US' && el._showUS && !NOCMP(), usTot = progTot(US);
   el._cmp.style.display = s.code !== 'US' ? '' : 'none';
+  el._cmp.querySelector('input').checked = !!el._showUS;   // stays in step when the editor switch turns comparisons on
   el._segs.forEach(o => {
     const v = valOf(s, o.p), sh = tot ? v / tot : 0, tx = progText(s, o.p, tot);
     o.seg.style.flexBasis = (sh * 100) + '%';
@@ -1071,10 +1085,11 @@ function line(el, s) {
   const seg = (vs, color, w, dash) => {
     let out = '';
     const solid = (a, b) => `<path d="${vs.slice(a, b + 1).map((v, j) => `${j ? 'L' : 'M'}${X(a + j).toFixed(1)},${Y(v).toFixed(1)}`).join('')}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
-    const i19 = YEARS.indexOf(2019), i20 = YEARS.indexOf(2020);
+    // 2020 has no 1-year data: dot the whole 2019-2021 span (no 2020 vertex), solid elsewhere
+    const i19 = YEARS.indexOf(2019), i21 = YEARS.indexOf(2021);
     out += solid(0, i19);
-    out += `<path d="M${X(i19).toFixed(1)},${Y(vs[i19]).toFixed(1)}L${X(i20).toFixed(1)},${Y(vs[i20]).toFixed(1)}" fill="none" stroke="${color}" stroke-width="${w * 0.8}" stroke-linecap="round" stroke-dasharray="0.01 ${(2.4 * w * 0.8).toFixed(1)}"/>`;
-    out += solid(i20, n - 1);
+    out += `<path d="M${X(i19).toFixed(1)},${Y(vs[i19]).toFixed(1)}L${X(i21).toFixed(1)},${Y(vs[i21]).toFixed(1)}" fill="none" stroke="${color}" stroke-width="${w * 0.8}" stroke-linecap="round" stroke-dasharray="0.01 ${(2.4 * w * 0.8).toFixed(1)}"/>`;
+    out += solid(i21, n - 1);
     return out;
   };
   let svg = '';
@@ -1085,7 +1100,8 @@ function line(el, s) {
   YEARS.forEach((y, i) => { const lab = [2001, 2005, 2010, 2015, 2020, YEARS[n - 1]].includes(y);
     svg += `<line x1="${X(i)}" x2="${X(i)}" y1="${B}" y2="${B + (lab ? 7 : 4)}" class="xt"/>`;
     if (lab) svg += `<text x="${X(i)}" y="${B + 25}" text-anchor="middle" class="tick">’${String(y).slice(2)}</text>`; });
-  if (st && showUS && !NOCMP()) SERIES.forEach(se => { svg += `<path d="${US.trend[se.k].map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('')}" fill="none" stroke="${se.us}" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round"/>`; });
+  // U.S. comparison: thinner solid lines in the light tints, with the same dotted 2020 gap
+  if (st && showUS && !NOCMP()) SERIES.forEach(se => { svg += seg(US.trend[se.k], se.us, 2); });
   SERIES.forEach(se => { svg += seg(s.trend[se.k], se.c, 3); });
   // end labels, nudged apart
   const ends = SERIES.map(se => ({ se, v: s.trend[se.k][n - 1], y: Y(s.trend[se.k][n - 1]) + 5 })).sort((a, b) => a.y - b.y);
@@ -1110,9 +1126,12 @@ function line(el, s) {
   const svgEl = el.querySelector('svg'), hit = svgEl.querySelector('.hit'), guide = svgEl.querySelector('.guide');
   const at = e => { const r = svgEl.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width; return Math.max(0, Math.min(n - 1, Math.round((x - L) / (R - L) * (n - 1)))); };
   const show = (i, e) => {
-    guide.setAttribute('x1', X(i)); guide.setAttribute('x2', X(i)); guide.setAttribute('opacity', 1);
-    SERIES.forEach(se => { const d = svgEl.querySelector('.dot-' + se.k); d.setAttribute('cx', X(i)); d.setAttribute('cy', Y(s.trend[se.k][i])); d.setAttribute('opacity', 1); });
-    showTip(`<b>${YEARS[i]}${YEARS[i] === 2020 ? ' (estimated; no 1-year data)' : ''}</b><br>` + SERIES.map(se => `${se.label}: ${Math.round(s.trend[se.k][i])}%` + (st && showUS && !NOCMP() ? ` <span style="opacity:.75">(U.S. ${Math.round(US.trend[se.k][i])}%)</span>` : '')).join('<br>'), e);
+    // 2020 has no 1-year data: the guide and points go gray, and the hover says so instead of showing values
+    const na = YEARS[i] === 2020;
+    guide.setAttribute('x1', X(i)); guide.setAttribute('x2', X(i)); guide.setAttribute('opacity', na ? 0.35 : 1);
+    SERIES.forEach(se => { const d = svgEl.querySelector('.dot-' + se.k); d.setAttribute('cx', X(i)); d.setAttribute('cy', Y(s.trend[se.k][i])); d.setAttribute('opacity', 1); d.setAttribute('fill', na ? (document.documentElement.classList.contains('dark') ? '#5c636e' : '#c4c4c4') : se.c); });
+    if (na) return showTip('<b>2020:</b> missing due to pandemic-related data collection issues', e);
+    showTip(`<b>${YEARS[i]}</b><br>` + SERIES.map(se => `${se.label}: ${Math.round(s.trend[se.k][i])}%` + (st && showUS && !NOCMP() ? ` <span style="opacity:.75">(U.S. ${Math.round(US.trend[se.k][i])}%)</span>` : '')).join('<br>'), e);
   };
   const off = () => { guide.setAttribute('opacity', 0); SERIES.forEach(se => svgEl.querySelector('.dot-' + se.k).setAttribute('opacity', 0)); hideTip(); };
   hit.addEventListener('pointermove', e => show(at(e), e));
@@ -1291,7 +1310,20 @@ const plainTpl = tpl => BRACKETS.filter(([b], i, a) => a.findIndex(([, k]) => k 
   .reduce((x, [b, k]) => x.split(k).join(b), tpl.split('{Who}').join('[STATE RESIDENTS]').split('{Place}').join('[STATE]').split('{adj}').join('[STATE]'));
 function fillTemplates(s) {
   document.querySelectorAll('[data-tpl]').forEach(el => { if (document.activeElement !== el) el.innerHTML = fillTpl(el.dataset.tpl, s, el.tagName === 'H3'); });
+  fitTitles();
 }
+// Fig. 2's title ends with a question; where the full title would run past the check's line limit
+// (4 lines on phones, 3 wider), the question drops off and the first sentence stands alone (no period)
+const titleLines = e => { const cs = getComputedStyle(e), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2; return Math.round(e.getBoundingClientRect().height / lh); };
+function fitTitles() {
+  const max = innerWidth < 500 ? 4 : 3;
+  ['c2-title'].forEach(id => {
+    const h = $(id);
+    if (!h || !h.offsetParent || document.activeElement === h) return;
+    if (titleLines(h) > max) h.innerHTML = h.innerHTML.replace(/\.\s+[^.]*\?\s*$/, '');
+  });
+}
+{ let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => fillTemplates(cur), 150); }); }
 const origOf = el => el.dataset.tpl != null ? (el._origTpl ?? el.dataset.tpl) : el._orig;
 function applySavedEdits(mark) {
   const ed = loadEdits();
@@ -1316,8 +1348,9 @@ const p1 = f => f == null ? '—' : (f * 100).toFixed(1) + '%';
 function dataTables(s) {
   const st = s.code !== 'US', who = st ? esc(s.name) : 'U.S.';
   const us = id => st && cmpOn(id);   // U.S. columns follow each figure's Compare box
+  const plc = l => `<span class="plc">${l}</span>`;   // a place name used as a column header (lighter)
   // grp: an optional header row naming the place over its columns, as [label, span] pairs
-  const tbl = (head, rows, grp) => `<div class="tw"><table><thead>${grp ? `<tr class="grp">${grp.map(([l, n]) => `<th${n > 1 ? ` colspan="${n}"` : ''}>${l}</th>`).join('')}</tr>` : ''}<tr>${head.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const tbl = (head, rows, grp) => `<div class="tw"><table><thead>${grp ? `<tr class="grp">${grp.map(([l, n]) => `<th${n > 1 ? ` colspan="${n}"` : ''}>${l}</th>`).join('')}</tr>` : ''}<tr>${head.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr${r.cls ? ` class="${r.cls}"` : ''}>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   const barRows = items => items.map(it => [esc(it.label), p1(it.get(s)), ...(us('c4') ? [p1(it.get(US))] : [])]);
   const html = {
     c1: tbl(['Category', 'Group', 'Share of people (U.S.)'], DEMO.flatMap(g => g.parts.map(([l, v], i) => [i ? '' : esc(g.t), esc(l), v + '%']))),
@@ -1326,16 +1359,18 @@ function dataTables(s) {
         return [(p.sub ? '<span style="padding-left:16px">' : '') + esc(p.label) + (p.sub ? '</span>' : ''), v.toLocaleString('en-US') + (p.k === 'mkv' ? ' (estimated)' : ''), p1(v / t), ...(us('c2') ? [p1(valOf(US, p) / progTot(US))] : [])]; }), [['', 1], [who, 2], ...(us('c2') ? [['U.S.', 1]] : [])]) +
       (s.fund ? tbl(['Smaller HUD program', 'Federal funding, 2024'], PROGS.flatMap(p => p.parts || []).flatMap(q => q.fund).map(([l, k]) => [esc(l), fmoney(s.fund[k])]), [['', 1], [who, 1]]) : ''),
     c3: !s.trend ? '<p>No trend data for this place.</p>' : tbl(['Year', 'Rent', 'Income', ...(us('c3') ? ['Rent', 'Income'] : [])],
-      YEARS.map((y, i) => [y + (y === 2020 ? '*' : ''), s.trend.rent[i].toFixed(1) + '%', s.trend.income[i].toFixed(1) + '%', ...(us('c3') ? [US.trend.rent[i].toFixed(1) + '%', US.trend.income[i].toFixed(1) + '%'] : [])]), [['', 1], [who, 2], ...(us('c3') ? [['U.S.', 2]] : [])]),
-    c4: tbl(['Share paying over half their income', who, ...(us('c4') ? ['U.S.'] : [])], barRows(C4)) +
-      tbl([C4I_HEAD, who, ...(us('c4') ? ['U.S.'] : [])], barRows(C4I.map(it => ({ label: it.name, get: it.get })))),
+      // 2020 has no 1-year data: grayed, with N/A in place of the chart's joined values
+      YEARS.map((y, i) => y === 2020 ? Object.assign(['2020*', 'N/A', 'N/A', ...(us('c3') ? ['N/A', 'N/A'] : [])], { cls: 'na' }) :
+        [y, s.trend.rent[i].toFixed(1) + '%', s.trend.income[i].toFixed(1) + '%', ...(us('c3') ? [US.trend.rent[i].toFixed(1) + '%', US.trend.income[i].toFixed(1) + '%'] : [])]), [['', 1], [who, 2], ...(us('c3') ? [['U.S.', 2]] : [])]),
+    c4: tbl(['Share paying over half their income', plc(who), ...(us('c4') ? [plc('U.S.')] : [])], barRows(C4)) +
+      tbl([C4I_HEAD, plc(who), ...(us('c4') ? [plc('U.S.')] : [])], barRows(C4I.map(it => ({ label: it.name, get: it.get })))),
     c5: tbl(['HUD income category', 'Share of severely cost-burdened renters (U.S.)'], INC.map(g => [`${esc(g.label)} <span style="color:var(--ink-3)">(${esc(g.desc)})</span>`, g.v + '%'])),
   };
   Object.entries(html).forEach(([id, inner]) => {
     const viz = $(id); let d = viz.parentElement.querySelector('.fig-data');
     if (!d) { d = mk('details', { class: 'fig-data' }); viz.closest('figure').appendChild(d); }
     const open = d.open;
-    d.innerHTML = `<summary>Figure ${id.slice(1)} data</summary>` + inner + (id === 'c3' && s.trend ? '<p style="margin:6px 0 0">* 2020 has no 1-year data; the chart joins 2019 and 2021 with a dotted segment.</p>' : '');
+    d.innerHTML = `<summary>Figure ${id.slice(1)} data</summary>` + inner + (id === 'c3' && s.trend ? '<p style="margin:6px 0 0">* N/A indicates missing 2020 1-year data due to pandemic-related data collection issues.</p>' : '');
     d.open = open;
   });
 }
@@ -1384,8 +1419,11 @@ window.dashSweep = async () => {
     // ---- layout: text fits its box, headings stay short, boxes in a row match ----
     const fig = e => { const sec = e.closest('.section'); const f = sec && sec.querySelector('figure'); return f ? `Figure ${f.id.slice(4)}` : 'the page'; };
     // line limits: phones get more lines, since the same words wrap more
-    const ph = innerWidth < 500, MAXH2 = ph ? 6 : 4, MAXH3 = ph ? 4 : 3, MAXTH = ph ? 4 : 3;
-    document.querySelectorAll('main .section h2').forEach(h => { if (h.offsetParent && lines(h) > MAXH2) add('layout', `${c}: the heading above ${fig(h)} runs ${lines(h)} lines`); });
+    const ph = innerWidth < 500, MAXH3 = ph ? 4 : 3, MAXTH = ph ? 4 : 3;
+    // section headings may wrap as far as they need to; they're kept brief by sentences instead (3 at most).
+    // A sentence ends at . ? or ! before a capital, a digit or the end, so "D.C. residents" and "$62.7" don't count.
+    const sentences = t => (t.trim().match(/[.?!](?=\s+[A-Z0-9“"$]|\s*$)/g) || []).length;
+    document.querySelectorAll('main .section h2').forEach(h => { const n = sentences(h.textContent); if (h.offsetParent && n > 3) add('layout', `${c}: the heading above ${fig(h)} has ${n} sentences (3 at most)`); });
     document.querySelectorAll('main .card h3').forEach(h => { if (h.offsetParent && lines(h) > MAXH3) add('layout', `${c}: the ${fig(h)} title runs ${lines(h)} lines`); });
     document.querySelectorAll('.tiles .th').forEach(h => { if (h.offsetParent && lines(h) > MAXTH) add('layout', `${c}: a box header near ${fig(h)} runs ${lines(h)} lines`); });
     document.querySelectorAll('.tiles .tile .v').forEach(v => {
@@ -1505,10 +1543,19 @@ function editorMode() {
     const ppDoc = () => document.querySelector('#phone-preview iframe')?.contentDocument;
     row('Theme', 'Light', 'Dark', v => { root.classList.toggle('dark', v); ppDoc()?.documentElement.classList.toggle('dark', v); }, v => store('cbpp-dash-dark', v ? '1' : '0'), 'See the page in dark mode').set(read('cbpp-dash-dark') === '1', false);
     // Compare with U.S.: show or hide the boxes (a preview in this browser; tell Claude to change the published default)
-    row('U.S. compare', 'Off', 'On', v => {
+    const cmpRow = row('U.S. compare', 'Off', 'On', v => {
       root.classList.toggle('nocmp', !v); render(cur.code); window.layoutTiles?.();
       const w = document.querySelector('#phone-preview iframe')?.contentWindow; if (w) w.location.reload();
-    }, v => store('cbpp-dash-cmp', v ? '1' : '0'), 'Show or hide the Compare with U.S. boxes under the charts').set(!NOCMP(), false);
+    }, v => store('cbpp-dash-cmp', v ? '1' : '0'), 'Show or hide the Compare with U.S. boxes under the charts; turning it on also turns every comparison on');
+    cmpRow.set(!NOCMP(), false);
+    // flipped on by hand: tick every figure's Compare box too, so the U.S. lines and shares appear right away
+    cmpRow.sw.addEventListener('click', () => {
+      if (NOCMP()) return;
+      showUS = true; ['c2', 'c4'].forEach(id => { if ($(id)) $(id)._showUS = true; });
+      render(cur.code); window.layoutTiles?.();
+    });
+    cmpRow.row.querySelector('.eb-name').insertAdjacentHTML('beforeend', '<span class="eb-hint">Pick a state to compare</span>');
+    if (cur.code === 'US') { cmpRow.sw.disabled = true; cmpRow.sw.title = 'Pick a state to compare it with the U.S.'; }   // the editor is built after the first render
     {
       const r = mk('div', { class: 'eb-row' }, '<span class="eb-name">Highlight</span>');
       const grp = mk('div', { class: 'eb-hl', role: 'radiogroup', 'aria-label': 'Highlight color' });
@@ -1651,6 +1698,10 @@ const ICN = {
 const BAR = '#78af78';   // Center green, the chart green (not the website teal #176362)
 function render(code) {
   const s = BY[code] || US; cur = s;
+  document.documentElement.classList.toggle('view-us', s.code === 'US');   // the editor's U.S. compare hint shows on the U.S. view
+  // nothing to compare on the U.S. view: gray out the editor's U.S. compare switch there
+  const cmpSw = document.querySelector('.eb-sw[aria-label="U.S. compare"]');
+  if (cmpSw) { cmpSw.disabled = s.code === 'US'; cmpSw.title = s.code === 'US' ? 'Pick a state to compare it with the U.S.' : 'Show or hide the Compare with U.S. boxes under the charts; turning it on also turns every comparison on'; }
   $('state').value = s.code;
   $('stitle').textContent = s.code === 'US' ? 'United States' : s.name;
   fillTemplates(s);
